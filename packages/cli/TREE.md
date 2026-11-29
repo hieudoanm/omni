@@ -3,9 +3,7 @@
 ```text
 ├── src/
 │   ├── [cli.rs](./src/cli.rs)                  # clap root command + dispatch
-│   ├── [main.rs](./src/main.rs)                # entrypoint + history tracking
-│   ├── [history.rs](./src/history.rs)          # ~/.omni/history.jsonl store
-│   ├── [history_cmd.rs](./src/history_cmd.rs)  # history list/search/clear/stats
+│   ├── [main.rs](./src/main.rs)                # entrypoint
 │   ├── [requests.rs](./src/requests.rs)        # HTTP client (ureq, 15s timeout)
 │   ├── [version.rs](./src/version.rs)          # version command
 │   ├── [completion.rs](./src/completion.rs)    # shell completion (clap_complete)
@@ -13,9 +11,6 @@
 │   ├── [openapi.rs](./src/openapi.rs)          # openapi validate + openapi2postman
 │   ├── [mcp.rs](./src/mcp.rs)                  # MCP JSON-RPC stdio server + tool exec
 │   ├── [mcp/http.rs](./src/mcp/http.rs)        # MCP streamable-HTTP transport
-│   ├── better/                                 # better unix command replacements
-│   │   ├── [mod.rs](./src/better/mod.rs)       # shared table printer + human_size
-│   │   └── du/env/find/ls/ps/psaux/which.rs
 │   ├── colors/                                 # colour conversion + Figma palettes
 │   │   ├── [mod.rs](./src/colors/mod.rs)       # shared read_line + printers
 │   │   ├── [internal.rs](./src/colors/internal.rs)  # rgb/hsl/hcl/oklch/cmyk/hex maths

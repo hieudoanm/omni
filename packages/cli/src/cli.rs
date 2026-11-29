@@ -1,13 +1,11 @@
 use clap::{CommandFactory, FromArgMatches, Parser, Subcommand};
 
-use crate::better;
 use crate::casino;
 use crate::chess;
 use crate::colors;
 use crate::completion;
 use crate::games;
 use crate::gemini;
-use crate::history_cmd;
 use crate::mcp;
 use crate::openapi;
 use crate::openrouter;
@@ -29,8 +27,6 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 pub enum Command {
-    /// Command execution history
-    History(history_cmd::HistoryArgs),
     /// Generate shell completion scripts
     Completion(completion::Args),
     /// Print the application version
@@ -41,8 +37,6 @@ pub enum Command {
     Openapi(openapi::OpenapiArgs),
     /// AI-powered text tools using OpenRouter
     Write(write::WriteArgs),
-    /// Better replacements for common Unix commands
-    Better(better::BetterArgs),
     /// Color conversion and palette generation tools
     Colors(colors::ColorsArgs),
     /// Casino games: blackjack, poker odds, and more
@@ -62,13 +56,11 @@ pub enum Command {
 pub fn dispatch(matches: &clap::ArgMatches) -> anyhow::Result<()> {
     let cli = Cli::from_arg_matches(matches)?;
     match cli.command {
-        Command::History(args) => history_cmd::run(&args),
         Command::Completion(args) => completion::run(&args),
         Command::Version(args) => version::run(&args),
         Command::Mcp(args) => mcp::run(&args),
         Command::Openapi(args) => openapi::run(&args),
         Command::Write(args) => write::run(&args),
-        Command::Better(args) => better::run(&args),
         Command::Colors(args) => colors::run(&args),
         Command::Casino(args) => casino::run(&args),
         Command::Openrouter(args) => openrouter::run(&args),

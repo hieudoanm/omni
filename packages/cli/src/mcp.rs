@@ -88,41 +88,11 @@ fn hints_for(name: &str) -> (bool, bool, bool, bool) {
 
     // Commands that write files or clear local state.
     match name {
-        "history.clear" => return (false, true, true, false),
-        "file.write" | "file.chmod" => return WRITE,
-        "file.edit" => return (false, false, false, false),
-        "data.archive" | "data.ebook" | "data.excel.to-csv" | "data.split" => return WRITE,
-        "docsify.cobra" | "docsify.obsidian" | "docsify.scan" | "docsify.tree" => return WRITE,
         "openapi.openapi2postman" => return WRITE,
         "openrouter.serve" | "openrouter.hook" | "openrouter.code" => {
             return OPEN_WRITE;
         }
         _ => {}
-    }
-    if name.starts_with("image.") && !matches!(name, "image.info" | "image.dominant") {
-        return WRITE;
-    }
-    if name.starts_with("pdf.") && !name.starts_with("pdf.inspect") && name != "pdf.extract.text" {
-        return WRITE;
-    }
-    if name.starts_with("video.") {
-        return WRITE;
-    }
-    if matches!(
-        name,
-        "web.snapshot"
-            | "web.simplify"
-            | "web.simplify.md"
-            | "web.simplify.csv"
-            | "web.simplify.images"
-            | "web.youtube.fetch"
-            | "web.youtube.thumbnails"
-    ) {
-        return (false, false, true, true);
-    }
-    // gh.* commands fetch repo data and write an SVG/text output file.
-    if name.starts_with("gh.") {
-        return (false, false, true, true);
     }
     if name.starts_with("telegram.") {
         return telegram_hints(name);
@@ -186,13 +156,9 @@ fn telegram_hints(name: &str) -> (bool, bool, bool, bool) {
 /// True when the command reaches an external network service.
 fn open_world(name: &str) -> bool {
     const PREFIXES: &[&str] = &[
-        "english.",
-        "doi.",
         "write.",
         "chess.com.",
         "chess.lichess.",
-        "search.web",
-        "web.",
         "gemini.",
         "openrouter.",
     ];
@@ -223,15 +189,7 @@ fn is_non_idempotent(name: &str) -> bool {
     }
     matches!(
         name,
-        "colors.random"
-            | "colors.palette"
-            | "crypto.uuid"
-            | "crypto.keygen"
-            | "crypto.passwd"
-            | "crypto.totp"
-            | "chess.play"
-            | "chess.setup"
-            | "chess.chess960.random"
+        "colors.random" | "colors.palette" | "chess.play" | "chess.setup" | "chess.chess960.random"
     )
 }
 
@@ -502,10 +460,7 @@ fn execute_tool(tool: &Tool, arguments: &Value) -> Value {
         Ok(e) => e,
         Err(e) => return tool_error(&format!("cannot locate omni binary: {e}")),
     };
-    let output = Command::new(exe)
-        .args(&argv)
-        .env("OMNI_MCP_SOURCE", "mcp")
-        .output();
+    let output = Command::new(exe).args(&argv).output();
     let output = match output {
         Ok(o) => o,
         Err(e) => return tool_error(&format!("failed to execute {}: {e}", argv.join(" "))),
@@ -742,7 +697,7 @@ mod tests {
             "casino.coin",
             "chess.fen",
             "colors.random",
-            "history.clear",
+            "write.summarize",
             "telegram.message.send",
             "version",
         ] {
@@ -799,9 +754,15 @@ mod tests {
             json!(true)
         );
         assert_eq!(hints("chess.fen")["readOnlyHint"], json!(true));
-        // Destructive local delete.
-        assert_eq!(hints("history.clear")["destructiveHint"], json!(true));
-        assert_eq!(hints("history.clear")["readOnlyHint"], json!(false));
+        // Remote delete.
+        assert_eq!(
+            hints("telegram.webhook.delete")["destructiveHint"],
+            json!(true)
+        );
+        assert_eq!(
+            hints("telegram.webhook.delete")["readOnlyHint"],
+            json!(false)
+        );
         // Remote reads vs remote mutations.
         assert_eq!(hints("telegram.bot.get-me")["openWorldHint"], json!(true));
         assert_eq!(hints("telegram.bot.get-me")["readOnlyHint"], json!(true));
@@ -845,10 +806,10 @@ mod tests {
         let tools = discover_tools();
         let tool = tools
             .iter()
-            .find(|t| t.name == "history.list")
-            .expect("history.list tool");
-        let argv = build_argv(tool, &json!({"limit": 5, "_args": ["extra"]}));
-        assert_eq!(argv, vec!["history", "list", "--limit=5", "extra"]);
+            .find(|t| t.name == "colors.random")
+            .expect("colors.random tool");
+        let argv = build_argv(tool, &json!({"max": 5, "_args": ["extra"]}));
+        assert_eq!(argv, vec!["colors", "random", "--max=5", "extra"]);
     }
 
     #[test]

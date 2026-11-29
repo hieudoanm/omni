@@ -87,7 +87,7 @@ Platform limits vs Android: **no Focus Blocker** (iOS has no AccessibilityServic
 
 ### CLI (`packages/cli`)
 
-Rust implementation of the Omni CLI, built with Cargo + clap — the shipped `omni` binary (release artifacts and CI build from this package). Ported from the Go reference with the same `--json` flag and `~/.omni/history.jsonl` tracking; an MCP server exposes the remaining modules as tools over stdio (host/network/file/search/pdf/media modules migrated to open-deck and the `harness-omni` agent harness).
+Rust implementation of the Omni CLI, built with Cargo + clap — the shipped `omni` binary (release artifacts and CI build from this package). Ported from the Go reference with the same `--json` flag; an MCP server exposes the remaining modules as tools over stdio (host/network/file/search/pdf/media modules migrated to open-deck and the `harness-omni` agent harness).
 
 **Stack:** Rust (stable), clap derive, serde/serde_json, Makefile targets identical to the Go package.
 
@@ -237,7 +237,7 @@ omni/
 │   │       ├── Omni.xcodeproj    # Xcode project
 │   │       └── Makefile          # build/test/format/clean
 │   ├── cli/                      # Rust + clap (port of cli.go)
-│   │   ├── src/                  # cli.rs + modules (version, convert, history, ...)
+│   │   ├── src/                  # cli.rs + modules (games, casino, chess, telegram, ...)
 │   │   ├── Makefile              # format/lint/test/build/build-all/install/clean
 │   │   └── package.json          # @omni/cli
 │   ├── cli.go/                   # Go + Cobra + Bubble Tea (port reference)
