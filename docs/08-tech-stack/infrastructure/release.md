@@ -22,19 +22,18 @@ release-latest:
       files: |
         dist/cli/*
         dist/android/*.apk
-        dist/macos/*
         dist/browser/**
 ```
 
 ## softprops/action-gh-release@v2 Behavior
 
-| Parameter | Effect |
-|-----------|--------|
-| `tag_name: latest` | Creates/updates tag `latest` |
+| Parameter           | Effect                              |
+| ------------------- | ----------------------------------- |
+| `tag_name: latest`  | Creates/updates tag `latest`        |
 | `make_latest: true` | Marks as "Latest release" on GitHub |
-| `files: ...` | Replaces all assets on each run |
-| `draft: false` | Published immediately |
-| `prerelease: false` | Not a pre-release |
+| `files: ...`        | Replaces all assets on each run     |
+| `draft: false`      | Published immediately               |
+| `prerelease: false` | Not a pre-release                   |
 
 ## Result
 
@@ -72,6 +71,7 @@ ARG INSTALL_SCRIPT_URL=https://raw.githubusercontent.com/${REPO}/master/packages
 ## Rollback
 
 If a bad push breaks `latest`:
+
 ```bash
 # Force previous commit to latest tag
 git push origin <good-sha>:refs/tags/latest --force

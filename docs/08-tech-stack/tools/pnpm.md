@@ -45,12 +45,6 @@ minimumReleaseAge: 0
   }
 }
 
-// packages/desktop/macos/package.json
-{
-  "name": "@omni/macos",
-  "scripts": { ... }
-}
-
 // packages/cli.go/package.json
 {
   "name": "@omni/cli",

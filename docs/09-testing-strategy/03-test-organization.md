@@ -25,25 +25,6 @@ app/src/test/
 
 **Shared:** `app/src/test/kotlin/io/github/hieudoanm/testutil/` — `TestCoroutineRule`, `MockKExtensions`.
 
-## macOS (`packages/desktop/macos`)
-
-```
-Tests/
-├── Core/
-│   ├── Models/             # MemoryStatsTest, DiskStatsTest, NetworkStatsTest
-│   ├── Providers/          # MemoryProviderTest, StorageProviderTest, NetworkProviderTest
-│   ├── Services/           # ClipboardStoreTest, SettingsStoreTest
-│   └── Calculations/       # ByteFormatterTest, PercentageTest
-├── App/
-│   ├── Views/              # SnapshotTests (ImageRenderer)
-│   └── MenuBar/            # MenuBarDisplayTest, MenuBarMetricsTest
-├── SnapshotTests/          # Reference images in __Snapshots__/
-├── Fixtures/               # vm_stat.sample, df.sample, etc.
-└── Helpers/                # TestExtensions.swift, ImageRenderer.swift
-```
-
-**Naming:** `<Type>Tests.swift` for suites, `@Test` functions named descriptively.
-
 ## CLI (`packages/cli.go`)
 
 ```
@@ -74,6 +55,7 @@ src/
 ```
 
 **Naming:**
+
 - `cmd.go` / `service.go` → `cmd_test.go` / `service_test.go`
 - Test functions: `Test<FunctionName>` (e.g., `TestCalculateAge`)
 - Table-driven subtests: `t.Run("case name", ...)`
@@ -107,6 +89,7 @@ src/
 ```
 
 **Naming:**
+
 - Component: `Component.tsx` → `Component.test.tsx` (PascalCase)
 - Hook: `useHook.ts` → `useHook.test.ts` (camelCase)
 - Utility: `util.ts` → `util.test.ts` (camelCase)
@@ -114,10 +97,10 @@ src/
 
 ## Cross-Package Conventions
 
-| Aspect | Convention |
-|--------|------------|
-| Test file suffix | `*_test.go` (Go), `*Test.kt` (Kotlin), `*Tests.swift` (Swift), `*.test.ts(x)` (TS) |
-| Test function | `TestXxx` (Go), `fun xxx()` (Kotlin), `@Test func xxx()` (Swift), `it('xxx')` (TS) |
-| Fixtures | `testdata/` (Go), `resources/` (Android), `Fixtures/` (macOS), `test/fixtures/` (Browser) |
-| Golden files | `testdata/golden/` (CLI), `__Snapshots__/` (macOS) |
-| Coverage output | `coverage/` (all, gitignored) |
+| Aspect           | Convention                                                                         |
+| ---------------- | ---------------------------------------------------------------------------------- |
+| Test file suffix | `*_test.go` (Go), `*Test.kt` (Kotlin), `*.test.ts(x)` (TS)                         |
+| Test function    | `TestXxx` (Go), `fun xxx()` (Kotlin), `@Test func xxx()` (Swift), `it('xxx')` (TS) |
+| Fixtures         | `testdata/` (Go), `resources/` (Android), `test/fixtures/` (Browser)               |
+| Golden files     | `testdata/golden/` (CLI)                                                           |
+| Coverage output  | `coverage/` (all, gitignored)                                                      |

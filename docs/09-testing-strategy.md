@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-Ensure correctness and repeatability across four native platforms: Android (Kotlin/Jetpack Compose), macOS (Swift/SwiftUI), CLI (Go/Cobra/Bubble Tea), and Browser (TypeScript/Manifest V3). Each platform uses its native testing stack; there is no shared test layer.
+Ensure correctness and repeatability across three native platforms: Android (Kotlin/Jetpack Compose), CLI (Go/Cobra/Bubble Tea), and Browser (TypeScript/Manifest V3). Each platform uses its native testing stack; there is no shared test layer.
 
 ## 2. Test Layers
 
@@ -12,7 +12,6 @@ Ensure correctness and repeatability across four native platforms: Android (Kotl
 - [`04-quality-gates.md`](./09-testing-strategy/04-quality-gates.md)
 - [`05-critical-test-scenarios.md`](./09-testing-strategy/05-critical-test-scenarios.md)
 - [`06-definition-of-done.md`](./09-testing-strategy/06-definition-of-done.md)
-- [`macos.md`](./09-testing-strategy/macos.md) — macOS app test layers & acceptance criteria
 - [`android.md`](./09-testing-strategy/android.md) — Android app test layers & commands
 - [`browser.md`](./09-testing-strategy/browser.md) — Browser extension test layers & coverage gate
 
@@ -27,14 +26,12 @@ Ensure correctness and repeatability across four native platforms: Android (Kotl
 
 ## 4. Platform Testing Overview
 
-| Layer | Android | macOS | CLI | Browser |
-|-------|---------|-------|-----|---------|
-| **Unit** | Robolectric + JUnit 4 + Turbine + MockK | Swift Testing (`@Suite`/`@Test`) | `go test` (stdlib `testing`) | Vitest + jsdom + React Testing Library |
-| **Integration** | Instrumented tests (emulator/device) | — | `go test` with real fs/net | — |
-| **Snapshot** | — | `ImageRenderer` + `assertSnapshot` | — | — |
-| **E2E** | — | — | `tests/` (golden files, CLI invocation) | Playwright (future) |
-| **Contract** | — | — | — | — |
-| **Coverage Gate** | None (enforced via CI) | None (enforced via CI) | None (enforced via CI) | **80%** (statements, branches, functions, lines) |
+| Layer             | Android                                 | CLI                                     | Browser                                          |
+| ----------------- | --------------------------------------- | --------------------------------------- | ------------------------------------------------ |
+| **Unit**          | Robolectric + JUnit 4 + Turbine + MockK | `go test` (stdlib `testing`)            | Vitest + jsdom + React Testing Library           |
+| **Integration**   | Instrumented tests (emulator/device)    | `go test` with real fs/net              | —                                                |
+| **E2E**           | —                                       | `tests/` (golden files, CLI invocation) | Playwright (future)                              |
+| **Coverage Gate** | None (enforced via CI)                  | None (enforced via CI)                  | **80%** (statements, branches, functions, lines) |
 
 ## 5. CI Quality Gates
 
@@ -43,8 +40,7 @@ Pre-commit (Husky): `pnpm turbo run lint` then `pnpm turbo run format` — whole
 CI is the merge gate (`.github/workflows/ci.yaml`):
 
 - **Android** — `make lint` (Spotless + Android Lint), `make test` (Robolectric), `make build`
-- **macOS** — `make format` (swiftformat), `make lint` (xcodebuild), `make test` (Swift Testing), `make build`
 - **CLI** — `make format` (go fmt), `make lint` (go vet), `make test` (go test ./...), `make build`
 - **Browser** — ESLint, `tsc --noEmit`, `pnpm test:coverage` (80% gate), `pnpm build`
 
-All four must pass for `release-latest` to create the rolling release.
+All must pass for `release-latest` to create the rolling release.

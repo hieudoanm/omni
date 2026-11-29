@@ -49,19 +49,18 @@
 
 ## Key Concepts
 
-| Concept | Value | Purpose |
-|---------|-------|---------|
-| `globalEnv` | `ANDROID_HOME`, `ANDROID_SDK_ROOT`, `JAVA_HOME` | Passed to all tasks; needed for Android Gradle |
-| `dependsOn: ["^task"]` | Run `task` in dependencies first | Topological order (browser has no deps) |
-| `inputs` | `$TURBO_DEFAULT$` + excludes | What triggers cache miss |
-| `outputs` | Package-specific artifacts | What to cache/restore |
+| Concept                | Value                                           | Purpose                                        |
+| ---------------------- | ----------------------------------------------- | ---------------------------------------------- |
+| `globalEnv`            | `ANDROID_HOME`, `ANDROID_SDK_ROOT`, `JAVA_HOME` | Passed to all tasks; needed for Android Gradle |
+| `dependsOn: ["^task"]` | Run `task` in dependencies first                | Topological order (browser has no deps)        |
+| `inputs`               | `$TURBO_DEFAULT$` + excludes                    | What triggers cache miss                       |
+| `outputs`              | Package-specific artifacts                      | What to cache/restore                          |
 
 ## Package Dependency Graph
 
 ```
 @omni/workspace (root)
 ├── @omni/android    (Gradle)
-├── @omni/macos      (Xcode)
 ├── @omni/cli        (Go)
 └── @omni/browser    (pnpm)
 ```
@@ -82,6 +81,7 @@ pnpm build
 ## Cache Invalidation
 
 Changes to these files invalidate cache:
+
 - Source files (`src/**`, `Omni*/**`, `app/**`)
 - Config files (`*.kts`, `*.toml`, `project.yml`, `go.mod`, `webpack.config.js`)
 - `turbo.json` itself

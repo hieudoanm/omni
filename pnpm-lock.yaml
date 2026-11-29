@@ -209,8 +209,6 @@ importers:
 
   packages/cli: {}
 
-  packages/desktop/macos: {}
-
   packages/extensions/browser:
     devDependencies:
       '@eslint/js':

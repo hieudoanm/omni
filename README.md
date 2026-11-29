@@ -1,13 +1,12 @@
 # omni
 
-[![CI](https://github.com/hieudoanm/omni/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/omni/actions/workflows/ci.yaml?branch=master)  [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/omni/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/omni/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Topics: `cli`, `rust`, `android`, `ios`, `macos`, `nfc`, `browser-extension`
+Topics: `cli`, `rust`, `android`, `ios`, `nfc`, `browser-extension`
 
+**Four native platforms plus extensions and a static web page, one codebase — Android, iOS, CLI, Browser, VS Code, and Web.**
 
-**Five native platforms plus extensions and a static web page, one codebase — Android, iOS, macOS, CLI, Browser, VS Code, and Web.**
-
-Omni is a personal toolbox that runs everywhere: a focus blocker and NFC toolkit on Android, an NFC toolkit on iOS, a menu-bar system monitor on macOS, a 33-module CLI with an MCP server, a browser extension, a VS Code theme, and a J.A.R.V.I.S.-style web page deployed to GitHub Pages. All seven share a single monorepo, a single CI pipeline, and a single rolling `latest` release.
+Omni is a personal toolbox that runs everywhere: a focus blocker and NFC toolkit on Android, an NFC toolkit on iOS, a 33-module CLI with an MCP server, a browser extension, a VS Code theme, and a J.A.R.V.I.S.-style web page deployed to GitHub Pages. All six share a single monorepo, a single CI pipeline, and a single rolling `latest` release.
 
 **Live demo:** <https://hieudoanm.github.io/omni/>
 
@@ -22,7 +21,6 @@ Omni is a personal toolbox that runs everywhere: a focus blocker and NFC toolkit
   - [Features](#features)
     - [Android (`packages/mobile/android`)](#android-packagesmobileandroid)
     - [iOS (`packages/mobile/ios`)](#ios-packagesmobileios)
-    - [macOS (`packages/desktop/macos`)](#macos-packagesdesktopmacos)
     - [CLI (`packages/cli`)](#cli-packagescli)
     - [CLI — Go reference (`packages/cli.go`)](#cli--go-reference-packagescligo)
     - [Browser (`packages/extensions/browser`)](#browser-packagesextensionsbrowser)
@@ -52,7 +50,6 @@ Omni keeps each platform **native** while unifying the rest:
 | -------- | ---------- | ------------------- | ----------------------------- |
 | Android  | Kotlin     | Jetpack Compose     | `packages/mobile/android`     |
 | iOS      | Swift      | SwiftUI             | `packages/mobile/ios`         |
-| macOS    | Swift      | SwiftUI             | `packages/desktop/macos`      |
 | CLI      | Rust       | clap                | `packages/cli`                |
 | CLI (Go) | Go         | Bubble Tea / Cobra  | `packages/cli.go`             |
 | Browser  | TypeScript | Manifest V3 / React | `packages/extensions/browser` |
@@ -60,7 +57,7 @@ Omni keeps each platform **native** while unifying the rest:
 | Web      | TypeScript | Next.js 16 / React  | `packages/web`                |
 
 - **Single monorepo** (pnpm + Turborepo) — one `pnpm install`, one `pnpm lint`, one `pnpm test`, one `pnpm build`.
-- **Single CI** (`.github/workflows/ci.yaml`) — per-platform runners (Ubuntu for Android/CLI/Browser, macOS for macOS), proper toolchains, artifact uploads. iOS builds locally via `xcodebuild` (not yet in CI).
+- **Single CI** (`.github/workflows/ci.yaml`) — per-platform runners (Ubuntu for Android/CLI/Browser), proper toolchains, artifact uploads. iOS builds locally via `xcodebuild` (not yet in CI).
 - **Single rolling release** — every push to `master` force-updates the `latest` GitHub Release with all four platform artifacts.
 - **Single install script** — `curl -fsSL https://raw.githubusercontent.com/hieudoanm/omni/master/packages/cli.go/scripts/install.sh | bash` gets the right binary for your OS/arch.
 
@@ -87,18 +84,6 @@ The mobile hub plus the NFC Toolkit ported to iPhone:
 Platform limits vs Android: **no Focus Blocker** (iOS has no AccessibilityService-style app blocking) and **no HCE** (iOS cannot emulate NFC cards to external readers). Real tag scans require a physical device; the simulator builds and runs the UI but cannot scan.
 
 **Stack:** Swift 6, SwiftUI, Core NFC, SwiftData, Xcode project (`Omni.xcodeproj`), `xcodebuild` via Makefile, `swiftformat`, Swift Testing.
-
-### macOS (`packages/desktop/macos`)
-
-Menu-bar system monitor:
-
-- **Memory** — pressure, wired/active/compressed, swap, per-process breakdown.
-- **Storage** — APFS volumes, snapshots, purgeable space, SMART health (via `smartctl`).
-- **Network** — per-interface throughput, connections, `lsof` integration.
-- **CPU** — per-core usage, thermal pressure, frequency.
-- **Design system** — tokens for color, spacing, typography, elevation; reduced-motion support; snapshot tests.
-
-**Stack:** Swift, SwiftUI, Xcode project (`Omni.xcodeproj` via xcodegen), Swift Testing (219 tests, 36 suites), `swiftformat`.
 
 ### CLI (`packages/cli`)
 
@@ -183,10 +168,6 @@ ANDROID_HOME=$HOME/Library/Android/sdk ./gradlew assembleDebug
 cd ../ios
 make build        # simulator build via xcodebuild
 
-# macOS (requires Xcode)
-cd ../macos
-make app           # release build + Omni.app bundle
-
 # CLI
 cd ../cli
 make build        # native binary at bin/omni
@@ -216,14 +197,13 @@ pnpm build        # all workspace packages
 
 `.github/workflows/ci.yaml` runs on every push/PR to `master`:
 
-| Job                | Runner          | Steps                                                                                                                                                    |
-| ------------------ | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **android**        | `ubuntu-latest` | JDK 25 + Android SDK → `make lint` → `make test` → `make build` → upload `app-debug.apk`                                                                 |
-| **macos**          | `macos-latest`  | `make format-check` → `make lint` → `make test` → `make build` → `make app` → `make dmg` → CLI `make build-darwin` → upload `Omni.app` + `omni-darwin-*` |
-| **cli**            | `ubuntu-latest` | Go 1.27 + Zig → `make format` → `make lint` → `make test` → `make build` → `make build-all` → upload `omni-*`                                            |
-| **browser**        | `ubuntu-latest` | Node 26 + pnpm → `pnpm install` → `pnpm typecheck` → `pnpm lint:check` → `pnpm format:check` → `pnpm test` → `pnpm build` → upload `dist/`               |
-| **web**            | `ubuntu-latest` | Node 26 + pnpm → `pnpm install` → `pnpm build` → upload Pages artifact                                                                                   |
-| **release-latest** | `ubuntu-latest` | *on push to master* → downloads all artifacts → force-updates GitHub Release `latest`; web deploys to GitHub Pages                                       |
+| Job                | Runner          | Steps                                                                                                                                      |
+| ------------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **android**        | `ubuntu-latest` | JDK 25 + Android SDK → `make lint` → `make test` → `make build` → upload `app-debug.apk`                                                   |
+| **cli**            | `ubuntu-latest` | Go 1.27 + Zig → `make format` → `make lint` → `make test` → `make build` → `make build-all` → upload `omni-*`                              |
+| **browser**        | `ubuntu-latest` | Node 26 + pnpm → `pnpm install` → `pnpm typecheck` → `pnpm lint:check` → `pnpm format:check` → `pnpm test` → `pnpm build` → upload `dist/` |
+| **web**            | `ubuntu-latest` | Node 26 + pnpm → `pnpm install` → `pnpm build` → upload Pages artifact                                                                     |
+| **release-latest** | `ubuntu-latest` | _on push to master_ → downloads all artifacts → force-updates GitHub Release `latest`; web deploys to GitHub Pages                         |
 
 The `latest` release is the **single source of truth** for downloads. The CLI install script, Dockerfile, and docs all reference `https://github.com/hieudoanm/omni/releases/download/latest/...`.
 
@@ -256,15 +236,6 @@ omni/
 │   │       ├── OmniTests/        # Swift Testing unit tests
 │   │       ├── Omni.xcodeproj    # Xcode project
 │   │       └── Makefile          # build/test/format/clean
-│   ├── macos/                    # Swift + SwiftUI
-│   │   ├── Omni.xcodeproj        # Xcode project (xcodegen)
-│   │   ├── project.yml           # xcodegen spec — edit this
-│   │   ├── Omni/                 # App target (App/, Services/, Views/, Resources/)
-│   │   ├── OmniCore/             # Framework target (models, services)
-│   │   ├── OmniTests/            # 219 tests, 36 suites
-│   │   ├── Resources/            # AppIcon.iconset sources
-│   │   ├── Makefile              # format/lint/test/build/app/dmg/install/clean
-│   │   └── package.json          # @omni/macos
 │   ├── cli/                      # Rust + clap (port of cli.go)
 │   │   ├── src/                  # cli.rs + modules (version, convert, history, ...)
 │   │   ├── Makefile              # format/lint/test/build/build-all/install/clean
@@ -293,21 +264,20 @@ omni/
 ## Technical Reference
 
 See [AGENTS.md](AGENTS.md) for:
+
 - Architecture decisions per package
 - Adding a new CLI module
 - Android Compose/Hilt patterns
-- macOS SwiftUI/Swift Testing patterns
 - Browser extension structure
 - CI/CD details
 
 ---
 
-**Omni** — one toolbox, five native homes.
+**Omni** — one toolbox, four native homes.
 
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
-
 
 ### Streamable HTTP
 

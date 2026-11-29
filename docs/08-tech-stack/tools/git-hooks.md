@@ -65,7 +65,6 @@ To enable, add `.lintstagedrc`:
 ```json
 {
   "*.{kt,kts}": ["cd packages/mobile/android && make format"],
-  "*.swift": ["cd packages/desktop/macos && make format"],
   "*.go": ["cd packages/cli.go && make format"],
   "*.{ts,tsx,json,md}": ["cd packages/extensions/browser && pnpm format"]
 }
@@ -79,11 +78,10 @@ To enable, add `.lintstagedrc`:
 
 ## Per-Package Format Commands
 
-| Package | Format Command |
-|---------|----------------|
-| Android | `./gradlew spotlessApply` |
-| macOS | `swiftformat Omni OmniCore OmniTests` |
-| CLI | `go fmt ./...` |
+| Package | Format Command                                    |
+| ------- | ------------------------------------------------- |
+| Android | `./gradlew spotlessApply`                         |
+| CLI     | `go fmt ./...`                                    |
 | Browser | `prettier --write "{src,apps,libs,test}/**/*.ts"` |
 
 ## Why Not Root `make format`

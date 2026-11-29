@@ -24,9 +24,7 @@
 12. **Lint clean** — Zero Android Lint errors/warnings.
 13. **Robolectric coverage** — All ViewModels, repositories, use cases tested.
 
-## macOS (`packages/desktop/macos`)
-
-### System Monitoring
+## System Monitoring
 
 1. **Memory parse** — `vm_stat` → correct free/active/inactive/wired/swap.
 2. **Storage parse** — `df -h` → correct APFS volumes, purgeable, snapshots.
@@ -87,7 +85,7 @@
 25. **Encode** — Base64, URL, hex, raw.
 26. **Rename** — Patterns, regex, dry-run, undo.
 27. **Split** — By size, lines, count, reassemble.
-27. **CSV/JSON/Excel** — Parse, transform, export, streaming.
+28. **CSV/JSON/Excel** — Parse, transform, export, streaming.
 
 ### Network
 
@@ -146,15 +144,15 @@
 
 ### Cross-Platform Parity
 
-| Feature | Android | macOS | CLI | Browser |
-|---------|---------|-------|-----|---------|
-| Settings sync | DataStore | UserDefaults | File/flag | chrome.storage |
-| Theme | Compose tokens | DesignTokens | ANSI/flags | Tailwind CSS |
-| Storage | Room + DataStore | File (JSON) | File | IndexedDB |
+| Feature       | Android          | CLI        | Browser        |
+| ------------- | ---------------- | ---------- | -------------- |
+| Settings sync | DataStore        | File/flag  | chrome.storage |
+| Theme         | Compose tokens   | ANSI/flags | Tailwind CSS   |
+| Storage       | Room + DataStore | File       | IndexedDB      |
 
 ### Release Validation
 
 1. **Rolling `latest`** — Every master push updates release artifacts.
 2. **Install script** — Works on clean Linux/macOS, installs to `~/bin`.
 3. **Docker** — `docker run omni-cli` executes all commands.
-4. **Artifacts present** — APK, .app, 4 binaries, dist/ all uploaded.
+4. **Artifacts present** — APK, 4 binaries, dist/ all uploaded.

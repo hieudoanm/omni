@@ -34,47 +34,13 @@ class HomeViewModelTest {
 ```
 
 **Key patterns:**
+
 - `Dispatchers.setMain(testDispatcher)` + `UnconfinedTestDispatcher` for coroutine control
 - Turbine `test { awaitItem() }` for `Flow`/`StateFlow` assertions
 - MockK `mockk<>`, `every { }`, `verify { }`
 - Robolectric `@Config(sdk = [34])` for Android context
 
 **Excluded from unit:** App-level integration, NFC hardware, accessibility service.
-
-### macOS (`packages/desktop/macos`)
-
-**Framework:** Swift Testing (Swift 6 native) — `@Suite`, `@Test`, `#expect`, `#require`.
-
-**Scope:** `Tests/` — 219 tests, 36 suites covering models, services, providers, calculations.
-
-```swift
-// Example: MemoryProviderTests.swift
-@Suite("MemoryProvider")
-struct MemoryProviderTests {
-    @Test("parses vm_stat output")
-    func parsesVmStat() {
-        let output = """
-        Pages free: 12345.
-        Pages active: 67890.
-        """
-        let result = MemoryProvider.parseVmStat(output)
-        #expect(result.freePages == 12345)
-        #expect(result.activePages == 67890)
-    }
-
-    @Test("handles missing keys gracefully")
-    func missingKeys() {
-        let output = "Invalid output"
-        let result = MemoryProvider.parseVmStat(output)
-        #expect(result.freePages == 0)
-    }
-}
-```
-
-**Key patterns:**
-- Parameterized tests: `@Test(arguments: [1, 2, 3]) func test(_ n: Int) { ... }`
-- Traits: `.tags(.integration)`, `.timeLimit(.minutes(1))`
-- Snapshot tests in `Tests/SnapshotTests/` using `ImageRenderer` + `assertSnapshot`
 
 ### CLI (`packages/cli.go`)
 
@@ -105,6 +71,7 @@ func TestCalculateAge(t *testing.T) {
 ```
 
 **Key patterns:**
+
 - Table-driven tests for multiple cases
 - `testify/require` for assertions (optional; stdlib `assert` also used)
 - Golden files in `testdata/` for CLI output comparison
@@ -118,16 +85,16 @@ func TestCalculateAge(t *testing.T) {
 
 ```typescript
 // Example: formatBytes.test.ts
-import { describe, it, expect } from 'vitest'
-import { formatBytes } from './formatBytes'
+import { describe, it, expect } from 'vitest';
+import { formatBytes } from './formatBytes';
 
 describe('formatBytes', () => {
   it('formats bytes correctly', () => {
-    expect(formatBytes(0)).toBe('0 B')
-    expect(formatBytes(1024)).toBe('1 KB')
-    expect(formatBytes(1024 * 1024)).toBe('1 MB')
-  })
-})
+    expect(formatBytes(0)).toBe('0 B');
+    expect(formatBytes(1024)).toBe('1 KB');
+    expect(formatBytes(1024 * 1024)).toBe('1 MB');
+  });
+});
 ```
 
 **Hard 80% threshold** on statements, branches, functions, lines — enforced by `pnpm run test:coverage` in CI.
@@ -139,6 +106,7 @@ describe('formatBytes', () => {
 ### Android
 
 Instrumented tests (`src/androidTest/`) on emulator/device:
+
 - NFC tag dispatch with real hardware
 - Accessibility service enforcement
 - Database migrations (Room)
@@ -148,6 +116,7 @@ Run: `./gradlew connectedDebugAndroidTest` (not in CI — requires hardware).
 ### CLI
 
 `go test ./...` with real filesystem/network:
+
 - File operations (`better/du`, `file/*`)
 - Network commands (`net/curl`, `net/dns`, `net/whois`)
 - Crypto operations (`crypto/*` with real keys)
@@ -157,24 +126,10 @@ Run: `make test` (includes all).
 ### Browser
 
 Not yet implemented — Playwright E2E planned for:
+
 - Popup open/close
 - Options page save/load
 - Content script injection
-
-## Snapshot (macOS Only)
-
-`OmniTests/SnapshotTests/` — `ImageRenderer` renders SwiftUI views, compares to reference PNG.
-
-```swift
-@Test("MemoryView matches snapshot")
-func memoryViewSnapshot() {
-    let view = MemoryView(viewModel: .preview)
-    let image = ImageRenderer(content: view).render(scale: 2)
-    assertSnapshot(matching: image, named: "MemoryView")
-}
-```
-
-Run: `make test` (includes snapshots). Reference images in `OmniTests/SnapshotTests/__Snapshots__/`.
 
 ## E2E
 
@@ -198,6 +153,7 @@ Update goldens: `UPDATE_GOLDENS=1 go test ./tests/...`
 ### Browser (Planned)
 
 Playwright against built extension:
+
 - Load extension in Chromium
 - Navigate to test page
 - Interact with popup/content script
@@ -205,13 +161,11 @@ Playwright against built extension:
 ## Security
 
 - Android: Oversize intent data, malformed NFC records
-- macOS: Entitlement validation, sandbox escape attempts
 - CLI: Path traversal in file ops, command injection in shell args
 - Browser: XSS in content script, CSP bypass, manifest permissions
 
 ## Performance
 
 - Android: Compose render < 16ms (frame budget), database query < 100ms
-- macOS: Menu-bar update < 50ms, memory parse < 10ms
 - CLI: Cold start < 50ms, cross-compile build-all < 120s
 - Browser: Popup load < 200ms, content script inject < 50ms

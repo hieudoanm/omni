@@ -4,12 +4,11 @@
 #
 # Downloads the prebuilt artifacts for this machine:
 #   - CLI binary        -> $INSTALL_DIR/omni            (all platforms)
-#   - Omni.app           -> /Applications                (macOS only)
 #   - Android APK        -> ~/Downloads/app-debug.apk    (printed for sideloading)
 #   - Browser extension  -> ~/Downloads/omni-v{2,3}.zip  (load unpacked)
 #
 # Usage:
-#   ./scripts/install.sh [--cli] [--app] [--android] [--browser]
+#   ./scripts/install.sh [--cli] [--android] [--browser]
 #
 # With no flags every component supported on this OS is installed.
 # Env: REPO, INSTALL_DIR, DOWNLOAD_DIR, BROWSER_VARIANT (v2|v3, default v3).
@@ -63,16 +62,14 @@ case "$OS" in
 esac
 
 want_cli=true
-want_app=true
 want_android=true
 want_browser=true
 
 if [[ $# -gt 0 ]]; then
-  want_cli=false; want_app=false; want_android=false; want_browser=false
+  want_cli=false; want_android=false; want_browser=false
   for arg in "$@"; do
     case "$arg" in
       --cli) want_cli=true ;;
-      --app) want_app=true ;;
       --android) want_android=true ;;
       --browser) want_browser=true ;;
       -h|--help)
@@ -106,27 +103,6 @@ install_cli() {
   log step "Try: omni version"
 }
 
-install_macos_app() {
-  [[ "$OS" == "darwin" ]] || return 0
-  local zip app_dst staging
-  staging="$(mktemp -d "${TMPDIR:-/tmp}/omni-app.XXXXXX")"
-  zip="$staging/Omni.app.zip"
-  download "$BASE_URL/Omni.app.zip" "$zip"
-  unzip -q "$zip" -d "$staging"
-  if [[ -w /Applications ]]; then
-    app_dst="/Applications/Omni.app"
-  else
-    app_dst="$HOME/Applications/Omni.app"
-    mkdir -p "$HOME/Applications"
-    log warn "No write access to /Applications, using ~/Applications"
-  fi
-  rm -rf "$app_dst"
-  cp -R "$staging/Omni.app" "$app_dst"
-  rm -rf "$staging"
-  log ok "Omni.app installed to $app_dst"
-  open "$app_dst" 2>/dev/null || true
-}
-
 install_android() {
   mkdir -p "$DOWNLOAD_DIR"
   download "$BASE_URL/app-debug.apk" "$DOWNLOAD_DIR/app-debug.apk"
@@ -152,7 +128,6 @@ install_browser() {
 log info "Installing Omni from $REPO@$RELEASE ($OS/$ARCH)"
 
 if $want_cli; then install_cli; fi
-if $want_app; then install_macos_app; fi
 if $want_android; then install_android; fi
 if $want_browser; then install_browser; fi
 

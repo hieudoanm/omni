@@ -11,13 +11,13 @@
 ## CI Pipeline Overview (`.github/workflows/ci.yaml`)
 
 ```text
-┌─────────────┐   ┌─────────────┐   ┌─────────────┐   ┌─────────────┐
-│  Android    │   │   macOS     │   │    CLI      │   │  Browser    │
-│  ubuntu     │   │  macOS      │   │  ubuntu     │   │  ubuntu     │
-│  JDK 21     │   │  Xcode 15   │   │  Go 1.23    │   │  Node 26    │
-│  Android    │   │  Xcode      │   │  Zig 0.13   │   │  pnpm 12    │
-│  SDK API 37 │   │             │   │             │   │             │
-└──────┬──────┘   └──────┬──────┘   └──────┬──────┘   └──────┬──────┘
+┌─────────────┐   ┌─────────────┐   ┌─────────────┐
+│  Android    │   │    CLI      │   │  Browser    │
+│  ubuntu     │   │  ubuntu     │   │  ubuntu     │
+│  JDK 21     │   │  Go 1.23    │   │  Node 26    │
+│  Android    │   │  Zig 0.13   │   │  pnpm 12    │
+│  SDK API 37 │   │             │   │             │
+└──────┬──────┘   └──────┬──────┘   └──────┬──────┘
        │                 │                 │                 │
        └─────────────────┼─────────────────┼─────────────────┘
                          ▼
@@ -34,7 +34,6 @@
 | Job     | Artifact Name     | Path                                                        | Retention |
 | ------- | ----------------- | ----------------------------------------------------------- | --------- |
 | android | android-apk       | `packages/mobile/android/app/build/outputs/apk/debug/*.apk` | 7 days    |
-| macos   | macos-app         | `packages/desktop/macos/build/Omni.app`                     | 7 days    |
 | cli     | cli-binaries      | `packages/cli/bin/omni-*`                                   | 7 days    |
 | browser | browser-extension | `packages/extensions/browser/dist`                          | 7 days    |
 

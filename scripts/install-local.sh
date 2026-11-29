@@ -4,19 +4,17 @@
 #
 # What gets built/installed depends on the toolchains available:
 #   - CLI       -> make build in packages/cli (Rust), binary -> $INSTALL_DIR/omni
-#   - macOS app -> make install in packages/desktop/macos (-> /Applications, macOS only)
 #   - Android   -> ./gradlew assembleDebug, APK copied to $DOWNLOAD_DIR
 #   - Browser   -> pnpm build in packages/extensions/browser, loads dist/v2 into
 #                  Firefox/Firefox Dev Edition via web-ext (temporary install)
 #   - Web       -> pnpm build in packages/web, prints the static export path
 #
 # Usage:
-#   ./scripts/install-local.sh [--cli] [--macos] [--android] [--browser] [--web]
+#   ./scripts/install-local.sh [--cli] [--android] [--browser] [--web]
 #
 # With no flags every component whose toolchain is present is built.
 # Env: INSTALL_DIR (default ~/.local/bin), DOWNLOAD_DIR (default ~/Downloads),
-#      SKIP_SIGNING=1 to skip macOS code signing.
-
+#
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -50,10 +48,8 @@ err() { log error "$@" >&2; }
 
 # --- platform detection ----------------------------------------------------
 OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
-ARCH="$(uname -m)"
 
 have_cargo()  { command -v cargo  >/dev/null 2>&1; }
-have_swift()  { command -v swift  >/dev/null 2>&1; }
 have_pnpm()   { command -v pnpm   >/dev/null 2>&1; }
 have_java()   { command -v java   >/dev/null 2>&1; }
 have_gradlew(){ [[ -x "$ROOT/packages/mobile/android/gradlew" ]]; }
@@ -64,23 +60,21 @@ have_android_sdk() {
 }
 
 want_cli=true
-want_macos=true
 want_android=true
 want_browser=true
 want_web=true
 
 if [[ $# -gt 0 ]]; then
-  want_cli=false; want_macos=false; want_android=false
+  want_cli=false; want_android=false
   want_browser=false; want_web=false
   for arg in "$@"; do
     case "$arg" in
       --cli)     want_cli=true ;;
-      --macos)   want_macos=true ;;
       --android) want_android=true ;;
       --browser) want_browser=true ;;
       --web)     want_web=true ;;
       -h|--help)
-        sed -n '2,22p' "$0"
+        awk 'NR>1 && /^#/{print; next} NR>1{exit}' "$0"
         exit 0
         ;;
       *) err "Unknown flag: $arg"; exit 1 ;;
@@ -99,13 +93,6 @@ install_cli() {
   if [[ ":$PATH:" != *":$INSTALL_DIR:"* ]]; then
     log warn "Add it to your PATH: export PATH=\"$INSTALL_DIR:\$PATH\""
   fi
-}
-
-install_macos() {
-  [[ "$OS" == "darwin" ]] || { log warn "macos: skipped (not macOS)"; return; }
-  have_swift || { log warn "macos: skipped (swift not found)"; return; }
-  log info "macos: building and installing Omni.app"
-  make -C "$ROOT/packages/desktop/macos" install
 }
 
 install_android() {
@@ -170,7 +157,6 @@ install_web() {
 log info "Building Omni from source ($ROOT)"
 
 if $want_cli;     then install_cli; fi
-if $want_macos;   then install_macos; fi
 if $want_android; then install_android; fi
 if $want_browser; then install_browser; fi
 if $want_web;     then install_web; fi

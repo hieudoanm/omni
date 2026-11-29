@@ -1,8 +1,7 @@
 # Contributing to omni
 
 Thanks for contributing to Omni, a personal toolbox spanning Android, iOS,
-macOS, a Rust CLI, a browser extension, a VS Code theme, and a static web
-page — one monorepo, one CI pipeline, one rolling `latest` release.
+a Rust CLI, a browser extension, a VS Code theme, and a static web page — one monorepo, one CI pipeline, one rolling `latest` release.
 
 ## Read this first
 
@@ -14,7 +13,6 @@ contribution workflow.
 
 - `packages/mobile/android` — Kotlin + Jetpack Compose.
 - `packages/mobile/ios` — Swift + SwiftUI (Xcode project via xcodegen).
-- `packages/desktop/macos` — Swift + SwiftUI menu-bar app.
 - `packages/cli` — Rust CLI (the shipped `omni` binary).
 - `packages/cli.go` — legacy Go implementation kept as the port reference.
 - `packages/extensions/browser` — Manifest V3 browser extension.

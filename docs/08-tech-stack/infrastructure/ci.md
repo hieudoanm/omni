@@ -34,24 +34,6 @@ android:
         path: packages/mobile/android/app/build/outputs/apk/debug/*.apk
 ```
 
-### macOS (macos-latest)
-
-```yaml
-macos:
-  runs-on: macos-latest
-  steps:
-    - uses: actions/checkout@v4
-    - run: make format
-    - run: make lint
-    - run: make test
-    - run: make build
-    - run: make app
-    - uses: actions/upload-artifact@v4
-      with:
-        name: macos-app
-        path: packages/desktop/macos/build/Omni.app
-```
-
 ### CLI (ubuntu-latest)
 
 ```yaml
@@ -60,7 +42,8 @@ cli:
   steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-go@v5
-      with: { go-version: '1.23', cache-dependency-path: packages/cli.go/go.sum }
+      with:
+        { go-version: '1.23', cache-dependency-path: packages/cli.go/go.sum }
     - uses: goto-bus-stop/setup-zig@v2
       with: { version: 0.13.0 }
     - run: make format
@@ -84,7 +67,12 @@ browser:
     - uses: pnpm/action-setup@v4
       with: { version: 12.15.0 }
     - uses: actions/setup-node@v4
-      with: { node-version: 26.12.1, cache: 'pnpm', cache-dependency-path: pnpm-lock.yaml }
+      with:
+        {
+          node-version: 26.12.1,
+          cache: 'pnpm',
+          cache-dependency-path: pnpm-lock.yaml
+        }
     - run: pnpm install --frozen-lockfile
       working-directory: packages/extensions/browser
     - run: pnpm lint
@@ -103,7 +91,7 @@ browser:
 
 ```yaml
 release-latest:
-  needs: [android, macos, cli, browser]
+  needs: [android, cli, browser]
   if: github.ref == 'refs/heads/master' && github.event_name == 'push'
   runs-on: ubuntu-latest
   permissions: { contents: write }
@@ -113,18 +101,16 @@ release-latest:
     - uses: actions/download-artifact@v4
       with: { name: android-apk, path: dist/android }
     - uses: actions/download-artifact@v4
-      with: { name: macos-app, path: dist/macos }
     - uses: actions/download-artifact@v4
       with: { name: browser-extension, path: dist/browser }
     - uses: softprops/action-gh-release@v2
       with:
         tag_name: latest
-        name: "Omni Latest"
+        name: 'Omni Latest'
         make_latest: true
         files: |
           dist/cli/*
           dist/android/*.apk
-          dist/macos/*
           dist/browser/**
 ```
 

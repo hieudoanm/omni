@@ -171,11 +171,6 @@ jobs:
           pattern: cli-omni-*
           path: dist/cli
           merge-multiple: true
-      - name: Download macOS app
-        uses: actions/download-artifact@v8.0.2
-        with:
-          name: macos-app
-          path: dist/macos
       - name: Download browser extension
         uses: actions/download-artifact@v8.0.2
         with:
