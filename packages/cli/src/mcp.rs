@@ -83,12 +83,10 @@ fn annotations_for(name: &str) -> Value {
 fn hints_for(name: &str) -> (bool, bool, bool, bool) {
     const RO: (bool, bool, bool, bool) = (true, false, true, false);
     const OPEN_RO: (bool, bool, bool, bool) = (true, false, true, true);
-    const WRITE: (bool, bool, bool, bool) = (false, false, true, false);
     const OPEN_WRITE: (bool, bool, bool, bool) = (false, false, false, true);
 
     // Commands that write files or clear local state.
     match name {
-        "openapi.openapi2postman" => return WRITE,
         "openrouter.serve" | "openrouter.hook" | "openrouter.code" => {
             return OPEN_WRITE;
         }
@@ -155,13 +153,7 @@ fn telegram_hints(name: &str) -> (bool, bool, bool, bool) {
 
 /// True when the command reaches an external network service.
 fn open_world(name: &str) -> bool {
-    const PREFIXES: &[&str] = &[
-        "write.",
-        "chess.com.",
-        "chess.lichess.",
-        "gemini.",
-        "openrouter.",
-    ];
+    const PREFIXES: &[&str] = &["write.", "gemini.", "openrouter."];
     PREFIXES.iter().any(|p| name.starts_with(p))
 }
 
@@ -187,10 +179,7 @@ fn is_non_idempotent(name: &str) -> bool {
                 | "casino.baccarat.play"
         );
     }
-    matches!(
-        name,
-        "colors.random" | "colors.palette" | "chess.play" | "chess.setup" | "chess.chess960.random"
-    )
+    matches!(name, "colors.random" | "colors.palette")
 }
 
 fn flag_kind(arg: &clap::Arg) -> FlagKind {
@@ -695,7 +684,6 @@ mod tests {
             .collect();
         for expected in [
             "casino.coin",
-            "chess.fen",
             "colors.random",
             "write.summarize",
             "telegram.message.send",
@@ -744,16 +732,6 @@ mod tests {
                 "openWorldHint": false,
             })
         );
-        // Local writes: not read-only, still idempotent.
-        assert_eq!(
-            hints("openapi.openapi2postman")["readOnlyHint"],
-            json!(false)
-        );
-        assert_eq!(
-            hints("openapi.openapi2postman")["idempotentHint"],
-            json!(true)
-        );
-        assert_eq!(hints("chess.fen")["readOnlyHint"], json!(true));
         // Remote delete.
         assert_eq!(
             hints("telegram.webhook.delete")["destructiveHint"],

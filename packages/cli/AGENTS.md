@@ -28,20 +28,18 @@ Version comes from `build.rs`: `OMNI_VERSION` env var if set, otherwise
 All Go modules are ported. Most have since been migrated out — the crate now
 contains only the games/bots/LLM front-end half:
 
-| Module       | Notes                                                                                         |
-| ------------ | --------------------------------------------------------------------------------------------- |
-| `version`    | `OMNI_VERSION` env or `date-sha` from build.rs                                                |
-| `completion` | bash/zsh/fish via `clap_complete`                                                             |
-| `mcp`        | `mcp serve`/`--http` JSON-RPC server; tools exec via subprocess                               |
-| `openapi`    | validate + openapi2postman (JSON/YAML via serde_yml)                                          |
-| `write`      | summarize/grammar/rewrite/translate via OpenRouter                                            |
-| `colors`     | hex/rgb/hcl/oklch/palette/random + figma list/name/hex/palettes                               |
-| `casino`     | blackjack/poker/baccarat/slots/coin/dice/roulette; play cmds are ratatui TUIs (src/tui/)      |
-| `openrouter` | models/status/serve/hook + `code` TUI — tool calls with y/N approval                          |
-| `games`      | anagram/reaction/recall/typerace/wordle — interactive stdin prompts                           |
-| `chess`      | elo, chess960, fen, pgn, play, setup + lichess/com APIs — shakmaty, hand-rolled PGN tokenizer |
-| `telegram`   | all 60 Bot API leaves — token via --token/TELEGRAM_BOT_TOKEN                                  |
-| `gemini`     | `code` TUI (ratatui) — model list + slash commands, GEMINI_API_KEY                            |
+| Module       | Notes                                                                                    |
+| ------------ | ---------------------------------------------------------------------------------------- |
+| `version`    | `OMNI_VERSION` env or `date-sha` from build.rs                                           |
+| `completion` | bash/zsh/fish via `clap_complete`                                                        |
+| `mcp`        | `mcp serve`/`--http` JSON-RPC server; tools exec via subprocess                          |
+| `write`      | summarize/grammar/rewrite/translate via OpenRouter                                       |
+| `colors`     | hex/rgb/hcl/oklch/palette/random + figma list/name/hex/palettes                          |
+| `casino`     | blackjack/poker/baccarat/slots/coin/dice/roulette; play cmds are ratatui TUIs (src/tui/) |
+| `openrouter` | models/status/serve/hook + `code` TUI — tool calls with y/N approval                     |
+| `games`      | anagram/reaction/recall/typerace/wordle — interactive stdin prompts                      |
+| `telegram`   | all 60 Bot API leaves — token via --token/TELEGRAM_BOT_TOKEN                             |
+| `gemini`     | `code` TUI (ratatui) — model list + slash commands, GEMINI_API_KEY                       |
 
 ## Removed modules
 
@@ -50,11 +48,12 @@ were deleted — ported to the open-deck server as HTTP endpoints
 (`/net/*`, `/ports/*`, `/system/*`) or covered by OpenDeck client widgets.
 
 `search`, `gh`, `docsify`, `data`, `file`, `pdf`, `image`, `video`, `web`,
-`crypto`, `semver`, `doi`, `english`, `better`, and `history` were migrated to
+`crypto`, `semver`, `doi`, `english`, `better`, `history`, and `chess` were migrated to
 the agent harness (`hieudoanm/crates/harness/src/tools/`, served as MCP tools
 by the `hieudoanm-tools` binary) and deleted here. `requests.rs` stays —
-`gemini`, `openrouter`, `write`, `telegram`, and `chess` still use it.
-`browser.rs` moved with `web`.
+`gemini`, `openrouter`, `write`, and `telegram` still use it.
+`browser.rs` moved with `web`. `openapi` was removed — covered by the `api`
+repo's converter (`api convert` + `api-mcp` tools).
 
 ## Key conventions
 

@@ -8,7 +8,6 @@
 │   ├── [version.rs](./src/version.rs)          # version command
 │   ├── [completion.rs](./src/completion.rs)    # shell completion (clap_complete)
 │   ├── [write.rs](./src/write.rs)              # write summarize/grammar/rewrite/translate
-│   ├── [openapi.rs](./src/openapi.rs)          # openapi validate + openapi2postman
 │   ├── [mcp.rs](./src/mcp.rs)                  # MCP JSON-RPC stdio server + tool exec
 │   ├── [mcp/http.rs](./src/mcp/http.rs)        # MCP streamable-HTTP transport
 │   ├── colors/                                 # colour conversion + Figma palettes
@@ -39,12 +38,6 @@
 │   │   ├── status.rs                            # probe -> OK/ratelimited/restricted/error
 │   │   ├── serve.rs                             # GET / + POST /chat server
 │   │   └── hook.rs                              # Telegram webhook + ngrok
-│   ├── chess/                                   # elo/chess960/fen/pgn/play/setup + lichess/com APIs
-│   │   ├── [mod.rs](./src/chess/mod.rs)
-│   │   ├── [pgn_parse.rs](./src/chess/pgn_parse.rs)  # PGN tokenizer (tags/comments/variations/NAGs)
-│   │   ├── [internal.rs](./src/chess/internal.rs)    # lichess client + helpers
-│   │   ├── lichess/                            # user/puzzle/game/player/tv/streamer/crosstable/tournament/team/study/tablebase/opening
-│   │   └── com/                                # club/country/leaderboards/match/player/puzzle/streamer/titled/tournament
 │   ├── telegram/                                # all 60 Bot API leaves (16 groups)
 │   │   ├── [mod.rs](./src/telegram/mod.rs)
 │   │   └── [internal.rs](./src/telegram/internal.rs)  # token resolution + POST wrapper

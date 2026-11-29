@@ -9,7 +9,7 @@ The utilitarian modules have been migrated out: `net`/`system`/`port`/`time`/
 `calc`/`convert`/`crypto qrcode` moved to the
 [open-deck server](https://github.com/hieudoanm/open.deck), and
 `search`/`gh`/`docsify`/`data`/`file`/`pdf`/`image`/`video`/`web`/`crypto`/
-`semver`/`doi`/`english`/`better`/`history` now live in the `harness`
+`semver`/`doi`/`english`/`better`/`history`/`chess` now live in the `harness`
 crate (`hieudoanm-tools` MCP server). What remains is the games, bots, and
 LLM front-end half:
 
@@ -17,7 +17,6 @@ LLM front-end half:
 - `completion` — bash/zsh/fish scripts via `clap_complete`
 - `mcp` — `serve`: JSON-RPC 2.0 MCP server over stdio (plus `--http`
   streamable-HTTP transport) exposing all commands as tools
-- `openapi` — `validate`, `openapi2postman` (JSON/YAML specs)
 - `write` — `summarize`, `grammar`, `rewrite`, `translate` (OpenRouter)
 - `colors` — `hex`, `rgb`, `hcl`, `oklch`, `palette`, `random`,
   `figma` (`list`/`name`/`hex`/`palettes`)
@@ -28,7 +27,6 @@ LLM front-end half:
   `hook` (Telegram webhook + ngrok), `code` (agentic REPL with tool approval)
 - `games` — `anagram`, `reaction`, `recall`, `typerace`, `wordle`
   (interactive stdin prompts; `wordle --json` emits the result)
-- `chess` — `elo`, `chess960`, `fen`, `pgn`, `play`, `setup`, `lichess`, `com`
 - `telegram` — `bot`, `callback`, `chat`, `contact`, `dice`, `forum`, `game`,
   `gift`, `inline`, `invoice`, `location`, `message`, `poll`, `sticker`,
   `venue`, `webhook`

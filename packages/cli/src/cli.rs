@@ -1,13 +1,11 @@
 use clap::{CommandFactory, FromArgMatches, Parser, Subcommand};
 
 use crate::casino;
-use crate::chess;
 use crate::colors;
 use crate::completion;
 use crate::games;
 use crate::gemini;
 use crate::mcp;
-use crate::openapi;
 use crate::openrouter;
 use crate::telegram;
 use crate::version;
@@ -18,7 +16,7 @@ use crate::write;
     name = "omni",
     about = "Hieu Doan's personal CLI toolbox",
     long_about = "A collection of CLI utilities covering games, AI assistants, GitHub, and more.",
-    after_long_help = "Examples:\n  omni casino blackjack\n  omni chess play\n  omni version"
+    after_long_help = "Examples:\n  omni casino blackjack\n  omni telegram bot get-me\n  omni version"
 )]
 pub struct Cli {
     #[command(subcommand)]
@@ -33,8 +31,6 @@ pub enum Command {
     Version(version::Args),
     /// MCP server exposing CLI tools to AI agents
     Mcp(mcp::McpArgs),
-    /// OpenAPI related tools
-    Openapi(openapi::OpenapiArgs),
     /// AI-powered text tools using OpenRouter
     Write(write::WriteArgs),
     /// Color conversion and palette generation tools
@@ -45,8 +41,6 @@ pub enum Command {
     Openrouter(openrouter::OpenrouterArgs),
     /// Play games in the terminal
     Games(games::GamesArgs),
-    /// Chess tools: Elo, Chess960, FEN/PGN, Lichess and Chess.com
-    Chess(chess::ChessArgs),
     /// Telegram bot and message tools
     Telegram(telegram::TelegramArgs),
     /// Interact with Google Gemini AI models
@@ -59,13 +53,11 @@ pub fn dispatch(matches: &clap::ArgMatches) -> anyhow::Result<()> {
         Command::Completion(args) => completion::run(&args),
         Command::Version(args) => version::run(&args),
         Command::Mcp(args) => mcp::run(&args),
-        Command::Openapi(args) => openapi::run(&args),
         Command::Write(args) => write::run(&args),
         Command::Colors(args) => colors::run(&args),
         Command::Casino(args) => casino::run(&args),
         Command::Openrouter(args) => openrouter::run(&args),
         Command::Games(args) => games::run(&args),
-        Command::Chess(args) => chess::run(&args),
         Command::Telegram(args) => telegram::run(&args),
         Command::Gemini(args) => gemini::run(&args),
     }

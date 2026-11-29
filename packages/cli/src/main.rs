@@ -1,12 +1,10 @@
 mod casino;
-mod chess;
 mod cli;
 mod colors;
 mod completion;
 mod games;
 mod gemini;
 mod mcp;
-mod openapi;
 mod openrouter;
 mod requests;
 mod telegram;
