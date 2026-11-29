@@ -1,5 +1,5 @@
 use crate::browser;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use serde::Serialize;
 use std::time::Duration;
@@ -70,7 +70,7 @@ fn parse_duration(s: &str) -> Result<Duration> {
         _ => {
             return Err(anyhow!(
                 "invalid delay {s:?}: use format like 500ms, 2s, 1m"
-            ))
+            ));
         }
     };
     Ok(Duration::from_secs_f64(n * mult))

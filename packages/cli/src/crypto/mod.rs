@@ -6,7 +6,6 @@ pub mod internal;
 pub mod jwt;
 pub mod keygen;
 pub mod passwd;
-pub mod qrcode;
 pub mod totp;
 pub mod uuid_gen;
 
@@ -34,8 +33,6 @@ pub enum CryptoCommand {
     Keygen(keygen::KeygenArgs),
     /// Generate secure random passwords
     Passwd(passwd::PasswdArgs),
-    /// Encode and decode QR codes
-    Qrcode(qrcode::QrcodeArgs),
     /// Encrypt a file with AES-256-GCM
     Encrypt(encrypt::EncryptArgs),
     /// Decrypt a file encrypted with crypto encrypt
@@ -54,7 +51,6 @@ pub fn run(args: &CryptoArgs) -> Result<()> {
         Some(CryptoCommand::Jwt(a)) => jwt::run(a),
         Some(CryptoCommand::Keygen(a)) => keygen::run(a, json),
         Some(CryptoCommand::Passwd(a)) => passwd::run(a, json),
-        Some(CryptoCommand::Qrcode(a)) => qrcode::run(a),
         Some(CryptoCommand::Encrypt(a)) => encrypt::run(a, json),
         Some(CryptoCommand::Decrypt(a)) => decrypt::run(a, json),
         Some(CryptoCommand::Totp(a)) => totp::run(a, json),
@@ -68,7 +64,6 @@ pub fn run(args: &CryptoArgs) -> Result<()> {
             println!("  jwt       Encode and decode JWTs");
             println!("  keygen    Generate SSH-style key pairs");
             println!("  passwd    Generate secure random passwords");
-            println!("  qrcode    Encode and decode QR codes");
             println!("  encrypt   Encrypt a file with AES-256-GCM");
             println!("  decrypt   Decrypt a file encrypted with crypto encrypt");
             println!("  totp      Generate TOTP codes");

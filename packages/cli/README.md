@@ -8,32 +8,21 @@ A personal CLI toolbox — Rust port of the Go implementation in
 Phased port. Currently implemented:
 
 - `version` — print version (`OMNI_VERSION` env or `date-sha` from build.rs)
-- `convert` — all 16 subcommands: `base64 encode|decode`, `braille`, `camelcase`,
-  `capitalise`, `count`, `deburr`, `kebabcase`, `lorem`, `lowercase`, `morse`,
-  `pascalcase`, `slug`, `snakecase`, `uppercase`, `url`
 - `history` — `list`, `search`, `clear`, `stats` (`~/.omni/history.jsonl`)
 - `completion` — bash/zsh/fish scripts via `clap_complete`
 - `english` — `define` dictionary lookup
-- `port` — `check`, `find`, `scan`
 - `semver` — `validate`, `compare`, `sort`, plus root `--bump`/`--range`
 - `doi` — `fetch`, `cite`, `ref`, `validate` (Crossref metadata, APA output)
 - `write` — `summarize`, `grammar`, `rewrite`, `translate` (OpenRouter)
 - `openapi` — `validate`, `openapi2postman` (JSON/YAML specs)
 - `mcp` — `serve`: JSON-RPC 2.0 MCP server over stdio exposing all ported
   commands as tools
-- `calc` — all 20 subcommands (`eval`, `bmi`, `loan`, `tax`, `unit`, …)
-- `time` — `age`, `clock now`, `cron`, `epoch`, `pomodoro`, `stopwatch`,
-  `timer`, `until`, `world` (chrono + chrono-tz)
 - `better` — `du`, `env`, `find`, `ls`, `ps`, `psaux`, `which`
-- `system` — `info`, `env`, `path`, `disk` (+ `stats`), `battery`,
-  `monitor`, `clipboard` (sysinfo + rusqlite)
 - `data` — `archive`, `csv`, `ebook`, `excel` (`info`/`to-csv`/`to-json`),
   `json`, `split`, `yml`
 - `search` — `files`, `text`, `code`, `web` (DuckDuckGo lite)
 - `file` — `checksum`, `chmod`, `count`, `duplicates`, `edit`, `grep`,
   `head`, `read`, `size`, `stats`, `tail`, `type`, `write`
-- `net` — `cert` (`info`/`check`), `http`, `ip` (+ `dns`), `ping`,
-  `serve`, `status`, `whois`, `wifi`
 - `video` — `compress`, `convert`, `extract-audio`, `mute`, `resize`,
   `subtitles`, `to-gif`, `to-mp3`, `trim` (ffmpeg)
 - `colors` — `hex`, `rgb`, `hcl`, `oklch`, `palette`, `random`,
@@ -41,7 +30,7 @@ Phased port. Currently implemented:
 - `gh` — `coc`, `ignore`, `languages`, `license`, `og`
 - `docsify` — `cobra`, `obsidian`, `scan`, `tree`
 - `crypto` — `hash`, `jwt` (`encode`/`decode`), `keygen`, `passwd`,
-  `uuid`, `totp`, `encrypt`, `decrypt`, `qrcode` (`encode`/`decode`),
+  `uuid`, `totp`, `encrypt`, `decrypt`,
   `barcode` (`encode`/`decode`)
 - `casino` — `blackjack` (`cheatsheet`/`count`/`play`), `poker`
   (`odds`/`play`), `baccarat` (`play`/`strategy`), `slots`, `coin`,
@@ -68,7 +57,12 @@ Phased port. Currently implemented:
   `security` (encrypt/decrypt) — lopdf for manipulation, hayro for
   rasterisation, tesseract for OCR
 
-All 33 Go modules are ported. See `AGENTS.md` for the status table.
+All remaining Go modules are ported. The `convert`, `port`, `calc`, `time`,
+`system`, and `net` modules were removed — their functionality moved to the
+[open-deck server](https://github.com/hieudoanm/open.deck) (`/net/*`,
+`/ports/*`, `/system/*` endpoints) or is covered by the OpenDeck clients
+(clock/calc/converter widgets). `crypto qrcode` was likewise dropped.
+See `AGENTS.md` for the status table.
 
 ## Commands
 

@@ -1,5 +1,5 @@
 use super::internal;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use hmac::{Hmac, KeyInit, Mac};
 use sha2::Sha256;

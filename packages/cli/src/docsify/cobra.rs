@@ -1,6 +1,6 @@
 //! Port of docsify cobra: scans Go source for `&cobra.Command{}` definitions
 //! using tree-sitter-go (the Go original uses go/ast).
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use std::collections::{HashMap, HashSet};
 use std::io::Write;

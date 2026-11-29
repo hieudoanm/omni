@@ -1,5 +1,5 @@
 //! Shared crypto helpers.
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use sha2::{Digest, Sha256};
 
 pub fn compute_hash(input: &[u8], algorithm: &str) -> Result<String> {

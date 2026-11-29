@@ -1,6 +1,6 @@
 use crate::pdf::internal::*;
-use anyhow::bail;
 use anyhow::Result;
+use anyhow::bail;
 use clap::Args;
 
 #[derive(Args)]

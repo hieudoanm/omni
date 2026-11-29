@@ -1,6 +1,6 @@
 //! Game export by ID.
 use crate::chess::lichess::client;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use serde_json::Value;
 

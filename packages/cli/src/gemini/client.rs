@@ -1,5 +1,5 @@
 //! Minimal Gemini generateContent client (mirrors libs/api/gemini.google.com).
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 

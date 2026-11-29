@@ -136,11 +136,7 @@ fn sort_entries(entries: &mut [Entry], by_time: bool, by_size: bool, reverse: bo
         } else {
             a.name.to_lowercase().cmp(&b.name.to_lowercase())
         };
-        if reverse {
-            ord.reverse()
-        } else {
-            ord
-        }
+        if reverse { ord.reverse() } else { ord }
     });
 }
 

@@ -3,16 +3,16 @@
 use super::config;
 use super::lib::{self, Model, ProbeResult, ProbeStatus};
 use crate::tui::chat::{self, ChatInput, ChatLog, ChatView, Role};
-use crate::tui::{key_name, AppEvent, TuiApp};
+use crate::tui::{AppEvent, TuiApp, key_name};
 use anyhow::Result;
 use clap::Args;
 use ratatui::text::Line;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::path::Path;
 use std::process::{Command, Stdio};
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::sync::mpsc::{channel, Receiver};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::mpsc::{Receiver, channel};
 use std::time::{Duration, Instant};
 
 #[derive(Args)]
@@ -224,13 +224,15 @@ fn probe_models(models: &[Model], api_key: &str) -> Vec<ProbeResult> {
         let results = results.clone();
         let api_key = api_key.clone();
         let models = models.clone();
-        handles.push(std::thread::spawn(move || loop {
-            let i = idx.fetch_add(1, Ordering::SeqCst);
-            if i >= models.len() {
-                break;
+        handles.push(std::thread::spawn(move || {
+            loop {
+                let i = idx.fetch_add(1, Ordering::SeqCst);
+                if i >= models.len() {
+                    break;
+                }
+                let r = lib::probe_model(&models[i], &api_key);
+                *results[i].lock().unwrap() = Some(r);
             }
-            let r = lib::probe_model(&models[i], &api_key);
-            *results[i].lock().unwrap() = Some(r);
         }));
     }
     for h in handles {

@@ -1,4 +1,4 @@
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use hmac::{Hmac, KeyInit, Mac};
 use sha2::{Sha256, Sha384, Sha512};
@@ -58,7 +58,7 @@ pub fn run(args: &EncodeArgs, json: bool) -> Result<()> {
         other => {
             return Err(anyhow!(
                 "unsupported algorithm: {other} (use HS256, HS384, HS512)"
-            ))
+            ));
         }
     };
     let token = format!("{signing_input}.{}", b64url(&sig));

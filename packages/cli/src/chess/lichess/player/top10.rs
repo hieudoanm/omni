@@ -1,6 +1,6 @@
 //! Top 10 players across all perf types.
 use crate::chess::lichess::client;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use serde_json::Value;
 

@@ -1,5 +1,5 @@
 //! Shared casino card types and helpers.
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use rand::seq::SliceRandom;
 use std::fmt;
 

@@ -1,14 +1,14 @@
 //! Interactive Texas Hold'em TUI (port of the Go Bubble Tea program).
-use super::super::internal::{cards_display, new_shuffled_deck, Card};
+use super::super::internal::{Card, cards_display, new_shuffled_deck};
 use super::hand::{self, Rank};
 use crate::tui::theme;
-use crate::tui::{key_name, AppEvent, TuiApp};
+use crate::tui::{AppEvent, TuiApp, key_name};
 use anyhow::Result;
 use clap::Args;
+use ratatui::Frame;
 use ratatui::layout::{Alignment, Rect};
 use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
-use ratatui::Frame;
 use std::cmp::Ordering;
 
 #[derive(Args)]

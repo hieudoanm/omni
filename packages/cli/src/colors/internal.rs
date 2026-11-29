@@ -1,5 +1,5 @@
 //! Color-space conversions ported from cli.go/src/cmd/colors/internal.
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
 pub const PI: f64 = std::f64::consts::PI;
 

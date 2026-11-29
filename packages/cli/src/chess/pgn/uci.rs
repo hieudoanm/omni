@@ -1,9 +1,9 @@
 //! PGN -> UCI converter.
 use super::super::pgn_parse;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use serde_json::json;
-use shakmaty::{fen::Fen, san::San, CastlingMode, Position};
+use shakmaty::{CastlingMode, Position, fen::Fen, san::San};
 
 #[derive(Args)]
 pub struct UciArgs {

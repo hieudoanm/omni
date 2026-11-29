@@ -42,7 +42,7 @@ fn pick(charset: &str) -> Result<char> {
     Ok(bytes[internal::rand_index(bytes.len())?] as char)
 }
 
-fn gen(
+fn generate(
     length: usize,
     digits: bool,
     symbols: bool,
@@ -77,7 +77,7 @@ fn gen(
 pub fn run(args: &PasswdArgs, json: bool) -> Result<()> {
     let mut passwords = Vec::new();
     for _ in 0..args.count {
-        passwords.push(gen(
+        passwords.push(generate(
             args.length,
             args.digits,
             args.symbols,

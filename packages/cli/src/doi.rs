@@ -1,5 +1,5 @@
 use crate::requests;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::{Args as ClapArgs, Subcommand};
 use serde::{Deserialize, Serialize};
 use std::io::{self, Write};

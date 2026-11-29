@@ -1,4 +1,4 @@
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
 pub fn extract_video_id(input: &str) -> Result<String> {
     let input = input.trim();

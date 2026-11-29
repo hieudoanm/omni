@@ -1,7 +1,7 @@
 //! Chess960 setup helper (ported from cli.go chess/setup).
 use crate::chess::chess960::positions::POSITIONS;
 use crate::chess::lichess::cloud_eval;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use std::io::{self, Write};
 

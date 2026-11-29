@@ -2,11 +2,7 @@
 use crate::casino::internal::Card;
 
 pub fn card_value(c: Card) -> i32 {
-    if c.rank >= 10 {
-        0
-    } else {
-        c.rank
-    }
+    if c.rank >= 10 { 0 } else { c.rank }
 }
 
 pub fn hand_sum(cards: &[Card]) -> i32 {

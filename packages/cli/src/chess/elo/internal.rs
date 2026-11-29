@@ -1,5 +1,5 @@
 //! Elo math (ported from cli.go chess/elo/internal/math.go).
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
 pub fn expected_score(player: f64, opponent: f64) -> f64 {
     1.0 / (1.0 + 10f64.powf((opponent - player) / 400.0))

@@ -1,7 +1,7 @@
 use crate::pdf::internal::*;
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use clap::Args;
-use lopdf::{dictionary, Object, Stream};
+use lopdf::{Object, Stream, dictionary};
 use std::path::Path;
 
 #[derive(Args)]

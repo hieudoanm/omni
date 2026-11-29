@@ -3,7 +3,7 @@ use crate::cli;
 mod http;
 use anyhow::Result;
 use clap::{Args as ClapArgs, Subcommand};
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 use std::io::{BufRead, Write};
 use std::process::Command;
 
@@ -94,7 +94,7 @@ fn hints_for(name: &str) -> (bool, bool, bool, bool) {
         "data.archive" | "data.ebook" | "data.excel.to-csv" | "data.split" => return WRITE,
         "docsify.cobra" | "docsify.obsidian" | "docsify.scan" | "docsify.tree" => return WRITE,
         "openapi.openapi2postman" => return WRITE,
-        "net.serve" | "openrouter.serve" | "openrouter.hook" | "openrouter.code" => {
+        "openrouter.serve" | "openrouter.hook" | "openrouter.code" => {
             return OPEN_WRITE;
         }
         _ => {}
@@ -188,7 +188,6 @@ fn open_world(name: &str) -> bool {
     const PREFIXES: &[&str] = &[
         "english.",
         "doi.",
-        "port.",
         "write.",
         "chess.com.",
         "chess.lichess.",
@@ -197,9 +196,7 @@ fn open_world(name: &str) -> bool {
         "gemini.",
         "openrouter.",
     ];
-    name == "calc.currency"
-        || (name.starts_with("net.") && name != "net.wifi")
-        || PREFIXES.iter().any(|p| name.starts_with(p))
+    PREFIXES.iter().any(|p| name.starts_with(p))
 }
 
 /// True for commands whose output differs between identical invocations
@@ -226,10 +223,8 @@ fn is_non_idempotent(name: &str) -> bool {
     }
     matches!(
         name,
-        "calc.random"
-            | "colors.random"
+        "colors.random"
             | "colors.palette"
-            | "convert.lorem"
             | "crypto.uuid"
             | "crypto.keygen"
             | "crypto.passwd"
@@ -237,9 +232,6 @@ fn is_non_idempotent(name: &str) -> bool {
             | "chess.play"
             | "chess.setup"
             | "chess.chess960.random"
-            | "time.pomodoro"
-            | "time.stopwatch"
-            | "time.timer"
     )
 }
 
@@ -747,11 +739,10 @@ mod tests {
             .map(|t| t["name"].as_str().expect("tool name"))
             .collect();
         for expected in [
-            "convert.base64.encode",
+            "crypto.uuid",
             "file.read",
             "file.write",
             "history.clear",
-            "net.serve",
             "search.web",
             "telegram.message.send",
             "version",
@@ -791,7 +782,7 @@ mod tests {
         };
         // Pure local reads.
         assert_eq!(
-            hints("convert.base64.encode"),
+            hints("semver.validate"),
             json!({
                 "readOnlyHint": true,
                 "destructiveHint": false,
@@ -818,19 +809,18 @@ mod tests {
         );
         assert_eq!(hints("telegram.bot.get-me")["readOnlyHint"], json!(true));
         // Servers and remote config are neither read-only nor idempotent.
-        for name in ["net.serve", "openrouter.serve", "openrouter.code"] {
+        for name in ["openrouter.serve", "openrouter.code"] {
             let ann = hints(name);
             assert_eq!(ann["readOnlyHint"], json!(false), "{name}");
             assert_eq!(ann["idempotentHint"], json!(false), "{name}");
             assert_eq!(ann["openWorldHint"], json!(true), "{name}");
         }
         // Random/interactive tools are read-only but not idempotent.
-        for name in ["calc.random", "games.wordle", "crypto.uuid"] {
+        for name in ["colors.random", "games.wordle", "crypto.uuid"] {
             let ann = hints(name);
             assert_eq!(ann["readOnlyHint"], json!(true), "{name}");
             assert_eq!(ann["idempotentHint"], json!(false), "{name}");
         }
-        assert_eq!(hints("net.wifi")["openWorldHint"], json!(false));
     }
 
     #[test]

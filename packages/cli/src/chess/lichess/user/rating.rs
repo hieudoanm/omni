@@ -1,6 +1,6 @@
 //! User rating history.
 use crate::chess::lichess::client;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use chrono::NaiveDate;
 use clap::Args;
 use serde_json::Value;

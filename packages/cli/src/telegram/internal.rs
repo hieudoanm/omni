@@ -1,5 +1,5 @@
 //! Telegram Bot API helpers.
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use serde_json::Value;
 
 pub fn api_url(token: &str, method: &str) -> String {

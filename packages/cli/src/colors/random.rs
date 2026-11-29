@@ -1,4 +1,4 @@
-use super::internal::{random_hex, Hex};
+use super::internal::{Hex, random_hex};
 use anyhow::Result;
 use clap::Args;
 

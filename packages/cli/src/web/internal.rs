@@ -1,5 +1,5 @@
 //! Shared helpers for the web module.
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use scraper::{Html, Selector};
 
 /// Fetch a page with a plain HTTP GET (30s timeout, TableParser UA).

@@ -1,6 +1,6 @@
 use super::hand;
-use crate::casino::internal::{parse_card, Card};
-use anyhow::{anyhow, Result};
+use crate::casino::internal::{Card, parse_card};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use rand::seq::SliceRandom;
 use serde::Serialize;

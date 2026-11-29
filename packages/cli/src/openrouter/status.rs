@@ -1,6 +1,6 @@
 use super::config;
 use super::lib::{self, ProbeResult, ProbeStatus};
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use serde::Serialize;
 use std::sync::{Arc, Mutex};
@@ -69,14 +69,16 @@ pub fn run(args: &StatusArgs, json: bool) -> Result<()> {
         let results = Arc::clone(&results);
         let next = Arc::clone(&next);
         let api_key = api_key.clone();
-        handles.push(std::thread::spawn(move || loop {
-            let m = {
-                let mut it = next.lock().unwrap();
-                it.next()
-            };
-            let Some(m) = m else { break };
-            let r = lib::probe_model(&m, &api_key);
-            results.lock().unwrap().push(r);
+        handles.push(std::thread::spawn(move || {
+            loop {
+                let m = {
+                    let mut it = next.lock().unwrap();
+                    it.next()
+                };
+                let Some(m) = m else { break };
+                let r = lib::probe_model(&m, &api_key);
+                results.lock().unwrap().push(r);
+            }
         }));
     }
     for h in handles {

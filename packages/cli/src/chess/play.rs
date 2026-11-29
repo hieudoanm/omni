@@ -1,7 +1,7 @@
 //! Interactive chess play (ported from cli.go chess/play; notnil/chess -> shakmaty).
 use anyhow::Result;
 use clap::Args;
-use shakmaty::{fen::Fen, san::San, Board, CastlingMode, Color, File, Position, Rank, Square};
+use shakmaty::{Board, CastlingMode, Color, File, Position, Rank, Square, fen::Fen, san::San};
 use std::io::{self, BufRead, Write};
 
 #[derive(Args)]
@@ -60,7 +60,9 @@ pub fn run(args: &PlayArgs) -> Result<()> {
     println!("♟ Chess CLI - Interactive Play");
     println!("Type moves in SAN (e.g., e4, Nf3). Type 'exit' to quit.");
     if args.blind {
-        println!("Blind mode is ON. Board will not be displayed. Type 'show' to view the board temporarily.");
+        println!(
+            "Blind mode is ON. Board will not be displayed. Type 'show' to view the board temporarily."
+        );
     }
     println!();
 

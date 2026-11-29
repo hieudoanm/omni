@@ -1,5 +1,5 @@
-use anyhow::{anyhow, Result};
-use calamine::{open_workbook_auto, Data, Reader, Sheets};
+use anyhow::{Result, anyhow};
+use calamine::{Data, Reader, Sheets, open_workbook_auto};
 
 pub struct XlsxSheet {
     pub name: String,

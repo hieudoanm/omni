@@ -1,4 +1,4 @@
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use clap::Args;
 use std::path::Path;
 use std::process::Command;
@@ -17,7 +17,9 @@ pub struct OcrArgs {
 
 pub fn run(args: &OcrArgs) -> Result<()> {
     if Command::new("tesseract").arg("--version").output().is_err() {
-        bail!("tesseract not found: install it first (brew install tesseract / apt install tesseract-ocr)");
+        bail!(
+            "tesseract not found: install it first (brew install tesseract / apt install tesseract-ocr)"
+        );
     }
     let dir = Path::new(&args.file)
         .parent()

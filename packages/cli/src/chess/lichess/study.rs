@@ -1,6 +1,6 @@
 //! Study PGN export.
 use crate::chess::lichess::client;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 
 #[derive(Args)]

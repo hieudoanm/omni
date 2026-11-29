@@ -1,4 +1,4 @@
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use rsa::rand_core as rc10;
 use std::convert::Infallible;
@@ -135,7 +135,7 @@ pub fn run(args: &KeygenArgs, json: bool) -> Result<()> {
         other => {
             return Err(anyhow!(
                 "unsupported algorithm: {other} (use rsa, ecdsa, or ed25519)"
-            ))
+            ));
         }
     }
     if json {

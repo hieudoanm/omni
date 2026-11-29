@@ -1,6 +1,6 @@
 use super::graph::{EdgeKind, Graph, NodeKind};
-use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
 use quick_xml::Writer;
+use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
 use std::fs::File as FsFile;
 use std::io::{BufWriter, Write};
 

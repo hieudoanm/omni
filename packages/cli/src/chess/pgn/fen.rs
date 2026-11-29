@@ -1,10 +1,10 @@
 //! PGN -> per-move FEN + cloud eval table.
 use super::super::pgn_parse;
 use crate::chess::lichess::cloud_eval;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use serde_json::json;
-use shakmaty::{fen::Fen, san::San, CastlingMode, Position};
+use shakmaty::{CastlingMode, Position, fen::Fen, san::San};
 
 #[derive(Args)]
 pub struct FenArgs {

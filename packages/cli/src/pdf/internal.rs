@@ -1,5 +1,5 @@
-use anyhow::{bail, Context, Result};
-use lopdf::{dictionary, Document, Object, ObjectId, Stream};
+use anyhow::{Context, Result, bail};
+use lopdf::{Document, Object, ObjectId, Stream, dictionary};
 use std::collections::HashMap;
 use std::path::Path;
 

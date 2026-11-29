@@ -1,4 +1,4 @@
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use sha2::{Digest, Sha256};
 
 /// Go `internal.SplitLines`: split on '\n', trim trailing '\r'; always yields

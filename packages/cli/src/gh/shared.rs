@@ -1,5 +1,5 @@
 //! Shared GitHub helpers (port of cli.go/src/cmd/gh/shared).
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
 pub fn github_token() -> String {
     std::env::var("GITHUB_TOKEN").unwrap_or_default()

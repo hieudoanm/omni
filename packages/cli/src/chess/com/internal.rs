@@ -1,5 +1,5 @@
 //! Chess.com API helpers.
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use serde_json::Value;
 
 pub const BASE: &str = "https://api.chess.com/pub";

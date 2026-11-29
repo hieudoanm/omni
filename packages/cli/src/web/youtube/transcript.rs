@@ -1,5 +1,5 @@
 //! YouTube transcript fetcher — Innertube API with HTML-scrape fallback.
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use regex::Regex;
 use serde::Deserialize;
 use std::sync::OnceLock;

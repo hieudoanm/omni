@@ -1,7 +1,7 @@
 use super::internal;
 use anyhow::Result;
 use clap::Args;
-use image::{imageops::overlay, RgbaImage};
+use image::{RgbaImage, imageops::overlay};
 
 #[derive(Args)]
 pub struct CombineArgs {

@@ -1,5 +1,5 @@
 //! Shared image helpers.
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use image::{DynamicImage, ImageBuffer, Rgba};
 use std::io::Write;
 use std::path::Path;

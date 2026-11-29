@@ -6,11 +6,6 @@ fn ansi(v: u8) -> Color {
     Color::Indexed(v)
 }
 
-/// `theme.Title` — bold cyan, used for headers and the monitor title.
-pub fn title() -> Style {
-    Style::default().fg(ansi(51)).add_modifier(Modifier::BOLD)
-}
-
 /// Casino screen titles (Go used ANSI 212).
 pub fn screen_title() -> Style {
     Style::default().fg(ansi(212)).add_modifier(Modifier::BOLD)
@@ -29,11 +24,6 @@ pub fn success() -> Style {
 /// Loss / error text and labels.
 pub fn error() -> Style {
     Style::default().fg(ansi(196))
-}
-
-/// `theme.Error` — soft red used by the system monitor.
-pub fn error_soft() -> Style {
-    Style::default().fg(Color::Rgb(0xe5, 0x73, 0x73))
 }
 
 /// Informational cyan (hints, keys, secondary values).

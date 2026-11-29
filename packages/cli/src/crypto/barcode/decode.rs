@@ -1,8 +1,8 @@
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use rxing::common::HybridBinarizer;
 use rxing::oned::{
-    CodaBarReader, Code128Reader, Code39Reader, Code93Reader, EAN13Reader, EAN8Reader, ITFReader,
+    CodaBarReader, Code39Reader, Code93Reader, Code128Reader, EAN8Reader, EAN13Reader, ITFReader,
     UPCAReader, UPCEReader,
 };
 use rxing::{BarcodeFormat, BinaryBitmap, BufferedImageLuminanceSource, DecodeHints, Reader};

@@ -1,5 +1,5 @@
 use super::internal;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use std::io::Read;
 use std::io::Write;

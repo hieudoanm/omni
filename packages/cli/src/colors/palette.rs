@@ -1,4 +1,4 @@
-use super::internal::{hsl_to_hex, is_valid_hex, Hex};
+use super::internal::{Hex, hsl_to_hex, is_valid_hex};
 use anyhow::Result;
 use clap::Args;
 

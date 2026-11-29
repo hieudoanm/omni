@@ -1,5 +1,5 @@
 use anyhow::Result;
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
 #[derive(clap::Args)]
 pub struct Args {
@@ -23,7 +23,9 @@ pub fn run(args: &Args) -> Result<()> {
         anyhow::bail!("--chat-id is required");
     }
     if args.action.is_empty() {
-        anyhow::bail!("--action is required (typing, upload_photo, record_video, upload_video, record_voice, upload_voice, upload_document, choose_sticker, find_location, record_video_note, upload_video_note)");
+        anyhow::bail!(
+            "--action is required (typing, upload_photo, record_video, upload_video, record_voice, upload_voice, upload_document, choose_sticker, find_location, record_video_note, upload_video_note)"
+        );
     }
     let mut body = Map::new();
     body.insert("chat_id".into(), json!(args.chat_id));

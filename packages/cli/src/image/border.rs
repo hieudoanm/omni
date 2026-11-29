@@ -1,7 +1,7 @@
 use super::internal;
 use anyhow::Result;
 use clap::Args;
-use image::{imageops::overlay, Rgba, RgbaImage};
+use image::{Rgba, RgbaImage, imageops::overlay};
 
 #[derive(Args)]
 pub struct BorderArgs {

@@ -19,7 +19,7 @@ pub fn run(args: &Args) -> Result<()> {
         other => {
             return Err(anyhow::anyhow!(
                 "unsupported shell: {other} (use bash, zsh, or fish)"
-            ))
+            ));
         }
     }
     out.flush()?;

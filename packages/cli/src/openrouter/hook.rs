@@ -1,5 +1,5 @@
 //! `openrouter hook` — Telegram webhook → OpenRouter → reply, exposed via ngrok.
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use serde::Deserialize;
 use std::io::{BufRead, BufReader, Read, Write};

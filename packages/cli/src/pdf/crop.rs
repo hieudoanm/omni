@@ -1,5 +1,5 @@
 use crate::pdf::internal::*;
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use clap::Args;
 
 #[derive(Args)]

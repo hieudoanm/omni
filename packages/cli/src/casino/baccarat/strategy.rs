@@ -1,5 +1,5 @@
 use super::rules;
-use crate::casino::internal::{new_shuffled_deck, Card};
+use crate::casino::internal::{Card, new_shuffled_deck};
 use anyhow::Result;
 use clap::Args;
 use serde::Serialize;

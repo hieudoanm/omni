@@ -1,5 +1,5 @@
 use super::internal;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 use regex::Regex;
 
@@ -26,11 +26,7 @@ pub struct EditArgs {
 }
 
 fn plural_s(n: usize) -> &'static str {
-    if n == 1 {
-        ""
-    } else {
-        "s"
-    }
+    if n == 1 { "" } else { "s" }
 }
 
 fn perform_edit(

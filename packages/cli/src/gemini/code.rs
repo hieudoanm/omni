@@ -1,11 +1,11 @@
 //! Gemini-powered AI coding assistant TUI (port of the Go Bubble Tea program).
 use super::client::{self, Content, PartOwned};
 use crate::tui::chat::{self, ChatInput, ChatLog, ChatView, Role};
-use crate::tui::{key_name, AppEvent, TuiApp};
+use crate::tui::{AppEvent, TuiApp, key_name};
 use anyhow::Result;
 use clap::Args;
 use ratatui::text::Line;
-use std::sync::mpsc::{channel, Receiver};
+use std::sync::mpsc::{Receiver, channel};
 use std::time::{Duration, Instant};
 
 #[derive(Args)]

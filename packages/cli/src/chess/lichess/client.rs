@@ -1,5 +1,5 @@
 //! Lichess API client (mirrors lichess.org/client.go).
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 
 pub const BASE_URL: &str = "https://lichess.org/api";
 

@@ -42,7 +42,9 @@ pub fn run(args: &WebArgs) -> Result<()> {
         Some(WebCommand::Youtube(a)) => youtube::run(a, args.json),
         None => {
             println!("Web service tools\n");
-            println!("Interact with web services: download Instagram content, detect Shopify sites, capture page snapshots, fetch weather, and retrieve YouTube transcripts.\n");
+            println!(
+                "Interact with web services: download Instagram content, detect Shopify sites, capture page snapshots, fetch weather, and retrieve YouTube transcripts.\n"
+            );
             println!("Usage:\n  omni web [command]\n");
             println!("Available Commands:");
             println!("  shopify    Detect if a website is using Shopify");

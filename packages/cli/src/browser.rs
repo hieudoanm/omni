@@ -1,5 +1,5 @@
 //! Headless Chrome helpers via headless_chrome (mirrors libs/browser in cli.go).
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use headless_chrome::{Browser, LaunchOptions};
 use std::path::PathBuf;
 use std::time::Duration;

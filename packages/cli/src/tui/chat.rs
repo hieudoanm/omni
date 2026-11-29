@@ -3,11 +3,11 @@
 use crate::tui::theme;
 use crate::tui::{char_key, key_name};
 use crossterm::event::{KeyEvent, MouseButton, MouseEventKind};
+use ratatui::Frame;
 use ratatui::layout::{Constraint, Direction, Layout};
 use ratatui::style::Style;
 use ratatui::text::{Line, Span, Text};
 use ratatui::widgets::{Block, Borders, Paragraph, Scrollbar, ScrollbarState};
-use ratatui::Frame;
 use std::time::Duration;
 
 #[derive(Clone, Copy, PartialEq)]
@@ -175,11 +175,7 @@ impl ChatInput {
             "enter" => {
                 let text = self.text.trim().to_string();
                 self.reset();
-                if text.is_empty() {
-                    None
-                } else {
-                    Some(text)
-                }
+                if text.is_empty() { None } else { Some(text) }
             }
             "backspace" => {
                 if self.cursor > 0 {

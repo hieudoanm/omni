@@ -1,6 +1,6 @@
 //! Lichess cloud evaluation API (mirrors lichess.org/cloud_eval.go).
 use super::client;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use serde::Deserialize;
 
 #[derive(Debug, Clone, Deserialize)]

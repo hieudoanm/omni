@@ -1,6 +1,6 @@
 //! OpenRouter API helpers (models, probe, generate).
 use crate::requests;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use serde::{Deserialize, Serialize};
 use std::time::{Duration, Instant};
 

@@ -47,7 +47,9 @@ pub fn run(args: &BetterArgs) -> Result<()> {
         Some(BetterCommand::Which(a)) => which::run(a, args.json),
         None => {
             // Cobra: RunE -> cmd.Help()
-            println!("Improved versions of everyday Unix commands with table output, JSON formatting, and more options.\n");
+            println!(
+                "Improved versions of everyday Unix commands with table output, JSON formatting, and more options.\n"
+            );
             println!("Usage:\n  omni better [command]\n");
             println!("Available Commands:");
             println!("  du       Show disk usage by directory");

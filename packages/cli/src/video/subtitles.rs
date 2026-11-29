@@ -1,4 +1,4 @@
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use clap::Args;
 
 #[derive(Args)]
@@ -56,7 +56,7 @@ pub fn run(args: &SubtitlesArgs) -> Result<()> {
         a => {
             return Err(anyhow!(
                 "video subtitles: unknown action {a:?}, use 'extract' or 'burn'"
-            ))
+            ));
         }
     };
     super::run_ffmpeg("subtitles", &ffargs)?;
