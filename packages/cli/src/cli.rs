@@ -5,35 +5,22 @@ use crate::casino;
 use crate::chess;
 use crate::colors;
 use crate::completion;
-use crate::crypto;
-use crate::data;
-use crate::docsify;
-use crate::doi;
-use crate::english;
-use crate::file;
 use crate::games;
 use crate::gemini;
-use crate::gh;
 use crate::history_cmd;
-use crate::image;
 use crate::mcp;
 use crate::openapi;
 use crate::openrouter;
-use crate::pdf;
-use crate::search;
-use crate::semver;
 use crate::telegram;
 use crate::version;
-use crate::video;
-use crate::web;
 use crate::write;
 
 #[derive(Parser)]
 #[command(
     name = "omni",
     about = "Hieu Doan's personal CLI toolbox",
-    long_about = "A collection of CLI utilities covering cloud service status, file formats, media tools, and more.",
-    after_long_help = "Examples:\n  omni casino blackjack\n  omni crypto uuid\n  omni data json --pretty --file data.json\n  omni file read main.go\n  omni version"
+    long_about = "A collection of CLI utilities covering games, AI assistants, GitHub, and more.",
+    after_long_help = "Examples:\n  omni casino blackjack\n  omni chess play\n  omni version"
 )]
 pub struct Cli {
     #[command(subcommand)]
@@ -44,54 +31,28 @@ pub struct Cli {
 pub enum Command {
     /// Command execution history
     History(history_cmd::HistoryArgs),
-    /// English dictionary tools
-    English(english::EnglishArgs),
-    /// Parse, compare, sort, and bump semver strings
-    Semver(semver::SemverArgs),
     /// Generate shell completion scripts
     Completion(completion::Args),
     /// Print the application version
     Version(version::Args),
     /// MCP server exposing CLI tools to AI agents
     Mcp(mcp::McpArgs),
-    /// DOI productivity tools
-    Doi(doi::DoiArgs),
     /// OpenAPI related tools
     Openapi(openapi::OpenapiArgs),
     /// AI-powered text tools using OpenRouter
     Write(write::WriteArgs),
     /// Better replacements for common Unix commands
     Better(better::BetterArgs),
-    /// Format, convert, split, archive, and process data files
-    Data(data::DataArgs),
-    /// Codebase documentation and analysis tools
-    Docsify(docsify::DocsifyArgs),
-    /// Universal search for files, text, code, and the web
-    Search(search::SearchArgs),
-    /// File operations
-    File(file::FileArgs),
-    /// Video processing with ffmpeg
-    Video(video::VideoArgs),
     /// Color conversion and palette generation tools
     Colors(colors::ColorsArgs),
-    /// GitHub CLI tools
-    Gh(gh::GhArgs),
-    /// Cryptographic and security tools
-    Crypto(crypto::CryptoArgs),
     /// Casino games: blackjack, poker odds, and more
     Casino(casino::CasinoArgs),
-    /// Image processing tools
-    Image(image::ImageArgs),
-    /// Web service tools
-    Web(web::WebArgs),
     /// Interact with OpenRouter AI models and services
     Openrouter(openrouter::OpenrouterArgs),
     /// Play games in the terminal
     Games(games::GamesArgs),
     /// Chess tools: Elo, Chess960, FEN/PGN, Lichess and Chess.com
     Chess(chess::ChessArgs),
-    /// PDF manipulation tools
-    Pdf(pdf::PdfArgs),
     /// Telegram bot and message tools
     Telegram(telegram::TelegramArgs),
     /// Interact with Google Gemini AI models
@@ -102,30 +63,17 @@ pub fn dispatch(matches: &clap::ArgMatches) -> anyhow::Result<()> {
     let cli = Cli::from_arg_matches(matches)?;
     match cli.command {
         Command::History(args) => history_cmd::run(&args),
-        Command::English(args) => english::run(&args),
-        Command::Semver(args) => semver::run(&args),
         Command::Completion(args) => completion::run(&args),
         Command::Version(args) => version::run(&args),
         Command::Mcp(args) => mcp::run(&args),
-        Command::Doi(args) => doi::run(&args),
         Command::Openapi(args) => openapi::run(&args),
         Command::Write(args) => write::run(&args),
         Command::Better(args) => better::run(&args),
-        Command::Data(args) => data::run(&args),
-        Command::Docsify(args) => docsify::run(&args),
-        Command::Search(args) => search::run(&args),
-        Command::File(args) => file::run(&args),
-        Command::Video(args) => video::run(&args),
         Command::Colors(args) => colors::run(&args),
-        Command::Gh(args) => gh::run(&args),
-        Command::Crypto(args) => crypto::run(&args),
         Command::Casino(args) => casino::run(&args),
-        Command::Image(args) => image::run(&args),
-        Command::Web(args) => web::run(&args),
         Command::Openrouter(args) => openrouter::run(&args),
         Command::Games(args) => games::run(&args),
         Command::Chess(args) => chess::run(&args),
-        Command::Pdf(args) => pdf::run(&args),
         Command::Telegram(args) => telegram::run(&args),
         Command::Gemini(args) => gemini::run(&args),
     }

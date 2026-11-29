@@ -52,7 +52,7 @@ Phased port — modules land one at a time, mirroring `cli.go/src/cmd/`:
 | `web`          | done    | shopify detect, simplify (md/csv/images via readability-rust + html2md + headless_chrome), snapshot (headless_chrome + presets), weather (wttr.in), youtube fetch/thumbnails (Innertube + XML3 timedtext)                                                                                                            |
 | `openrouter`   | done    | models/status/serve/hook + `code` TUI — tool calls (read/write/edit/bash) with y/N approval, /help /models /model /probe /new /undo /exit                                                                                                                                                                            |
 | `requests` lib | partial | `get`/`get_string`/`post_json`/`request`/`request_status` (ureq, 15s timeout, status-aware variant)                                                                                                                                                                                                                  |
-| `browser` lib  | partial | headless_chrome wrapper: capture/screenshot/presets; used by web snapshot + simplify images                                                                                                                                                                                                                          |
+| `browser` lib  | moved   | headless_chrome wrapper — migrated to `hieudoanm/crates/harness/src/omni/browser.rs` with `web`                                                                                                                                                                                                                      |
 | `games`        | done    | anagram/reaction/recall/typerace/wordle — interactive stdin prompts (survey -> read_line), 10,268-word embedded list, wordle `--json` result                                                                                                                                                                         |
 | `chess`        | done    | elo, chess960, fen, pgn, play, setup + lichess/com APIs — shakmaty for SAN/FEN/UCI, hand-rolled PGN tokenizer, serde_json::Value passthrough for API output                                                                                                                                                          |
 | `telegram`     | done    | all 60 Bot API leaves generated from Go services — token via --token/TELEGRAM_BOT_TOKEN, JSON flag passthrough, custom result printers for get-me/get-chat/invite-link/webhook-info                                                                                                                                  |
@@ -64,6 +64,12 @@ Phased port — modules land one at a time, mirroring `cli.go/src/cmd/`:
 `convert`, `port`, `calc`, `time`, `system`, `net`, and `crypto qrcode`
 were deleted — ported to the open-deck server as HTTP endpoints
 (`/net/*`, `/ports/*`, `/system/*`) or covered by OpenDeck client widgets.
+
+`search`, `gh`, `docsify`, `data`, `file`, `pdf`, `image`, `video`, `web`,
+`crypto`, `semver`, `doi`, and `english` were migrated to the agent harness
+(`hieudoanm/crates/harness/src/omni/`, exposed by the `harness-omni` binary's
+`mcp serve`) and deleted here. `requests.rs` stays — `gemini`, `openrouter`,
+`write`, `telegram`, and `chess` still use it. `browser.rs` moved with `web`.
 
 ## Key conventions
 

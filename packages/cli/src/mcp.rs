@@ -739,11 +739,10 @@ mod tests {
             .map(|t| t["name"].as_str().expect("tool name"))
             .collect();
         for expected in [
-            "crypto.uuid",
-            "file.read",
-            "file.write",
+            "casino.coin",
+            "chess.fen",
+            "colors.random",
             "history.clear",
-            "search.web",
             "telegram.message.send",
             "version",
         ] {
@@ -782,7 +781,7 @@ mod tests {
         };
         // Pure local reads.
         assert_eq!(
-            hints("semver.validate"),
+            hints("version"),
             json!({
                 "readOnlyHint": true,
                 "destructiveHint": false,
@@ -790,17 +789,22 @@ mod tests {
                 "openWorldHint": false,
             })
         );
-        // Local file writes: not read-only, still idempotent.
-        assert_eq!(hints("file.write")["readOnlyHint"], json!(false));
-        assert_eq!(hints("file.write")["idempotentHint"], json!(true));
-        assert_eq!(hints("image.resize")["readOnlyHint"], json!(false));
-        assert_eq!(hints("pdf.extract.text")["readOnlyHint"], json!(true));
+        // Local writes: not read-only, still idempotent.
+        assert_eq!(
+            hints("openapi.openapi2postman")["readOnlyHint"],
+            json!(false)
+        );
+        assert_eq!(
+            hints("openapi.openapi2postman")["idempotentHint"],
+            json!(true)
+        );
+        assert_eq!(hints("chess.fen")["readOnlyHint"], json!(true));
         // Destructive local delete.
         assert_eq!(hints("history.clear")["destructiveHint"], json!(true));
         assert_eq!(hints("history.clear")["readOnlyHint"], json!(false));
         // Remote reads vs remote mutations.
-        assert_eq!(hints("search.web")["openWorldHint"], json!(true));
-        assert_eq!(hints("search.web")["readOnlyHint"], json!(true));
+        assert_eq!(hints("telegram.bot.get-me")["openWorldHint"], json!(true));
+        assert_eq!(hints("telegram.bot.get-me")["readOnlyHint"], json!(true));
         assert_eq!(hints("telegram.message.send")["openWorldHint"], json!(true));
         assert_eq!(hints("telegram.message.send")["readOnlyHint"], json!(false));
         assert_eq!(
@@ -816,7 +820,7 @@ mod tests {
             assert_eq!(ann["openWorldHint"], json!(true), "{name}");
         }
         // Random/interactive tools are read-only but not idempotent.
-        for name in ["colors.random", "games.wordle", "crypto.uuid"] {
+        for name in ["colors.random", "games.wordle", "casino.coin"] {
             let ann = hints(name);
             assert_eq!(ann["readOnlyHint"], json!(true), "{name}");
             assert_eq!(ann["idempotentHint"], json!(false), "{name}");
@@ -841,16 +845,10 @@ mod tests {
         let tools = discover_tools();
         let tool = tools
             .iter()
-            .find(|t| t.name == "file.read")
-            .expect("file.read tool");
-        let argv = build_argv(
-            tool,
-            &json!({"file": "main.rs", "lines": 5, "_args": ["extra"]}),
-        );
-        assert_eq!(
-            argv,
-            vec!["file", "read", "--file=main.rs", "--lines=5", "extra"]
-        );
+            .find(|t| t.name == "history.list")
+            .expect("history.list tool");
+        let argv = build_argv(tool, &json!({"limit": 5, "_args": ["extra"]}));
+        assert_eq!(argv, vec!["history", "list", "--limit=5", "extra"]);
     }
 
     #[test]

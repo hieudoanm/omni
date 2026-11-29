@@ -63,7 +63,7 @@ pnpm build            # turbo run build (all packages)
 ### CLI — Rust port (`packages/cli`)
 
 - **Rust** (stable, edition 2021), clap derive for the command tree, single `omni` binary.
-- **Complete port** of `packages/cli.go` — all 33 modules done; MCP server exposes 437 tools. This is the binary CI builds and releases ship.
+- **Complete port** of `packages/cli.go` — modules progressively migrated out: net/system/port/time/calc/convert/qrcode moved to open-deck, and search/gh/docsify/data/file/pdf/image/video/web/crypto/semver/doi/english moved to the `harness-omni` binary in `hieudoanm/crates/harness`. Remaining: games, casino, chess, telegram, gemini, openrouter, write, better, colors, history, completion, openapi, version, mcp (221 tools). This is the binary CI builds and releases ship.
 - **Layout** — `src/cli.rs` (root Parser + dispatch), `src/<module>.rs` or `src/<module>/` mirroring `cli.go/src/cmd/`, shared libs in `src/*.rs`.
 - **`--json` (`-j`)** — `global` arg on each module root, threaded to leaf `run()` fns.
 - **History** — `src/history.rs` mirrors the Go `libs/history` (`~/.omni/history.jsonl`, same exclusions).
