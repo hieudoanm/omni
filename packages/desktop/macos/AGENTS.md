@@ -740,21 +740,14 @@ Do not add major new functionality during this phase.
 
 Only after the core product is stable consider:
 
-- memory pressure
-- swap usage
 - multiple disks
 - disk selection
-- CPU usage
 - GPU usage
-- battery
-- network
 - temperature
-- launch at login
-- configurable menu-bar display
-- refresh interval
-- thresholds
 
-Each additional metric must justify its existence.
+Each additional metric must justify its existence. Features already covered by
+the OpenDeck project (clipboard history, clock suite, network/port/IP
+inspection, battery, running-app list) are intentionally not part of Omni.
 
 ---
 

@@ -13,12 +13,10 @@ struct DashboardSidebar {
 
     let applications: [(group: HomebrewViewModel.Section.Group, routes: [DashboardRoute])]
     let appHits: [InstalledApp]
-    let clipboard: [DashboardRoute]
-    let clock: [DashboardRoute]
     let monitor: [DashboardRoute]
 
     var isEmpty: Bool {
-        applications.isEmpty && appHits.isEmpty && clipboard.isEmpty && clock.isEmpty && monitor.isEmpty
+        applications.isEmpty && appHits.isEmpty && monitor.isEmpty
     }
 
     init(query: String, installedApps: [InstalledApp]) {
@@ -28,8 +26,6 @@ struct DashboardSidebar {
             let routes = group.routes.filter { $0.matches(needle) }
             return routes.isEmpty ? nil : (group.group, routes)
         }
-        clipboard = DashboardRoute.clipboardRoutes.filter { $0.matches(needle) }
-        clock = DashboardRoute.clockRoutes.filter { $0.matches(needle) }
         monitor = DashboardRoute.monitoringRoutes.filter { $0.matches(needle) }
         appHits = needle.isEmpty
             ? []

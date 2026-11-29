@@ -3,7 +3,6 @@ import SwiftUI
 
 struct SettingsView: View {
     @ObservedObject var memoryViewModel: MemoryViewModel
-    @ObservedObject var clipboardViewModel: ClipboardViewModel
     @State private var launchAtLogin = LaunchAtLogin.isEnabled
 
     static let windowID = "settings"
@@ -41,22 +40,6 @@ struct SettingsView: View {
                         get: { memoryViewModel.menuBarMetrics.contains(metric) },
                         set: { isOn in updateMenuBarMetric(metric, isOn: isOn) }
                     ))
-                }
-            }
-
-            Section("Clipboard") {
-                Toggle("Monitor clipboard automatically", isOn: $clipboardViewModel.isMonitoring)
-                Picker("Max history size", selection: $clipboardViewModel.maxHistorySize) {
-                    Text("100").tag(100)
-                    Text("500").tag(500)
-                    Text("1,000").tag(1000)
-                    Text("5,000").tag(5000)
-                }
-                HStack {
-                    Text("Saved items")
-                    Spacer()
-                    Text("\(clipboardViewModel.store.totalCount)")
-                        .foregroundColor(.secondary)
                 }
             }
 

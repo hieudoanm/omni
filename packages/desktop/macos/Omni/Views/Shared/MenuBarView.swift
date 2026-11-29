@@ -51,31 +51,12 @@ struct MenuBarView: View {
     @ViewBuilder
     private var content: some View {
         switch section {
-        case .clipboard:
-            ClipboardView(viewModel: models.clipboard)
-                .transition(.opacity)
-        case .clock:
-            ClockView(viewModel: models.clock)
-                .transition(.opacity)
         case .resources:
-            ResourcesView(
-                memoryViewModel: models.memory,
-                batteryViewModel: models.battery
-            )
-            .transition(.opacity)
-        case .network:
-            NetworkView(
-                networkViewModel: models.network,
-                portsViewModel: models.ports,
-                ipViewModel: models.ip
-            )
-            .transition(.opacity)
-        case .apps:
-            AppsView(
-                appsViewModel: models.apps,
-                workspacesViewModel: models.workspaces
-            )
-            .transition(.opacity)
+            ResourcesView(memoryViewModel: models.memory)
+                .transition(.opacity)
+        case .workspaces:
+            WorkspacesView(viewModel: models.workspaces)
+                .transition(.opacity)
         }
     }
 

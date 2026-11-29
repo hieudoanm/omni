@@ -59,14 +59,10 @@ struct DashboardView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                // Alphabetical: Applications, Clipboard, Clock, Monitor.
+                // Alphabetical: Applications, Monitor.
                 ApplicationsSidebarGroup(groups: contents.applications)
 
                 appHits(contents)
-
-                ClipboardSidebarGroup(rows: contents.clipboard)
-
-                ClockSidebarGroup(rows: contents.clock)
 
                 if !contents.monitor.isEmpty {
                     Section("Monitor") {
@@ -116,8 +112,6 @@ struct DashboardView: View {
     private var subtitle: String {
         switch router.route {
         case .monitor: return "Live"
-        case .clipboard: return "Clipboard"
-        case .clock: return "Clock"
         case .applications, .app: return "Applications Manager"
         }
     }
@@ -145,10 +139,6 @@ struct DashboardView: View {
         switch router.route {
         case let .monitor(section):
             monitorContent(section)
-        case let .clipboard(section):
-            ClipboardView(viewModel: models.clipboard, layout: .window, focus: section)
-        case let .clock(section):
-            ClockView(viewModel: models.clock, layout: .window, focus: section)
         case let .applications(section):
             HomebrewView(viewModel: models.homebrew, section: section)
         case let .app(name):
@@ -164,29 +154,10 @@ struct DashboardView: View {
     @ViewBuilder
     private func monitorContent(_ section: SurfaceSection) -> some View {
         switch section {
-        case .clipboard:
-            ClipboardView(viewModel: models.clipboard, layout: .window)
-        case .clock:
-            ClockView(viewModel: models.clock, layout: .window)
         case .resources:
-            ResourcesView(
-                memoryViewModel: models.memory,
-                batteryViewModel: models.battery,
-                layout: .window
-            )
-        case .network:
-            NetworkView(
-                networkViewModel: models.network,
-                portsViewModel: models.ports,
-                ipViewModel: models.ip,
-                layout: .window
-            )
-        case .apps:
-            AppsView(
-                appsViewModel: models.apps,
-                workspacesViewModel: models.workspaces,
-                layout: .window
-            )
+            ResourcesView(memoryViewModel: models.memory, layout: .window)
+        case .workspaces:
+            WorkspacesView(viewModel: models.workspaces, layout: .window)
         }
     }
 }

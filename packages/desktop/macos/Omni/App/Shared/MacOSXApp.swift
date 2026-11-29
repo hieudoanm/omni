@@ -27,10 +27,7 @@ struct OmniApp: App {
         .windowResizability(.contentMinSize)
 
         Window(SettingsView.windowTitle, id: SettingsView.windowID) {
-            SettingsView(
-                memoryViewModel: models.memory,
-                clipboardViewModel: models.clipboard
-            )
+            SettingsView(memoryViewModel: models.memory)
         }
         .windowResizability(.contentSize)
         .commands {
@@ -71,9 +68,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Task { @MainActor in
             let models = AppViewModels.shared
             Self.surfaceVisibilityMonitor.start()
-            models.network.start()
-            models.ports.start()
-            models.battery.start()
             Self.menuBarPanelPositioner.start()
         }
     }

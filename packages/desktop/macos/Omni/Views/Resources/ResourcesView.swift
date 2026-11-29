@@ -2,23 +2,20 @@ import AppKit
 import OmniCore
 import SwiftUI
 
-/// The Resources section: CPU, Memory, Storage, Swap, Battery, and System Info.
+/// The Resources section: CPU, Memory, Storage, Swap, and System Info.
 ///
 /// Surface-level actions (Settings, Dashboard, Quit) belong to the panel footer
 /// and the window toolbar, so they are reachable from every section.
 struct ResourcesView: View {
     @ObservedObject var memoryViewModel: MemoryViewModel
-    @ObservedObject var batteryViewModel: BatteryViewModel
 
     let layout: ContentLayout
 
     init(
         memoryViewModel: MemoryViewModel,
-        batteryViewModel: BatteryViewModel,
         layout: ContentLayout = .panel
     ) {
         self.memoryViewModel = memoryViewModel
-        self.batteryViewModel = batteryViewModel
         self.layout = layout
     }
 
@@ -28,7 +25,6 @@ struct ResourcesView: View {
         case disk
         case cpu
         case swap
-        case battery
         case system
 
         var title: String {
@@ -38,7 +34,6 @@ struct ResourcesView: View {
             case .disk: return "Disk"
             case .cpu: return "CPU"
             case .swap: return "Swap"
-            case .battery: return "Battery"
             case .system: return "System"
             }
         }
@@ -110,10 +105,7 @@ struct ResourcesView: View {
     private func sectionContent(_ section: Section) -> some View {
         switch section {
         case .overview:
-            OverviewView(
-                memoryViewModel: memoryViewModel,
-                batteryViewModel: batteryViewModel
-            )
+            OverviewView(memoryViewModel: memoryViewModel)
         case .memory:
             memorySection
         case .disk:
@@ -122,8 +114,6 @@ struct ResourcesView: View {
             CPUView(stats: memoryViewModel.cpuStats)
         case .swap:
             SwapView(stats: memoryViewModel.swapStats)
-        case .battery:
-            BatterySectionView(viewModel: batteryViewModel)
         case .system:
             SystemInfoView(info: memoryViewModel.systemInfo)
         }
@@ -164,6 +154,5 @@ struct ResourcesView: View {
 
     private func refreshAll() {
         memoryViewModel.refresh()
-        batteryViewModel.refresh()
     }
 }

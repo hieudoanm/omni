@@ -1,7 +1,66 @@
 import OmniCore
 import SwiftUI
 
-/// Saved workspaces section within the Apps tab.
+/// The Workspaces section: save and restore window layouts.
+struct WorkspacesView: View {
+    @ObservedObject var viewModel: WorkspacesViewModel
+
+    let layout: ContentLayout
+
+    init(viewModel: WorkspacesViewModel, layout: ContentLayout = .panel) {
+        self.viewModel = viewModel
+        self.layout = layout
+    }
+
+    var body: some View {
+        switch layout {
+        case .panel:
+            panelLayout
+        case .window:
+            windowLayout
+        }
+    }
+
+    private var panelLayout: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            header
+
+            Divider()
+
+            WorkspacesSectionView(viewModel: viewModel)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        }
+        .padding(Spacing.inset)
+    }
+
+    private var windowLayout: some View {
+        SectionGrid(
+            items: [Section.workspaces],
+            title: \.title,
+            minimumColumnWidth: 340,
+            cardHeight: 420
+        ) { _ in
+            WorkspacesSectionView(viewModel: viewModel)
+        }
+    }
+
+    private enum Section: Hashable, CaseIterable {
+        case workspaces
+
+        var title: String { "Workspaces" }
+    }
+
+    private var header: some View {
+        HStack {
+            Label("Workspaces", systemImage: "square.grid.2x2")
+                .font(.headline)
+                .accessibilityElement(children: .combine)
+        }
+        .padding(.bottom, Spacing.lg)
+    }
+}
+
+/// Saved workspaces list within the Workspaces tab.
 struct WorkspacesSectionView: View {
     @ObservedObject var viewModel: WorkspacesViewModel
 

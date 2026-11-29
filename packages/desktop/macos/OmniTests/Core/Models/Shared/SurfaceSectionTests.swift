@@ -19,7 +19,7 @@ struct SurfaceSectionTests {
 
     @Test("order matches the menu-bar tab bar")
     func order() {
-        #expect(SurfaceSection.allCases == [.clipboard, .clock, .resources, .network, .apps])
+        #expect(SurfaceSection.allCases == [.resources, .workspaces])
     }
 
     @Test("round trips through raw value for persistence")

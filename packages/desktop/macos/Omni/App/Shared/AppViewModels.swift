@@ -8,16 +8,9 @@ import SwiftUI
 final class AppViewModels {
     static let shared = AppViewModels()
 
-    let clipboard: ClipboardViewModel
-    let clock: ClockViewModel
-    let ip: IPViewModel
     let memory: MemoryViewModel
-    let network: NetworkViewModel
-    let ports: PortsViewModel
-    let apps: AppsViewModel
     let workspaces: WorkspacesViewModel
     let homebrew: HomebrewViewModel
-    let battery: BatteryViewModel
 
     /// Lets App-menu commands, which live outside any view, open window scenes.
     /// Registered by whichever surface is on screen.
@@ -29,16 +22,9 @@ final class AppViewModels {
 
     private init() {
         let settings = SettingsStore()
-        clipboard = ClipboardViewModel()
-        clock = ClockViewModel()
-        ip = IPViewModel()
         memory = MemoryViewModel(settingsStore: settings)
-        network = NetworkViewModel(settingsStore: settings)
-        ports = PortsViewModel(settingsStore: settings)
-        apps = AppsViewModel()
         workspaces = WorkspacesViewModel()
         homebrew = HomebrewViewModel()
-        battery = BatteryViewModel(settingsStore: settings)
     }
 
     func register(openWindow: OpenWindowAction) {
@@ -62,13 +48,7 @@ final class AppViewModels {
 
     func refreshAll() {
         memory.refresh()
-        battery.refresh()
-        clipboard.refresh()
-        network.refresh()
-        apps.refresh()
         workspaces.refresh()
-        Task { await ports.refresh() }
-        Task { await ip.refresh() }
     }
 
     private func present(id: String) {
