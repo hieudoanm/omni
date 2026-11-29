@@ -1,8 +1,7 @@
 import OmniCore
 import SwiftUI
 
-/// The app's only window. It hosts both the monitoring sections and the
-/// Applications Manager behind one sidebar.
+/// The app's only window. It hosts the monitoring sections behind one sidebar.
 ///
 /// Unlike the menu-bar panel it is not a tab strip: the sidebar navigates, and
 /// each section spreads its sub-sections into cards so the extra width is used.
@@ -13,8 +12,7 @@ struct DashboardView: View {
     let models: AppViewModels
     @ObservedObject private var router: DashboardRouter
 
-    /// The sidebar search: narrows the sections, and turns an app's name into a
-    /// destination of its own.
+    /// The sidebar search: narrows the sections.
     @State private var searchQuery = ""
 
     @Environment(\.openWindow) private var openWindow
@@ -48,7 +46,7 @@ struct DashboardView: View {
 
     private func sidebar(_ contents: DashboardSidebar) -> some View {
         VStack(spacing: 0) {
-            SearchField(prompt: "Find a section or app", text: $searchQuery)
+            SearchField(prompt: "Find a section", text: $searchQuery)
                 .padding(.horizontal, Spacing.md)
                 .padding(.bottom, Spacing.sm)
 
@@ -59,17 +57,10 @@ struct DashboardView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                // Alphabetical: Applications, Monitor.
-                ApplicationsSidebarGroup(groups: contents.applications)
-
-                appHits(contents)
-
-                if !contents.monitor.isEmpty {
-                    Section("Monitor") {
-                        ForEach(contents.monitor, id: \.self) { route in
-                            Label(route.title, systemImage: route.systemImage)
-                                .tag(route)
-                        }
+                Section("Monitor") {
+                    ForEach(contents.monitor, id: \.self) { route in
+                        Label(route.title, systemImage: route.systemImage)
+                            .tag(route)
                     }
                 }
             }
@@ -84,36 +75,14 @@ struct DashboardView: View {
 
     /// What the sidebar shows for the current query.
     private var contents: DashboardSidebar {
-        DashboardSidebar(query: searchQuery, installedApps: models.homebrew.installedApps)
-    }
-
-    /// Installed apps the query names. They sit with the Applications group,
-    /// because that is where they take you.
-    @ViewBuilder
-    private func appHits(_ contents: DashboardSidebar) -> some View {
-        if !contents.appHits.isEmpty {
-            Section("Apps matching") {
-                ForEach(contents.appHits, id: \.id) { app in
-                    Label(app.name, systemImage: "macwindow")
-                        .tag(DashboardRoute.app(name: app.name))
-                        .help("Open the Apps screen filtered to \(app.name)")
-                }
-            }
-        }
+        DashboardSidebar(query: searchQuery)
     }
 
     private var detail: some View {
         content
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .navigationTitle(router.route.title)
-            .navigationSubtitle(subtitle)
-    }
-
-    private var subtitle: String {
-        switch router.route {
-        case .monitor: return "Live"
-        case .applications, .app: return "Applications Manager"
-        }
+            .navigationSubtitle("Live")
     }
 
     @ToolbarContentBuilder
@@ -139,13 +108,6 @@ struct DashboardView: View {
         switch router.route {
         case let .monitor(section):
             monitorContent(section)
-        case let .applications(section):
-            HomebrewView(viewModel: models.homebrew, section: section)
-        case let .app(name):
-            // `.id` so a second search rebuilds the list with the new filter
-            // instead of keeping the previous screen's text.
-            BrewAppsView(viewModel: models.homebrew, initialQuery: name)
-                .id(name)
         }
     }
 

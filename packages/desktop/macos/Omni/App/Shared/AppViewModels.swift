@@ -10,7 +10,6 @@ final class AppViewModels {
 
     let memory: MemoryViewModel
     let workspaces: WorkspacesViewModel
-    let homebrew: HomebrewViewModel
 
     /// Lets App-menu commands, which live outside any view, open window scenes.
     /// Registered by whichever surface is on screen.
@@ -24,7 +23,6 @@ final class AppViewModels {
         let settings = SettingsStore()
         memory = MemoryViewModel(settingsStore: settings)
         workspaces = WorkspacesViewModel()
-        homebrew = HomebrewViewModel()
     }
 
     func register(openWindow: OpenWindowAction) {
@@ -37,13 +35,6 @@ final class AppViewModels {
 
     func openSettings() {
         present(id: SettingsView.windowID)
-    }
-
-    /// The Applications Manager is a destination inside the dashboard window, not
-    /// a window of its own, so opening it means selecting its route first.
-    func openApplications() {
-        router.show(.applicationsManager)
-        present(id: DashboardView.windowID)
     }
 
     func refreshAll() {

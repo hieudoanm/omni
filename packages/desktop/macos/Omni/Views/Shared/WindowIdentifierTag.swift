@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 /// Tags a window with a stable identifier so AppKit notifications can tell the
-/// dashboard window apart from the other scenes (Settings, Homebrew).
+/// dashboard window apart from the other scenes (Settings).
 ///
 /// SwiftUI scene declarations do not expose their `NSWindow`, so this is the
 /// smallest bridge that lets the app reason about window identity.

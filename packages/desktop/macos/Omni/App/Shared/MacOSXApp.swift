@@ -42,11 +42,6 @@ struct OmniApp: App {
                 }
                 .keyboardShortcut("d", modifiers: [.command, .shift])
 
-                Button("Applications Manager…") {
-                    AppViewModels.shared.openApplications()
-                }
-                .keyboardShortcut("a", modifiers: [.command, .shift])
-
                 Button("Settings…") {
                     AppViewModels.shared.openSettings()
                 }

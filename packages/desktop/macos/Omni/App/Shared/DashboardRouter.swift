@@ -1,8 +1,7 @@
 import SwiftUI
 
 /// Selection for the dashboard window, owned outside the view hierarchy so the
-/// menu-bar panel can navigate the window it does not own (for example the
-/// Applications Manager button).
+/// menu-bar panel can navigate the window it does not own.
 @MainActor
 final class DashboardRouter: ObservableObject {
     @Published var route: DashboardRoute

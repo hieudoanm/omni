@@ -4,9 +4,7 @@ import SwiftUI
 /// The menu-bar panel: a fixed-size popover over the same sections the
 /// dashboard window shows, with surface-level actions in one footer.
 ///
-/// The footer opens the window surfaces, so it carries one button per window:
-/// the Applications Manager is a destination inside the dashboard window
-/// (`⇧⌘A`), not a window of its own.
+/// The footer opens the window surfaces, so it carries one button per window.
 struct MenuBarView: View {
     let models: AppViewModels
 
