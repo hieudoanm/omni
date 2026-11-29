@@ -2,7 +2,7 @@
 
 ## Role
 
-Run at `document_start` in page context (isolated world). Handle block wall, ad hiding, capture layout/scroll, feature hooks (GitHub, Insta, Chess, Claude, Shopify push, audio detection, Back to Top).
+Run at `document_start` in page context (isolated world). Handle block wall, ad hiding, capture layout/scroll, feature hooks (GitHub, Insta, Claude, Shopify push, audio detection, Back to Top).
 
 ## Best Practices
 

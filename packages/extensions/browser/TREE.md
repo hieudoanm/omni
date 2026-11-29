@@ -26,7 +26,6 @@
 │   │   ├── [audio.ts](./src/lib/audio.ts)
 │   │   ├── [backtotop.ts](./src/lib/backtotop.ts)
 │   │   ├── [block.ts](./src/lib/block.ts)
-│   │   ├── [chess.ts](./src/lib/chess.ts)
 │   │   ├── [claude.ts](./src/lib/claude.ts)
 │   │   ├── [github.ts](./src/lib/github.ts)
 │   │   ├── [insta.ts](./src/lib/insta.ts)

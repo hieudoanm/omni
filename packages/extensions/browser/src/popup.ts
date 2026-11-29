@@ -59,9 +59,6 @@ const panes = Array.from(document.querySelectorAll<HTMLElement>('.pane'));
 const instaTabBtn =
   document.querySelector<HTMLButtonElement>('[data-tab="insta"]');
 const instaToggle = document.getElementById('instaToggle') as HTMLInputElement;
-const chessTabBtn =
-  document.querySelector<HTMLButtonElement>('[data-tab="chess"]');
-const chessToggle = document.getElementById('chessFocus') as HTMLInputElement;
 const claudeTabBtn = document.querySelector<HTMLButtonElement>(
   '[data-tab="claude"]'
 );
@@ -135,7 +132,6 @@ const isInstagramUrl = (value: string): boolean =>
   matchesHost(value, 'instagram.com');
 const isGitHubUrl = (value: string): boolean =>
   matchesHost(value, 'github.com');
-const isChessUrl = (value: string): boolean => matchesHost(value, 'chess.com');
 const isClaudeUrl = (value: string): boolean => matchesHost(value, 'claude.ai');
 
 const SHOPIFY_STATE_TIMEOUT_MS = 600;
@@ -162,17 +158,14 @@ const setupContextualTabs = (
 ): void => {
   const onInstagram = url ? isInstagramUrl(url) : false;
   const onGitHub = url ? isGitHubUrl(url) : false;
-  const onChess = url ? isChessUrl(url) : false;
   const onClaude = url ? isClaudeUrl(url) : false;
 
   instaTabBtn?.classList.toggle('hidden', !onInstagram);
   githubTabBtn?.classList.toggle('hidden', !onGitHub);
-  chessTabBtn?.classList.toggle('hidden', !onChess);
   claudeTabBtn?.classList.toggle('hidden', !onClaude);
 
   if (onInstagram) return void activateTab('insta');
   if (onGitHub) return void activateTab('github');
-  if (onChess) return void activateTab('chess');
   if (onClaude) return void activateTab('claude');
 
   if (tabId == null) return;
@@ -365,17 +358,6 @@ chrome.storage.sync.get('githubExternalLinks', (result) => {
 
 githubToggle?.addEventListener('change', () => {
   chrome.storage.sync.set({ githubExternalLinks: githubToggle.checked });
-});
-
-chrome.storage.sync.get('chessFocus', (result) => {
-  if (chrome.runtime.lastError) return;
-  if (chessToggle) {
-    chessToggle.checked = result.chessFocus !== false;
-  }
-});
-
-chessToggle?.addEventListener('change', () => {
-  chrome.storage.sync.set({ chessFocus: chessToggle.checked });
 });
 
 const renderClaudeColumn = (

@@ -26,8 +26,8 @@ See ARCHITECTURE.md (existing detailed) for full layout. Key: src/background.ts,
 
 - **Popup**: toggles, capture actions, contextual tabs, Sound tab UI; communicates via chrome.runtime.sendMessage.
 - **Background**: new-tab redirect, capture orchestration, network ad blocking (webRequest/DNR), Shopify state cache + badge, Sound state aggregation, Claude badge, message routing.
-- **Content**: layout metrics for capture, block wall, ad hiding, GitHub routing, Instagram gesture, Shopify detection push, Chess focus, Claude usage injection/observation, audio detection (Firefox), Back to Top.
-- **Lib modules**: ads, audio, block, chess, claude, github, insta, newtab, shopify, snapshot, sounds.
+- **Content**: layout metrics for capture, block wall, ad hiding, GitHub routing, Instagram gesture, Shopify detection push, Claude usage injection/observation, audio detection (Firefox), Back to Top.
+- **Lib modules**: ads, audio, block, claude, github, insta, newtab, shopify, snapshot, sounds.
 
 ## 5. Messaging Protocol (key actions)
 

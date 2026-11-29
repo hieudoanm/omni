@@ -15,7 +15,7 @@
 
 ## 3. Debug Logging
 
-Prefixes: Snapshot:, Block:, BlockAds:, GitHub:, Insta:, Shopify:, Chess:, Claude:, Sound:, Tabs:. Keep minimal; no sensitive data.
+Prefixes: Snapshot:, Block:, BlockAds:, GitHub:, Insta:, Shopify:, Claude:, Sound:, Tabs:. Keep minimal; no sensitive data.
 
 ## 4. Maintenance
 

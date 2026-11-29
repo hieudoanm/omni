@@ -8,7 +8,7 @@
 | 1     | Core capture: SNAP messages, layout, stitching, download              | Done            |
 | 2     | Redirect + Block wall + Ads                                           | Done            |
 | 3     | GitHub, Instagram, Shopify                                            | Done            |
-| 4     | Chess, Claude, Sound, Back to Top                                     | Done            |
+| 4     | Claude, Sound, Back to Top                                            | Done            |
 | 5     | Docs normalization (this work)                                        | In progress     |
 | 6     | Packaging/release polish, web-ext clean, store checklist              | Future          |
 

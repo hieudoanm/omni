@@ -27,14 +27,6 @@ tech stack, testing, deployment, and operations docs.
   page with the offline focus wall built from `BETTER_SITES` and `SUGGESTIONS`;
   the `blockDistractingSites` toggle (default on, `storage.sync`) gates it and
   is the only config the wall reads
-- Chess.com focus lives in `src/lib/chess.ts` (`registerChessFocus()`): on a
-  `chess.com` host it sets `display: none` on every match of `HIDE_CLASSES`
-  (live-game start/over overlays, user tagline username/rating, user rating),
-  and a single `MutationObserver` (with `WebKitMutationObserver` fallback) on
-  `childList` + `subtree` re-applies hiding after Chess.com's SPA re-renders —
-  only rerun when nodes are actually added/removed, plus one initial pass on
-  `DOMContentLoaded`; the `chessFocus` toggle (default on, `storage.sync`)
-  gates it and it never mutates game state, clicks, or sends any data
 - Claude.ai usage lives in `src/lib/claude.ts` (`registerClaudeUsage()`): on a
   `claude.ai` host it overrides `window.fetch` once and inspects only responses
   whose URL contains `/rate_limits` or `/usage` (`WATCHED`), parsing tolerantly
@@ -91,17 +83,17 @@ tech stack, testing, deployment, and operations docs.
   change-only). `background.ts` merges those per-tab reports into the sound
   state, so a row counts as audible if **either** the API says so **or** the
   page is audibly playing media; reports are dropped on `tabs.onRemoved`
-- The popup is an 11-tab bar ordered alphabetically: **Ads, BackToTop, Block, Chess,
+- The popup is a 10-tab bar ordered alphabetically: **Ads, BackToTop, Block,
   Claude, GitHub, Insta, New Tab, Shopify, Snap, Sound** — keep data-tab ids,
-  buttons, and panes in this order. Contextual tabs (GitHub, Insta, Chess,
-  Claude, Shopify) start with class `hidden` in `popup.html` and are shown only
-  when the active tab matches: `github.com` / `instagram.com` / `chess.com` /
+  buttons, and panes in this order. Contextual tabs (GitHub, Insta, Claude,
+  Shopify) start with class `hidden` in `popup.html` and are shown only
+  when the active tab matches: `github.com` / `instagram.com` /
   `claude.ai` hostnames (via `matchesHost` in `popup.ts`, www-stripped, exact
   domain or `.<domain>` suffix), and Shopify when the background's per-tab
   detection cache reports `isShopify` (asked via the cache-only
   `GET_SHOPIFY_STATE_ACTION`, never `executeScript`). The popup opens straight
-  onto the first matching tab — Insta → GitHub → Chess → Claude → Shopify — so
-  all five are contextual features; Shopify's pane still shows the result of a
+  onto the first matching tab — Insta → GitHub → Claude → Shopify — so
+  all four are contextual features; Shopify's pane still shows the result of a
   manual "Check Shopify" button
 - External-link routing lives in `src/lib/github.ts`
   (`registerExternalLinkRouting()`): on a `github.com` host it mounts a

@@ -14,7 +14,6 @@ Defines extension state persisted in chrome.storage (sync/local) and in-memory c
 | newTabTargetUrl       | string  | https://hieudoanm.github.io | FR-001                                      |
 | githubExternalLinks   | boolean | true                        | FR-005                                      |
 | instaGesture          | boolean | true                        | FR-006                                      |
-| chessFocus            | boolean | true                        | FR-008                                      |
 | claudeUsage           | boolean | true                        | FR-009                                      |
 | backToTop             | boolean | true                        | FR-011                                      |
 | claudeLimits          | object  | undefined                   | cached ClaudeLimitData (CLAUDE_STORAGE_KEY) |
