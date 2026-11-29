@@ -1,7 +1,6 @@
 use clap::{CommandFactory, FromArgMatches, Parser, Subcommand};
 
 use crate::casino;
-use crate::colors;
 use crate::completion;
 use crate::games;
 use crate::gemini;
@@ -33,8 +32,6 @@ pub enum Command {
     Mcp(mcp::McpArgs),
     /// AI-powered text tools using OpenRouter
     Write(write::WriteArgs),
-    /// Color conversion and palette generation tools
-    Colors(colors::ColorsArgs),
     /// Casino games: blackjack, poker odds, and more
     Casino(casino::CasinoArgs),
     /// Interact with OpenRouter AI models and services
@@ -54,7 +51,6 @@ pub fn dispatch(matches: &clap::ArgMatches) -> anyhow::Result<()> {
         Command::Version(args) => version::run(&args),
         Command::Mcp(args) => mcp::run(&args),
         Command::Write(args) => write::run(&args),
-        Command::Colors(args) => colors::run(&args),
         Command::Casino(args) => casino::run(&args),
         Command::Openrouter(args) => openrouter::run(&args),
         Command::Games(args) => games::run(&args),

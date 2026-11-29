@@ -1,6 +1,5 @@
 mod casino;
 mod cli;
-mod colors;
 mod completion;
 mod games;
 mod gemini;

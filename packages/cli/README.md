@@ -18,8 +18,6 @@ LLM front-end half:
 - `mcp` — `serve`: JSON-RPC 2.0 MCP server over stdio (plus `--http`
   streamable-HTTP transport) exposing all commands as tools
 - `write` — `summarize`, `grammar`, `rewrite`, `translate` (OpenRouter)
-- `colors` — `hex`, `rgb`, `hcl`, `oklch`, `palette`, `random`,
-  `figma` (`list`/`name`/`hex`/`palettes`)
 - `casino` — `blackjack` (`cheatsheet`/`count`/`play`), `poker`
   (`odds`/`play`), `baccarat` (`play`/`strategy`), `slots`, `coin`,
   `dice`, `roulette` (play commands auto-play; Go used Bubble Tea TUIs)

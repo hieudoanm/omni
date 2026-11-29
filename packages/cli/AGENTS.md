@@ -34,7 +34,6 @@ contains only the games/bots/LLM front-end half:
 | `completion` | bash/zsh/fish via `clap_complete`                                                        |
 | `mcp`        | `mcp serve`/`--http` JSON-RPC server; tools exec via subprocess                          |
 | `write`      | summarize/grammar/rewrite/translate via OpenRouter                                       |
-| `colors`     | hex/rgb/hcl/oklch/palette/random + figma list/name/hex/palettes                          |
 | `casino`     | blackjack/poker/baccarat/slots/coin/dice/roulette; play cmds are ratatui TUIs (src/tui/) |
 | `openrouter` | models/status/serve/hook + `code` TUI — tool calls with y/N approval                     |
 | `games`      | anagram/reaction/recall/typerace/wordle — interactive stdin prompts                      |
@@ -48,7 +47,9 @@ were deleted — ported to the open-deck server as HTTP endpoints
 (`/net/*`, `/ports/*`, `/system/*`) or covered by OpenDeck client widgets.
 
 `search`, `gh`, `docsify`, `data`, `file`, `pdf`, `image`, `video`, `web`,
-`crypto`, `semver`, `doi`, `english`, `better`, `history`, and `chess` were migrated to
+`crypto`, `semver`, `doi`, `english`, `better`, `history`, `chess`, and `colors`
+(colour conversion/palettes/figma — now the standalone `hieudoanm/colors`
+repo: `colors` CLI, WASM, and VS Code/Zed/JetBrains extensions) were migrated to
 the agent harness (`hieudoanm/crates/harness/src/tools/`, served as MCP tools
 by the `hieudoanm-tools` binary) and deleted here. `requests.rs` stays —
 `gemini`, `openrouter`, `write`, and `telegram` still use it.

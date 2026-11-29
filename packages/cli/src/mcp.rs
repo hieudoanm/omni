@@ -179,7 +179,7 @@ fn is_non_idempotent(name: &str) -> bool {
                 | "casino.baccarat.play"
         );
     }
-    matches!(name, "colors.random" | "colors.palette")
+    false
 }
 
 fn flag_kind(arg: &clap::Arg) -> FlagKind {
@@ -684,7 +684,7 @@ mod tests {
             .collect();
         for expected in [
             "casino.coin",
-            "colors.random",
+            "casino.dice",
             "write.summarize",
             "telegram.message.send",
             "version",
@@ -759,7 +759,7 @@ mod tests {
             assert_eq!(ann["openWorldHint"], json!(true), "{name}");
         }
         // Random/interactive tools are read-only but not idempotent.
-        for name in ["colors.random", "games.wordle", "casino.coin"] {
+        for name in ["games.wordle", "casino.coin"] {
             let ann = hints(name);
             assert_eq!(ann["readOnlyHint"], json!(true), "{name}");
             assert_eq!(ann["idempotentHint"], json!(false), "{name}");
@@ -784,10 +784,10 @@ mod tests {
         let tools = discover_tools();
         let tool = tools
             .iter()
-            .find(|t| t.name == "colors.random")
-            .expect("colors.random tool");
-        let argv = build_argv(tool, &json!({"max": 5, "_args": ["extra"]}));
-        assert_eq!(argv, vec!["colors", "random", "--max=5", "extra"]);
+            .find(|t| t.name == "casino.dice")
+            .expect("casino.dice tool");
+        let argv = build_argv(tool, &json!({"sides": 20, "_args": ["extra"]}));
+        assert_eq!(argv, vec!["casino", "dice", "--sides=20", "extra"]);
     }
 
     #[test]
