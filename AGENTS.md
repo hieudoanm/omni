@@ -23,6 +23,11 @@
 ## Commands
 
 ```bash
+make help              # list targets (build/test/lint/fmt/cli/landing/...)
+make cli               # release omni binary -> crates/omni-cli/bin/omni
+make cli-all           # cross-compile all release platforms
+make landing           # static export -> packages/landing/out
+
 pnpm install          # installs all workspace deps (web)
 pnpm format           # turbo run format (all packages)
 pnpm lint             # turbo run lint (all packages)
@@ -49,7 +54,7 @@ Per-package conventions live in each package's `AGENTS.md`
 
 ## Rules
 
-- **Per-package Makefiles** — root `pnpm` scripts delegate; never call cargo/pnpm directly from root.
+- **Root Makefile** — cargo/pnpm entry points live in `make` targets; per-package Makefiles (`crates/omni-cli/Makefile`) own package-specific builds.
 - **No shared UI code** — each package owns its view layer.
 - **Rolling `latest` only** — no version tags; CI force-updates `latest` release.
 - **Keep diffs minimal** — don't reformat unrelated files.
