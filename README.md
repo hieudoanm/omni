@@ -31,9 +31,9 @@ Omni is a mini-apps collection: 50+ browser mini-apps (calculators, converters, 
 
 ## Features
 
-### CLI (`crates/omni-cli`)
+### CLI (`crates/omni-cli` + `crates/omni-core`)
 
-Rust implementation of the Omni CLI, built with Cargo + clap — the shipped `omni` binary (release artifacts and CI build from this package).
+Rust implementation of the Omni CLI, built with Cargo + clap — the shipped `omni` binary (release artifacts and CI build from `crates/omni-cli`). All implementation lives in the `omni-core` library crate, which also backs the `hieudoanm` agent harness and `hieudoanm-tools` MCP server binaries (install via `scripts/install-harness.sh`).
 
 Commands: `casino` (blackjack, poker, baccarat, slots, coin, dice, roulette — play commands are ratatui TUIs), `games` (anagram, reaction, recall, typerace, wordle), `telegram` (Bot API tools), and `version`.
 

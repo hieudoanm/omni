@@ -1,17 +1,9 @@
-mod casino;
-mod cli;
-mod games;
-mod requests;
-mod telegram;
-mod tui;
-mod version;
-
 fn main() {
-    let matches = match cli::command().try_get_matches() {
+    let matches = match omni_core::cli::command().try_get_matches() {
         Ok(m) => m,
         Err(e) => e.exit(),
     };
-    let result = cli::dispatch(&matches);
+    let result = omni_core::cli::dispatch(&matches);
     match result {
         Ok(()) => {}
         Err(e) => {

@@ -12,7 +12,7 @@ contribution workflow.
 
 ## Repository layout
 
-- `crates/omni-cli` — Rust CLI (the shipped `omni` binary); `crates/harness` — agent harness (`hieudoanm`/`hieudoanm-tools`).
+- `crates/omni-core` — shared Rust library (agent harness, toolbox tools, `omni` command modules); `crates/omni-cli` — thin binaries (`omni`, `hieudoanm`, `hieudoanm-tools`).
 - `packages/landing` — Next.js mini-apps site (`/apps` store + `public/mini-apps/` static apps).
 
 ## Setup

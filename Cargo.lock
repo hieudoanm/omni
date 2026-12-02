@@ -1953,68 +1953,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "harness"
-version = "0.1.0"
-dependencies = [
- "aes-gcm",
- "anyhow",
- "base64 0.23.1",
- "calamine",
- "chrono",
- "clap",
- "crossterm",
- "csv",
- "dirs",
- "ecdsa",
- "ed25519-dalek",
- "elliptic-curve",
- "flate2",
- "futures",
- "hayro",
- "hayro-interpret",
- "hayro-syntax",
- "headless_chrome",
- "hex",
- "hmac",
- "html2md",
- "image",
- "imageproc 0.27.0",
- "lopdf",
- "md-5",
- "p256",
- "p384",
- "p521",
- "pkcs1",
- "pkcs8",
- "quick-xml",
- "rand 0.10.4",
- "ratatui",
- "readability-rust",
- "regex",
- "reqwest",
- "rsa",
- "rustls",
- "rustyline",
- "rxing",
- "scraper 0.29.0",
- "sec1",
- "serde",
- "serde_json",
- "serde_yml",
- "sha1 0.11.0",
- "sha2 0.11.3",
- "shakmaty",
- "spki",
- "tokio",
- "tree-sitter",
- "tree-sitter-go",
- "unicode-normalization",
- "ureq",
- "uuid",
- "zip",
-]
-
-[[package]]
 name = "hashbrown"
 version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3341,17 +3279,77 @@ dependencies = [
 ]
 
 [[package]]
-name = "omni"
-version = "0.0.1"
+name = "omni-cli"
+version = "0.1.0"
 dependencies = [
  "anyhow",
+ "chrono",
+ "clap",
+ "omni-core",
+ "rustyline",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "omni-core"
+version = "0.1.0"
+dependencies = [
+ "aes-gcm",
+ "anyhow",
+ "base64 0.23.1",
+ "calamine",
+ "chrono",
  "clap",
  "crossterm",
+ "csv",
+ "dirs",
+ "ecdsa",
+ "ed25519-dalek",
+ "elliptic-curve",
+ "flate2",
+ "futures",
+ "hayro",
+ "hayro-interpret",
+ "hayro-syntax",
+ "headless_chrome",
+ "hex",
+ "hmac",
+ "html2md",
+ "image",
+ "imageproc 0.27.0",
+ "lopdf",
+ "md-5",
+ "p256",
+ "p384",
+ "p521",
+ "pkcs1",
+ "pkcs8",
+ "quick-xml",
  "rand 0.10.4",
  "ratatui",
+ "readability-rust",
+ "regex",
+ "reqwest",
+ "rsa",
+ "rustls",
+ "rxing",
+ "scraper 0.29.0",
+ "sec1",
  "serde",
  "serde_json",
+ "serde_yml",
+ "sha1 0.11.0",
+ "sha2 0.11.3",
+ "shakmaty",
+ "spki",
+ "tokio",
+ "tree-sitter",
+ "tree-sitter-go",
+ "unicode-normalization",
  "ureq",
+ "uuid",
+ "zip",
 ]
 
 [[package]]

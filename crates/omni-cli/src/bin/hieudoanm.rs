@@ -7,19 +7,12 @@
 //! Env: LLM_BASE_URL (default https://api.openai.com/v1), LLM_API_KEY,
 //! LLM_MODEL (default gpt-4o-mini).
 
-mod agent;
-mod config;
-mod eval;
-mod llm;
-mod mcp;
-mod permissions;
-mod serve;
-mod tui;
-
-use agent::Agent;
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
-use permissions::{AskMode, Permissions};
+use omni_core::agent::Agent;
+use omni_core::agent_tui as tui;
+use omni_core::permissions::{AskMode, Permissions};
+use omni_core::{config, eval, llm, mcp, serve};
 use std::io::Write;
 use std::path::PathBuf;
 

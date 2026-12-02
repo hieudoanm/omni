@@ -6,7 +6,7 @@
 
 ## Overview
 
-- **Omni is a mini-apps collection** — `packages/landing` serves 50+ browser mini-apps (an `/apps` store backed by `apps.csv`, plus dependency-free static apps in `public/mini-apps/`); `crates/omni-cli` is the shipped Rust CLI and `crates/harness` is the agent harness (`hieudoanm`/`hieudoanm-tools` MCP toolbox). Android, iOS, the Go CLI, the browser extension, the VS Code theme, and `docs/` were removed — see git history (`acf8a84`, `114a910`, `5d4dbec`).
+- **Omni is a mini-apps collection** — `packages/landing` serves 50+ browser mini-apps (an `/apps` store backed by `apps.csv`, plus dependency-free static apps in `public/mini-apps/`); `crates/omni-core` is the shared Rust library (agent harness + `omni` command modules) and `crates/omni-cli` ships the `omni`, `hieudoanm`, and `hieudoanm-tools` binaries. Android, iOS, the Go CLI, the browser extension, the VS Code theme, and `docs/` were removed — see git history (`acf8a84`, `114a910`, `5d4dbec`).
 - `pnpm` + Turborepo for Node workspaces (web).
 - Root scripts delegate to per-package Makefiles: `format`, `lint`, `test`, `build`.
 - CI builds the CLI on an ubuntu/macos matrix and cross-compiles release binaries.
@@ -14,11 +14,11 @@
 
 ## Packages
 
-| Package            | Language   | Build                    | Format             | Lint           | Test         |
-| ------------------ | ---------- | ------------------------ | ------------------ | -------------- | ------------ |
-| `crates/omni-cli`  | Rust       | `cargo build --release`  | `cargo fmt`        | `cargo clippy` | `cargo test` |
-| `crates/harness`   | Rust       | `cargo build -p harness` | `cargo fmt`        | `cargo clippy` | `cargo test` |
-| `packages/landing` | TypeScript | `pnpm build`             | `prettier --write` | `eslint`       | —            |
+| Package            | Language   | Build                      | Format             | Lint           | Test         |
+| ------------------ | ---------- | -------------------------- | ------------------ | -------------- | ------------ |
+| `crates/omni-core` | Rust       | `cargo build -p omni-core` | `cargo fmt --all`  | `cargo clippy` | `cargo test` |
+| `crates/omni-cli`  | Rust       | `cargo build -p omni-cli`  | `cargo fmt --all`  | `cargo clippy` | `cargo test` |
+| `packages/landing` | TypeScript | `pnpm build`               | `prettier --write` | `eslint`       | —            |
 
 ## Commands
 

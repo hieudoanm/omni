@@ -20,9 +20,9 @@ help:
 	@echo ""
 	@echo "Targets:"
 	@echo "  all        format + lint + test + build"
-	@echo "  format     cargo fmt"
-	@echo "  lint       cargo clippy -- -D warnings"
-	@echo "  test       cargo test"
+	@echo "  format     cargo fmt --all"
+	@echo "  lint       cargo clippy --workspace --all-targets -- -D warnings"
+	@echo "  test       cargo test --workspace"
 	@echo "  build      build $(BINARY) (release)"
 	@echo "  build-all  cross-compile for $(PLATFORMS) into $(BIN_DIR)"
 	@echo "  build-darwin  build darwin/{amd64,arm64}"
@@ -33,13 +33,13 @@ help:
 all: format lint test build
 
 format:
-	$(CARGO) fmt
+	$(CARGO) fmt --all
 
 lint:
-	$(CARGO) clippy --all-targets -- -D warnings
+	$(CARGO) clippy --workspace --all-targets -- -D warnings
 
 test:
-	$(CARGO) test
+	$(CARGO) test --workspace
 
 build:
 	@mkdir -p $(BIN_DIR)
@@ -94,4 +94,4 @@ install:
 
 clean:
 	@rm -rf $(BIN_DIR)
-	$(CARGO) clean -p omni
+	$(CARGO) clean -p omni-cli -p omni-core

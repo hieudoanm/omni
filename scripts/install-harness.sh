@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the `harness` binary via cargo (release build).
+# Install the agent harness binaries (`hieudoanm`, `hieudoanm-tools`) via cargo.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-cargo install --path crates/harness --locked
+cargo install --path crates/omni-cli --locked --bin hieudoanm --bin hieudoanm-tools

@@ -1,17 +1,9 @@
 [package]
-name = "harness"
+name = "omni-core"
 version = "0.1.0"
 edition = "2021"
-description = "Minimal agent harness: MCP tool client + LLM chat loop"
+description = "Omni core library - agent harness, MCP tools, and CLI command modules"
 license = "MIT"
-
-[[bin]]
-name = "hieudoanm"
-path = "src/main.rs"
-
-[[bin]]
-name = "hieudoanm-tools"
-path = "src/bin/hieudoanm-tools.rs"
 
 [dependencies]
 anyhow = "=1.0.105"
@@ -23,17 +15,16 @@ reqwest = { version = "=0.13.5", features = ["json", "rustls", "stream"], defaul
 futures = "=0.3.34"
 ratatui = "=0.30.2"
 crossterm = "=0.29.0"
-rustyline = "=19.0.0"
+rand = "=0.10.4"
+ureq = { version = "=3.5.2", features = ["json"] }
 
 # toolbox command modules (src/tools)
 base64 = "=0.23.1"
 chrono = { version = "=0.4.45", features = ["clock"] }
 dirs = "=7.0.0"
-rand = "=0.10.4"
 shakmaty = "=0.30.3"
 serde_yml = "=0.0.13"
 unicode-normalization = "=0.1.26"
-ureq = { version = "=3.5.2", features = ["json"] }
 regex = "=1.13.2"
 csv = "=1.4.0"
 zip = "=9.9.0"

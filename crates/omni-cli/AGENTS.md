@@ -2,31 +2,36 @@
 
 Personal CLI toolbox — the Go implementation this was ported from has been
 removed (see git history). Read the repo-root `AGENTS.md` for project-wide
-conventions; this file covers the Rust port's layout and status.
+conventions; this file covers the binary package's layout and status.
+
+This package is thin: all implementation lives in the `omni-core` library
+crate (`../omni-core`). `src/bin/` holds three binaries — `omni`
+(casino/games/telegram toolbox), `hieudoanm` (agent harness), and
+`hieudoanm-tools` (MCP server over the toolbox tools).
 
 ## Commands
 
-| Command             | Description                                       |
-| ------------------- | ------------------------------------------------- |
-| `make all`          | `format` + `lint` + `test` + `build`              |
-| `make format`       | `cargo fmt`                                       |
-| `make lint`         | `cargo clippy --all-targets -- -D warnings`       |
-| `make test`         | `cargo test`                                      |
-| `make build`        | Release build -> `bin/omni`                       |
-| `make build-all`    | Cross-compile 4 targets into `bin/`               |
-| `make build-darwin` | darwin amd64+arm64 builds                         |
-| `make coverage`     | `cargo llvm-cov --html` (requires cargo-llvm-cov) |
-| `make install`      | Build to `~/bin/omni`                             |
-| `make clean`        | Remove `bin/` + `cargo clean -p omni`             |
+| Command             | Description                                             |
+| ------------------- | ------------------------------------------------------- |
+| `make all`          | `format` + `lint` + `test` + `build`                    |
+| `make format`       | `cargo fmt --all`                                       |
+| `make lint`         | `cargo clippy --workspace --all-targets -- -D warnings` |
+| `make test`         | `cargo test --workspace`                                |
+| `make build`        | Release build -> `bin/omni`                             |
+| `make build-all`    | Cross-compile 4 targets into `bin/`                     |
+| `make build-darwin` | darwin amd64+arm64 builds                               |
+| `make coverage`     | `cargo llvm-cov --html` (requires cargo-llvm-cov)       |
+| `make install`      | Build to `~/bin/omni`                                   |
+| `make clean`        | Remove `bin/` + `cargo clean -p omni-cli -p omni-core`  |
 
-Version comes from `build.rs`: `OMNI_VERSION` env var if set, otherwise
-`<date +%Y.%m.%d.%H.%M.%S>-<git short sha>` — same format as the Go
+Version comes from `../omni-core/build.rs`: `OMNI_VERSION` env var if set,
+otherwise `<date +%Y.%m.%d.%H.%M.%S>-<git short sha>` — same format as the Go
 `-ldflags -X` injection.
 
 ## Status
 
-All Go modules are ported. Most have since been migrated out — the crate now
-contains only the games and bots half:
+All Go modules are ported. Most have since been migrated out — the `omni`
+command tree in `omni-core` now contains only the games and bots half:
 
 | Module     | Notes                                                                                    |
 | ---------- | ---------------------------------------------------------------------------------------- |
@@ -49,7 +54,7 @@ were deleted — ported to the open-deck server as HTTP endpoints
 `crypto`, `semver`, `doi`, `english`, `better`, `history`, `chess`, and `colors`
 (colour conversion/palettes/figma — now the standalone `hieudoanm/colors`
 repo: `colors` CLI, WASM, and VS Code/Zed/JetBrains extensions) were migrated to
-the agent harness (`crates/harness/src/tools/`, served as MCP tools
+the agent harness (`crates/omni-core/src/tools/`, served as MCP tools
 by the `hieudoanm-tools` binary) and deleted here. `requests.rs` stays —
 `telegram` still uses it.
 `browser.rs` moved with `web`. `openapi` was removed — covered by the `api`
@@ -62,9 +67,10 @@ superseded by `hieudoanm/free.tokens`, and MCP exposure moved to the
 
 ## Conventions
 
-- **clap derive** — `src/cli.rs` holds the root `Parser` + `Subcommand`
-  enum; `dispatch()` matches on parsed args. Each module exposes an `Args`
-  struct (with `#[command(subcommand)]` where it has children) and a `run()`.
+- **clap derive** — `../omni-core/src/cli.rs` holds the root `Parser` +
+  `Subcommand` enum; `dispatch()` matches on parsed args. Each module exposes
+  an `Args` struct (with `#[command(subcommand)]` where it has children) and a
+  `run()`.
 - **Module roots with children** use `Option<Sub>` + a help fallback via
   `<Args as clap::Args>::augment_args` so bare `omni <module>` prints help,
   matching cobra's `RunE: cmd.Help()`.
@@ -81,12 +87,12 @@ superseded by `hieudoanm/free.tokens`, and MCP exposure moved to the
 
 | Go (`cli.go/src/libs/`) | Rust (`src/`)                                                                     | Status |
 | ----------------------- | --------------------------------------------------------------------------------- | ------ |
-| `history`               | removed — lives in `crates/harness/src/tools/history.rs`                          | moved  |
+| `history`               | removed — lives in `crates/omni-core/src/tools/history.rs`                        | moved  |
 | `requests`              | `requests.rs` (ureq, blocking)                                                    | done   |
 | `theme`, `colors`       | `tui/theme.rs` — ANSI-256 palette matching Go lipgloss colours in ratatui widgets | done   |
-| `browser` (go-rod)      | removed — lives in `crates/harness/src/tools/browser.rs`                          | moved  |
+| `browser` (go-rod)      | removed — lives in `crates/omni-core/src/tools/browser.rs`                        | moved  |
 | `chat`                  | removed — ported to `hieudoanm/free.tokens` (`free-tokens tui`)                   | moved  |
-| `mcp`                   | removed — MCP exposure lives in `crates/harness` (`hieudoanm-tools`)              | moved  |
+| `mcp`                   | removed — MCP exposure lives in `crates/omni-core` (`hieudoanm-tools`)            | moved  |
 | `number`                | covered per-module                                                                | done   |
 | `api` (Gemini vendored) | removed — `gemini code` ported to `hieudoanm/free.tokens`                         | moved  |
 
