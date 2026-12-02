@@ -16,7 +16,7 @@ contribution workflow.
 - `packages/cli` — Rust CLI (the shipped `omni` binary).
 - `packages/cli.go` — legacy Go implementation kept as the port reference.
 - `packages/extensions/vscode` — VS Code theme.
-- `packages/web` — Next.js static site.
+- `packages/landing` — Next.js static site.
 
 ## Setup
 

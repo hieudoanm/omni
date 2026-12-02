@@ -23,7 +23,7 @@ Omni is a personal toolbox that runs everywhere: a focus blocker and NFC toolkit
     - [iOS (`packages/mobile/ios`)](#ios-packagesmobileios)
     - [CLI (`packages/cli`)](#cli-packagescli)
     - [CLI — Go reference (`packages/cli.go`)](#cli--go-reference-packagescligo)
-    - [Web (`packages/web`)](#web-packagesweb)
+    - [Web (`packages/landing`)](#web-packageslanding)
   - [Key Benefits](#key-benefits)
   - [Get Started](#get-started)
     - [Prerequisites](#prerequisites)
@@ -52,7 +52,7 @@ Omni keeps each platform **native** while unifying the rest:
 | CLI      | Rust       | clap               | `packages/cli`               |
 | CLI (Go) | Go         | Bubble Tea / Cobra | `packages/cli.go`            |
 | VS Code  | TypeScript | Theme              | `packages/extensions/vscode` |
-| Web      | TypeScript | Next.js 16 / React | `packages/web`               |
+| Web      | TypeScript | Next.js 16 / React | `packages/landing`           |
 
 - **Single monorepo** (pnpm + Turborepo) — one `pnpm install`, one `pnpm lint`, one `pnpm test`, one `pnpm build`.
 - **Single CI** (`.github/workflows/ci.yaml`) — per-platform runners (Ubuntu for Android/CLI), proper toolchains, artifact uploads. iOS builds locally via `xcodebuild` (not yet in CI).
@@ -111,7 +111,7 @@ Rust implementation of the Omni CLI, built with Cargo + clap — the shipped `om
 
 **Stack:** Go 1.27, Cobra, Bubble Tea, Zig for cross-compilation, pdfcpu v0.15 (pinned), vendored Gemini API client. 479 test packages.
 
-### Web (`packages/web`)
+### Web (`packages/landing`)
 
 Static site deployed to GitHub Pages:
 
@@ -235,9 +235,9 @@ omni/
 │   │   └── vscode/               # Nothing-inspired VS Code theme
 │   │       ├── themes/           # nothing.json
 │   │       └── package.json      # @omni/vscode
-│   └── web/                      # Next.js 16 static export → GitHub Pages
+│   └── landing/                  # Next.js 16 static export → GitHub Pages
 │       ├── src/app/              # App Router pages
-│       └── package.json          # @omni/web
+│       └── package.json          # @omni/landing
 ├── AGENTS.md                     # Technical reference
 └── LICENSE                       # MIT
 ```

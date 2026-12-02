@@ -1,5 +1,5 @@
 {
-  "name": "@omni/web",
+  "name": "@omni/landing",
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@12.25.1",

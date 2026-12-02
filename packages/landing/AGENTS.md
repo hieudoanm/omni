@@ -1,4 +1,4 @@
-# @omni/web
+# @omni/landing
 
 Next.js 16 app in the Omni monorepo with static export enabled.
 

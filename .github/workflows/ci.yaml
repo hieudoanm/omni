@@ -165,24 +165,24 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-        working-directory: packages/web
+        working-directory: packages/landing
       - name: Typecheck web
         run: pnpm typecheck
-        working-directory: packages/web
+        working-directory: packages/landing
       - name: Lint web
         run: pnpm lint
-        working-directory: packages/web
+        working-directory: packages/landing
       - name: Test web
         run: pnpm test
-        working-directory: packages/web
+        working-directory: packages/landing
       - name: Build web
         run: pnpm build
-        working-directory: packages/web
+        working-directory: packages/landing
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@v5.0.0
         with:
-          path: packages/web/out
+          path: packages/landing/out
 
   # Deploy to GitHub Pages
   landing-deploy:

@@ -221,7 +221,7 @@ importers:
         specifier: 6.1.4
         version: 6.1.4
 
-  packages/web:
+  packages/landing:
     dependencies:
       '@codemirror/commands':
         specifier: 6.11.2

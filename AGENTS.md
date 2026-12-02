@@ -21,7 +21,7 @@
 | `packages/cli.go`            | Go         | `go build`                      | `go fmt ./...`               | `go vet ./...`        | `go test ./...`               |
 | `packages/cli`               | Rust       | `cargo build --release`         | `cargo fmt`                  | `cargo clippy`        | `cargo test`                  |
 | `packages/extensions/vscode` | TypeScript | `vsce package`                  | `prettier --write`           | —                     | —                             |
-| `packages/web`               | TypeScript | `pnpm build`                    | `prettier --write`           | `eslint`              | —                             |
+| `packages/landing`           | TypeScript | `pnpm build`                    | `prettier --write`           | `eslint`              | —                             |
 
 ## Root Commands
 
@@ -90,7 +90,7 @@ pnpm build            # turbo run build (all packages)
 - **Package** — `pnpm package` runs `vsce package` → `build/nothing-vscode-theme-0.0.1.vsix`.
 - **Format** — `prettier --write` / `format:check`; no lint/typecheck/test scripts.
 
-### Web (`packages/web`)
+### Web (`packages/landing`)
 
 - **Next.js 16** App Router, static export (`output: "export"` → `out/`), Tailwind 4, Turbopack, React 19.
 - **Deploy** — GitHub Pages via `actions/upload-pages-artifact` + `deploy-pages`; `basePath` is `/omni` in production.
@@ -99,11 +99,11 @@ pnpm build            # turbo run build (all packages)
 
 ## Design Baseline
 
-`packages/web` is the UI baseline for every package — a dark sci-fi HUD theme.
+`packages/landing` is the UI baseline for every package — a dark sci-fi HUD theme.
 
 - **Palette** — bg `#020813`, surface `#0a1424` / `#0f1e33`, border `#14304a`,
   accent `#16dfff`, accent-2 `#8afaff`, accent-dim `#008cff`, text `#ededed`,
-  muted `#7d93ad`. Tokens live in `packages/web/src/app/globals.css`.
+  muted `#7d93ad`. Tokens live in `packages/landing/src/app/globals.css`.
 - **Typography** — Orbitron for display/title/label roles, DM Mono for body.
   Fonts are bundled locally (OFL): Android at
   `packages/mobile/android/app/src/main/res/font/{orbitron,dmmono_*}.ttf`,
@@ -144,7 +144,7 @@ Rust port (`packages/cli`):
 | ------- | ------------------ | ------------------------------------------------------ |
 | Android | `app-debug.apk`    | `packages/mobile/android/app/build/outputs/apk/debug/` |
 | CLI     | `omni-{os}-{arch}` | `packages/cli/bin/`                                    |
-| Web     | GitHub Pages       | `packages/web/out/`                                    |
+| Web     | GitHub Pages       | `packages/landing/out/`                                |
 
 CLI and Android artifacts are uploaded to the `latest` release on master push; Web deploys to GitHub Pages.
 

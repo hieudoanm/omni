@@ -5,7 +5,7 @@
 # What gets built/installed depends on the toolchains available:
 #   - CLI       -> make build in packages/cli (Rust), binary -> $INSTALL_DIR/omni
 #   - Android   -> ./gradlew assembleDebug, APK copied to $DOWNLOAD_DIR
-#   - Web       -> pnpm build in packages/web, prints the static export path
+#   - Web       -> pnpm build in packages/landing, prints the static export path
 #
 # Usage:
 #   ./scripts/install-local.sh [--cli] [--android] [--web]
@@ -109,8 +109,8 @@ install_android() {
 install_web() {
   have_pnpm || { log warn "web: skipped (pnpm not found)"; return; }
   log info "web: building static export"
-  (cd "$ROOT/packages/web" && pnpm install --frozen-lockfile && pnpm build)
-  log ok "Static export at $ROOT/packages/web/out"
+  (cd "$ROOT/packages/landing" && pnpm install --frozen-lockfile && pnpm build)
+  log ok "Static export at $ROOT/packages/landing/out"
 }
 
 log info "Building Omni from source ($ROOT)"
