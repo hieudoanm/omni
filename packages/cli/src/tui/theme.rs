@@ -31,12 +31,7 @@ pub fn info() -> Style {
     Style::default().fg(ansi(51))
 }
 
-/// Warning / thinking amber.
-pub fn warning() -> Style {
-    Style::default().fg(ansi(220))
-}
-
-/// Tool-call labels (openrouter `amberClr`).
+/// Tool-call labels.
 pub fn amber() -> Style {
     Style::default().fg(ansi(214))
 }
@@ -49,32 +44,4 @@ pub fn message() -> Style {
 /// Dim / muted text.
 pub fn dim() -> Style {
     Style::default().fg(ansi(240))
-}
-
-/// Status line / footer text.
-pub fn footer() -> Style {
-    Style::default().fg(ansi(243))
-}
-
-/// `libs/chat` role labels.
-pub fn label_user() -> Style {
-    Style::default().fg(ansi(99)).add_modifier(Modifier::BOLD)
-}
-
-pub fn label_assistant() -> Style {
-    Style::default().fg(ansi(42)).add_modifier(Modifier::BOLD)
-}
-
-pub fn label_error() -> Style {
-    Style::default().fg(ansi(196)).add_modifier(Modifier::BOLD)
-}
-
-/// `libs/chat` message box: dark background, thick coloured left border.
-pub fn chat_bg() -> Style {
-    Style::default().bg(ansi(233))
-}
-
-/// Chat input box border (ANSI 39, matching the user-role accent).
-pub fn input_border() -> Style {
-    Style::default().fg(ansi(39))
 }

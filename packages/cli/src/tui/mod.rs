@@ -1,14 +1,10 @@
 //! Shared terminal-UI helpers (ratatui + crossterm), mirroring the Bubble Tea
 //! programs in packages/cli.go.
-pub mod chat;
 pub mod theme;
 
 use anyhow::Result;
 use crossterm::event;
-use crossterm::event::{
-    DisableMouseCapture, EnableMouseCapture, Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers,
-    MouseEvent,
-};
+use crossterm::event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 use crossterm::execute;
 use crossterm::terminal::{
     EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode,
@@ -23,7 +19,6 @@ use std::time::Duration;
 #[derive(Clone, Copy)]
 pub enum AppEvent {
     Key(KeyEvent),
-    Mouse(MouseEvent),
     Tick,
 }
 
@@ -53,21 +48,6 @@ pub fn key_name(ev: &KeyEvent) -> Option<String> {
     Some(name)
 }
 
-pub fn char_key(ev: &KeyEvent) -> Option<char> {
-    if ev.kind == KeyEventKind::Release {
-        return None;
-    }
-    match ev.code {
-        KeyCode::Char(c)
-            if !ev.modifiers.contains(KeyModifiers::CONTROL)
-                && !ev.modifiers.contains(KeyModifiers::ALT) =>
-        {
-            Some(c)
-        }
-        _ => None,
-    }
-}
-
 pub trait TuiApp {
     /// Render one frame. Return `true` from `handle` to quit.
     fn draw(&mut self, frame: &mut Frame);
@@ -82,16 +62,12 @@ pub trait TuiApp {
 pub fn run<A: TuiApp>(mut app: A) -> Result<()> {
     enable_raw_mode()?;
     let mut stdout = io::stdout();
-    execute!(stdout, EnterAlternateScreen, EnableMouseCapture)?;
+    execute!(stdout, EnterAlternateScreen)?;
     let backend = CrosstermBackend::new(stdout);
     let mut terminal = Terminal::new(backend)?;
     let result = event_loop(&mut terminal, &mut app);
     disable_raw_mode()?;
-    execute!(
-        terminal.backend_mut(),
-        DisableMouseCapture,
-        LeaveAlternateScreen
-    )?;
+    execute!(terminal.backend_mut(), LeaveAlternateScreen)?;
     terminal.show_cursor()?;
     result
 }
@@ -107,7 +83,6 @@ fn event_loop<A: TuiApp>(
         if event::poll(timeout)? {
             let ev = match event::read()? {
                 Event::Key(k) => Some(AppEvent::Key(k)),
-                Event::Mouse(m) => Some(AppEvent::Mouse(m)),
                 _ => None,
             };
             if let Some(ev) = ev {

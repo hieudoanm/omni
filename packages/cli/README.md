@@ -21,14 +21,11 @@ LLM front-end half:
 - `casino` — `blackjack` (`cheatsheet`/`count`/`play`), `poker`
   (`odds`/`play`), `baccarat` (`play`/`strategy`), `slots`, `coin`,
   `dice`, `roulette` (play commands auto-play; Go used Bubble Tea TUIs)
-- `openrouter` — `models`, `status`, `serve` (local chat API),
-  `hook` (Telegram webhook + ngrok), `code` (agentic REPL with tool approval)
 - `games` — `anagram`, `reaction`, `recall`, `typerace`, `wordle`
   (interactive stdin prompts; `wordle --json` emits the result)
 - `telegram` — `bot`, `callback`, `chat`, `contact`, `dice`, `forum`, `game`,
   `gift`, `inline`, `invoice`, `location`, `message`, `poll`, `sticker`,
   `venue`, `webhook`
-- `gemini` — `code` REPL with model switching (Go used a Bubble Tea TUI)
 
 See `AGENTS.md` for the status table.
 

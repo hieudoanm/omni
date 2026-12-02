@@ -35,12 +35,14 @@ contains only the games/bots/LLM front-end half:
 | `mcp`        | `mcp serve`/`--http` JSON-RPC server; tools exec via subprocess                          |
 | `write`      | summarize/grammar/rewrite/translate via OpenRouter                                       |
 | `casino`     | blackjack/poker/baccarat/slots/coin/dice/roulette; play cmds are ratatui TUIs (src/tui/) |
-| `openrouter` | models/status/serve/hook + `code` TUI — tool calls with y/N approval                     |
 | `games`      | anagram/reaction/recall/typerace/wordle — interactive stdin prompts                      |
 | `telegram`   | all 60 Bot API leaves — token via --token/TELEGRAM_BOT_TOKEN                             |
-| `gemini`     | `code` TUI (ratatui) — model list + slash commands, GEMINI_API_KEY                       |
 
 ## Removed modules
+
+`openrouter` (models/status/serve/hook + `code` TUI) and `gemini` (`code`
+TUI) were removed — the chat TUI and OpenRouter probing/model-resolution
+logic were ported to `hieudoanm/free.tokens` (`free-tokens tui`).
 
 `convert`, `port`, `calc`, `time`, `system`, `net`, and `crypto qrcode`
 were deleted — ported to the open-deck server as HTTP endpoints
@@ -52,7 +54,7 @@ were deleted — ported to the open-deck server as HTTP endpoints
 repo: `colors` CLI, WASM, and VS Code/Zed/JetBrains extensions) were migrated to
 the agent harness (`hieudoanm/crates/harness/src/tools/`, served as MCP tools
 by the `hieudoanm-tools` binary) and deleted here. `requests.rs` stays —
-`gemini`, `openrouter`, `write`, and `telegram` still use it.
+`write` and `telegram` still use it.
 `browser.rs` moved with `web`. `openapi` was removed — covered by the `api`
 repo's converter (`api convert` + `api-mcp` tools).
 
@@ -81,10 +83,10 @@ repo's converter (`api convert` + `api-mcp` tools).
 | `requests`              | `requests.rs` (ureq, blocking)                                                    | done   |
 | `theme`, `colors`       | `tui/theme.rs` — ANSI-256 palette matching Go lipgloss colours in ratatui widgets | done   |
 | `browser` (go-rod)      | removed — lives in `hieudoanm/crates/harness/src/tools/browser.rs`                | moved  |
-| `chat`                  | done — `src/tui/chat.rs` shared chat view (markdown via termimad→ansi-to-tui)     |        |
+| `chat`                  | removed — ported to `hieudoanm/free.tokens` (`free-tokens tui`)                   | moved  |
 | `mcp`                   | `mcp.rs`                                                                          | done   |
 | `number`                | covered per-module                                                                | done   |
-| `api` (Gemini vendored) | `gemini/client.rs` (ureq)                                                         | done   |
+| `api` (Gemini vendored) | removed — `gemini code` ported to `hieudoanm/free.tokens`                         | moved  |
 
 ## Gotchas
 

@@ -3,9 +3,7 @@ use clap::{CommandFactory, FromArgMatches, Parser, Subcommand};
 use crate::casino;
 use crate::completion;
 use crate::games;
-use crate::gemini;
 use crate::mcp;
-use crate::openrouter;
 use crate::telegram;
 use crate::version;
 use crate::write;
@@ -34,14 +32,10 @@ pub enum Command {
     Write(write::WriteArgs),
     /// Casino games: blackjack, poker odds, and more
     Casino(casino::CasinoArgs),
-    /// Interact with OpenRouter AI models and services
-    Openrouter(openrouter::OpenrouterArgs),
     /// Play games in the terminal
     Games(games::GamesArgs),
     /// Telegram bot and message tools
     Telegram(telegram::TelegramArgs),
-    /// Interact with Google Gemini AI models
-    Gemini(gemini::GeminiArgs),
 }
 
 pub fn dispatch(matches: &clap::ArgMatches) -> anyhow::Result<()> {
@@ -52,10 +46,8 @@ pub fn dispatch(matches: &clap::ArgMatches) -> anyhow::Result<()> {
         Command::Mcp(args) => mcp::run(&args),
         Command::Write(args) => write::run(&args),
         Command::Casino(args) => casino::run(&args),
-        Command::Openrouter(args) => openrouter::run(&args),
         Command::Games(args) => games::run(&args),
         Command::Telegram(args) => telegram::run(&args),
-        Command::Gemini(args) => gemini::run(&args),
     }
 }
 

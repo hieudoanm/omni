@@ -29,24 +29,11 @@
 │   │   ├── poker/                               # hand/odds/play
 │   │   ├── baccarat/                            # rules/strategy/play
 │   │   └── coin/dice/roulette/slots.rs
-│   ├── openrouter/                              # models/status/serve/hook/code REPL
-│   │   ├── [mod.rs](./src/openrouter/mod.rs)
-│   │   ├── [code.rs](./src/openrouter/code.rs)      # agentic REPL: tools + approval + slash cmds
-│   │   ├── [lib.rs](./src/openrouter/lib.rs)    # model types + free-model filter
-│   │   ├── [config.rs](./src/openrouter/config.rs)  # config + OPEN_ROUTER_API_KEY
-│   │   ├── models.rs                            # free model list/search/group
-│   │   ├── status.rs                            # probe -> OK/ratelimited/restricted/error
-│   │   ├── serve.rs                             # GET / + POST /chat server
-│   │   └── hook.rs                              # Telegram webhook + ngrok
 │   ├── telegram/                                # all 60 Bot API leaves (16 groups)
 │   │   ├── [mod.rs](./src/telegram/mod.rs)
 │   │   └── [internal.rs](./src/telegram/internal.rs)  # token resolution + POST wrapper
-│   ├── gemini/                                  # `code` line-based REPL (Go: Bubble Tea TUI)
-│   │   ├── [mod.rs](./src/gemini/mod.rs)
-│   │   └── client.rs                            # generateContent client + model list
-│   └── tui/                                     # shared ratatui widgets (chat view, theme)
+│   └── tui/                                     # shared ratatui helpers (theme + event loop)
 │       ├── [mod.rs](./src/tui/mod.rs)
-│       ├── [chat.rs](./src/tui/chat.rs)
 │       └── [theme.rs](./src/tui/theme.rs)
 ├── [build.rs](./build.rs)                      # OMNI_VERSION injection
 ├── [Cargo.toml](./Cargo.toml)

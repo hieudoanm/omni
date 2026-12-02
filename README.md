@@ -222,7 +222,7 @@ omni/
 │   │       ├── Omni.xcodeproj    # Xcode project
 │   │       └── Makefile          # build/test/format/clean
 │   ├── cli/                      # Rust + clap (port of cli.go)
-│   │   ├── src/                  # cli.rs + modules (games, casino, telegram, gemini, ...)
+│   │   ├── src/                  # cli.rs + modules (games, casino, telegram, write, ...)
 │   │   ├── Makefile              # format/lint/test/build/build-all/install/clean
 │   │   └── package.json          # @omni/cli
 │   ├── cli.go/                   # Go + Cobra + Bubble Tea (port reference)

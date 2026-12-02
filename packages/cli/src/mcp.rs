@@ -83,21 +83,10 @@ fn annotations_for(name: &str) -> Value {
 fn hints_for(name: &str) -> (bool, bool, bool, bool) {
     const RO: (bool, bool, bool, bool) = (true, false, true, false);
     const OPEN_RO: (bool, bool, bool, bool) = (true, false, true, true);
-    const OPEN_WRITE: (bool, bool, bool, bool) = (false, false, false, true);
 
     // Commands that write files or clear local state.
-    match name {
-        "openrouter.serve" | "openrouter.hook" | "openrouter.code" => {
-            return OPEN_WRITE;
-        }
-        _ => {}
-    }
     if name.starts_with("telegram.") {
         return telegram_hints(name);
-    }
-    // OpenRouter/Gemini chat TUIs are interactive and non-deterministic.
-    if name == "gemini.code" {
-        return (true, false, false, true);
     }
     // LLM rewrites are read-only but non-deterministic.
     if name.starts_with("write.") {
@@ -153,7 +142,7 @@ fn telegram_hints(name: &str) -> (bool, bool, bool, bool) {
 
 /// True when the command reaches an external network service.
 fn open_world(name: &str) -> bool {
-    const PREFIXES: &[&str] = &["write.", "gemini.", "openrouter."];
+    const PREFIXES: &[&str] = &["write."];
     PREFIXES.iter().any(|p| name.starts_with(p))
 }
 
@@ -751,13 +740,11 @@ mod tests {
             json!(true)
         );
         assert_eq!(hints("telegram.bot.get-me")["readOnlyHint"], json!(true));
-        // Servers and remote config are neither read-only nor idempotent.
-        for name in ["openrouter.serve", "openrouter.code"] {
-            let ann = hints(name);
-            assert_eq!(ann["readOnlyHint"], json!(false), "{name}");
-            assert_eq!(ann["idempotentHint"], json!(false), "{name}");
-            assert_eq!(ann["openWorldHint"], json!(true), "{name}");
-        }
+        // Remote mutations are neither read-only nor idempotent.
+        let ann = hints("telegram.message.send");
+        assert_eq!(ann["readOnlyHint"], json!(false));
+        assert_eq!(ann["idempotentHint"], json!(false));
+        assert_eq!(ann["openWorldHint"], json!(true));
         // Random/interactive tools are read-only but not idempotent.
         for name in ["games.wordle", "casino.coin"] {
             let ann = hints(name);
