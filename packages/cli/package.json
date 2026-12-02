@@ -12,5 +12,11 @@
     "test": "make test",
     "build": "make build",
     "typecheck": "cargo check"
-  }
+  },
+  "author": {
+    "name": "hieudoanm",
+    "email": "hieu.doan.professional@gmail.com",
+    "url": "https://hieudoanm.github.io"
+  },
+  "license": "MIT"
 }
