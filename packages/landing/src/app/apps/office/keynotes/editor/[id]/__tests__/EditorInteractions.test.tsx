@@ -9,6 +9,7 @@ import {
 } from '@/lib/office/keynotes/deckFactory';
 import { themeById } from '@/data/office/keynotes/themes';
 import { renderWithDeck, resetDb } from '@/test/keynotes/helpers';
+import { vi } from 'vitest';
 
 const buildDeck = () => {
   const theme = themeById('midnight');
@@ -166,7 +167,7 @@ describe('EditorPage toolbar and panels', () => {
 
   it('adds shapes and icons from dropdowns and alerts on screenshot', async () => {
     await renderEditor();
-    const alertSpy = jest.spyOn(window, 'alert').mockImplementation(() => {});
+    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
     fireEvent.click(screen.getByText('Shapes'));
     fireEvent.click(screen.getByTitle('triangle'));
     fireEvent.click(screen.getByText('Icons'));

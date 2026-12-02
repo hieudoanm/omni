@@ -1,33 +1,35 @@
 import { LiteMarkdownApp } from '@/components/office/md/organisms/LiteMarkdownApp';
 import { saveNotes } from '@/lib/office/md/storage';
 import { act, render, screen, waitFor } from '@testing-library/react';
+import { vi } from 'vitest';
 
 let mockOnEditorChange: ((content: string) => void) | undefined;
 let mockInitialDoc: string | undefined;
 
-jest.mock('@/hooks/office/md/useCodeMirror', () => ({
+vi.mock('@/hooks/office/md/useCodeMirror', () => ({
   useCodeMirror: (options: { initialDoc?: string; onChange?: (content: string) => void }) => {
     mockOnEditorChange = options.onChange;
     mockInitialDoc = options.initialDoc;
     return {
       view: null,
-      setDoc: jest.fn(),
+      setDoc: vi.fn(),
       getDoc: () => '',
-      focus: jest.fn(),
+      focus: vi.fn(),
     };
   },
 }));
 
-jest.mock('@/hooks/office/md/useMarkdownRender', () => ({
+vi.mock('@/hooks/office/md/useMarkdownRender', () => ({
   useMarkdownRender: (content: string) => ({
     html: `<p>${content}</p>`,
     isRendering: false,
   }),
 }));
 
-jest.mock('@/lib/office/md/storage', () => {
-  const actual = jest.requireActual('@/lib/office/md/storage');
-  return { ...actual, saveNotes: jest.fn() };
+vi.mock('@/lib/office/md/storage', async () => {
+  const actual =
+    await vi.importActual<typeof import('@/lib/office/md/storage')>('@/lib/office/md/storage');
+  return { ...actual, saveNotes: vi.fn() };
 });
 
 describe('LiteMarkdownApp', () => {
@@ -35,7 +37,7 @@ describe('LiteMarkdownApp', () => {
     window.localStorage.clear();
     mockOnEditorChange = undefined;
     mockInitialDoc = undefined;
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('renders the editor and a live preview', () => {

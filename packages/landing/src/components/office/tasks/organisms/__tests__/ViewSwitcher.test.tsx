@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { ViewSwitcher } from '@/components/office/tasks/organisms/ViewSwitcher';
+import { vi } from 'vitest';
 
 describe('ViewSwitcher', () => {
   it('renders all view buttons with the active one pressed', () => {
@@ -11,7 +12,7 @@ describe('ViewSwitcher', () => {
   });
 
   it('calls onChange with the clicked view', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(<ViewSwitcher value='kanban' onChange={onChange} />);
     fireEvent.click(screen.getByRole('button', { name: 'Calendar' }));
     expect(onChange).toHaveBeenCalledWith('calendar');

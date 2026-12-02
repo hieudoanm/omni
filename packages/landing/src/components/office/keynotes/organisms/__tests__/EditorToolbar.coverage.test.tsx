@@ -7,6 +7,7 @@ import { themeById } from '@/data/office/keynotes/themes';
 import { __resetIdbMock } from '@/lib/office/keynotes/__mocks__/idb';
 import { useEffect } from 'react';
 import type { CanvasView } from '@/app/apps/office/keynotes/editor/[id]/EditorPage';
+import { vi } from 'vitest';
 
 const resetDB = __resetIdbMock;
 const theme = themeById('midnight');
@@ -25,9 +26,9 @@ const Consumer: React.FC<{
 }> = ({
   deckId,
   zoom = 0.5,
-  setZoom = jest.fn(),
+  setZoom = vi.fn(),
   view = { gridlines: false, snap: true, rulers: false },
-  setView = jest.fn(),
+  setView = vi.fn(),
 }) => {
   const d = useDeck();
   useEffect(() => {
@@ -37,9 +38,9 @@ const Consumer: React.FC<{
     <EditorToolbar
       zoom={zoom}
       setZoom={setZoom}
-      onFit={jest.fn()}
-      onFill={jest.fn()}
-      onActual={jest.fn()}
+      onFit={vi.fn()}
+      onFill={vi.fn()}
+      onActual={vi.fn()}
       view={view}
       setView={setView}
     />
@@ -75,12 +76,12 @@ describe('EditorToolbar – loading state', () => {
       <DeckProvider>
         <EditorToolbar
           zoom={1}
-          setZoom={jest.fn()}
-          onFit={jest.fn()}
-          onFill={jest.fn()}
-          onActual={jest.fn()}
+          setZoom={vi.fn()}
+          onFit={vi.fn()}
+          onFill={vi.fn()}
+          onActual={vi.fn()}
           view={{ gridlines: false, snap: true, rulers: false }}
-          setView={jest.fn()}
+          setView={vi.fn()}
         />
       </DeckProvider>,
     );
@@ -202,7 +203,7 @@ describe('EditorToolbar – undo/redo buttons', () => {
 
 describe('EditorToolbar – zoom controls', () => {
   it('zoom in button increases zoom', async () => {
-    const setZoom = jest.fn();
+    const setZoom = vi.fn();
     const deck = newDeck({
       id: 'deck-et',
       title: 'ZoomIn',
@@ -216,7 +217,7 @@ describe('EditorToolbar – zoom controls', () => {
   });
 
   it('zoom out button decreases zoom', async () => {
-    const setZoom = jest.fn();
+    const setZoom = vi.fn();
     const deck = newDeck({
       id: 'deck-et',
       title: 'ZoomOut',
@@ -230,7 +231,7 @@ describe('EditorToolbar – zoom controls', () => {
   });
 
   it('zoom select dropdown changes zoom value', async () => {
-    const setZoom = jest.fn();
+    const setZoom = vi.fn();
     const deck = newDeck({
       id: 'deck-et',
       title: 'ZoomSel',
@@ -246,9 +247,9 @@ describe('EditorToolbar – zoom controls', () => {
   });
 
   it('fit, fill, actual buttons call their callbacks', async () => {
-    const onFit = jest.fn();
-    const onFill = jest.fn();
-    const onActual = jest.fn();
+    const onFit = vi.fn();
+    const onFill = vi.fn();
+    const onActual = vi.fn();
     const deck = newDeck({
       id: 'deck-et',
       title: 'Callbacks',
@@ -274,7 +275,7 @@ describe('EditorToolbar – zoom controls', () => {
 
 describe('EditorToolbar – view options dropdown', () => {
   it('toggles gridlines checkbox', async () => {
-    const setView = jest.fn();
+    const setView = vi.fn();
     const deck = newDeck({
       id: 'deck-et',
       title: 'ViewOpts',
@@ -292,7 +293,7 @@ describe('EditorToolbar – view options dropdown', () => {
   });
 
   it('toggles rulers checkbox', async () => {
-    const setView = jest.fn();
+    const setView = vi.fn();
     const deck = newDeck({
       id: 'deck-et',
       title: 'Rulers',
@@ -372,13 +373,13 @@ describe('EditorToolbar – saved timeout cleanup', () => {
     await db.decks.put(deck);
     await renderToolbar();
 
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     fireEvent.click(screen.getByTitle('Save'));
     await waitFor(() => {
       expect(screen.getByText('Saved')).toBeInTheDocument();
     });
-    jest.advanceTimersByTime(2000);
-    jest.useRealTimers();
+    vi.advanceTimersByTime(2000);
+    vi.useRealTimers();
   });
 });
 
@@ -423,12 +424,12 @@ const ConsumerZoomCallbacks: React.FC<{
   return d.currentDeck ? (
     <EditorToolbar
       zoom={0.5}
-      setZoom={jest.fn()}
+      setZoom={vi.fn()}
       onFit={onFit}
       onFill={onFill}
       onActual={onActual}
       view={{ gridlines: false, snap: true, rulers: false }}
-      setView={jest.fn()}
+      setView={vi.fn()}
     />
   ) : (
     <div>loading</div>

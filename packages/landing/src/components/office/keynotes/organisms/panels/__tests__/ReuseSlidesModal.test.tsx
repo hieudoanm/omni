@@ -6,8 +6,9 @@ import { newDeck, newSlide } from '@/lib/office/keynotes/deckFactory';
 import { themeById } from '@/data/office/keynotes/themes';
 import { __resetIdbMock } from '@/lib/office/keynotes/__mocks__/idb';
 import { useEffect } from 'react';
+import { vi } from 'vitest';
 
-jest.mock('@/components/office/keynotes/organisms/SlidePreview', () => ({
+vi.mock('@/components/office/keynotes/organisms/SlidePreview', () => ({
   SlidePreview: () => <div data-testid='slide-preview' />,
 }));
 
@@ -35,7 +36,7 @@ const renderModal = async (opts?: {
   onClose?: () => void;
   otherDecks?: ReturnType<typeof newDeck>[];
 }) => {
-  const onClose = opts?.onClose ?? jest.fn();
+  const onClose = opts?.onClose ?? vi.fn();
   const current = newDeck({
     id: opts?.deckId ?? 'deck-reuse',
     title: 'Current',
@@ -58,7 +59,7 @@ describe('ReuseSlidesModal', () => {
   it('returns null when currentDeck is not loaded', () => {
     const { container } = render(
       <DeckProvider>
-        <ReuseSlidesModal onClose={jest.fn()} />
+        <ReuseSlidesModal onClose={vi.fn()} />
       </DeckProvider>,
     );
     expect(container.innerHTML).toBe('');
@@ -161,7 +162,7 @@ describe('ReuseSlidesModal', () => {
     await db.decks.put(deck);
     const { unmount } = render(
       <DeckProvider>
-        <Consumer deckId='deck-reuse' onClose={jest.fn()} />
+        <Consumer deckId='deck-reuse' onClose={vi.fn()} />
       </DeckProvider>,
     );
     await waitFor(() => expect(screen.queryByText('loading')).not.toBeInTheDocument());
@@ -181,7 +182,7 @@ describe('ReuseSlidesModal', () => {
     });
     await db.decks.put(current);
     await db.decks.put(other);
-    const onClose = jest.fn();
+    const onClose = vi.fn();
 
     render(
       <DeckProvider>

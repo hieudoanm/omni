@@ -1,14 +1,15 @@
 import { act, renderHook } from '@testing-library/react';
 import { createRef } from 'react';
 import { useCodeMirror } from '@/hooks/office/md/useCodeMirror';
+import { vi } from 'vitest';
 
 describe('useCodeMirror', () => {
   it('creates a view, edits the doc and focuses', () => {
     document.body.innerHTML = '<div id="host"></div>';
     const containerRef = createRef<HTMLDivElement | null>();
     containerRef.current = document.getElementById('host') as HTMLDivElement;
-    const onChange = jest.fn();
-    const onSelectionChange = jest.fn();
+    const onChange = vi.fn();
+    const onSelectionChange = vi.fn();
 
     const { result } = renderHook(() =>
       useCodeMirror({
@@ -38,7 +39,7 @@ describe('useCodeMirror', () => {
     document.body.innerHTML = '<div id="host2"></div>';
     const containerRef = createRef<HTMLDivElement | null>();
     containerRef.current = document.getElementById('host2') as HTMLDivElement;
-    const onChange = jest.fn();
+    const onChange = vi.fn();
 
     const { result } = renderHook(() =>
       useCodeMirror({ containerRef, initialDoc: 'same', onChange }),
@@ -67,8 +68,8 @@ describe('useCodeMirror', () => {
     document.body.innerHTML = '<div id="host4"></div>';
     const containerRef = createRef<HTMLDivElement | null>();
     containerRef.current = document.getElementById('host4') as HTMLDivElement;
-    const onChange = jest.fn();
-    const onSelectionChange = jest.fn();
+    const onChange = vi.fn();
+    const onSelectionChange = vi.fn();
 
     const { result } = renderHook(() =>
       useCodeMirror({

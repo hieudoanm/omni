@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import LabelFilters from '@/components/office/tasks/molecules/LabelFilters';
 import type { Label } from '@/lib/office/tasks/types';
+import { vi } from 'vitest';
 
 const labels: Label[] = [
   { id: 'l1', name: 'Bug', color: '#f00' },
@@ -15,14 +16,14 @@ describe('LabelFilters', () => {
   });
 
   it('activates a label on click', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(<LabelFilters labels={labels} activeLabel={null} onChange={onChange} />);
     fireEvent.click(screen.getByText('Bug'));
     expect(onChange).toHaveBeenCalledWith('l1');
   });
 
   it('deactivates the active label on click', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(<LabelFilters labels={labels} activeLabel='l1' onChange={onChange} />);
     fireEvent.click(screen.getByText('Bug'));
     expect(onChange).toHaveBeenCalledWith(null);

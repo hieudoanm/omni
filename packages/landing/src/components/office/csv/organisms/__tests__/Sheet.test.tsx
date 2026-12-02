@@ -1,11 +1,12 @@
-jest.mock('file-saver', () => ({
-  saveAs: jest.fn(),
+vi.mock('file-saver', () => ({
+  saveAs: vi.fn(),
 }));
 
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Sheet } from '@/components/office/csv/organisms/Sheet';
 import { saveAs } from 'file-saver';
+import { vi } from 'vitest';
 
 const grid = (): HTMLElement[] => screen.getAllByRole('gridcell');
 const cellAt = (row: number, col: number): HTMLElement => grid()[row * 5 + col];
@@ -28,7 +29,7 @@ const typeCell = async (
 describe('Sheet', () => {
   beforeEach(() => {
     window.localStorage.clear();
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('renders the grid with default dimensions and status', () => {
@@ -99,7 +100,7 @@ describe('Sheet', () => {
     render(<Sheet />);
     await typeCell(user, 0, 0, 'a');
     await user.click(cellAt(0, 0));
-    const clipboardData = { setData: jest.fn(), getData: jest.fn() };
+    const clipboardData = { setData: vi.fn(), getData: vi.fn() };
     fireEvent.copy(screen.getByLabelText('CSV spreadsheet'), { clipboardData });
     expect(clipboardData.setData).toHaveBeenCalledWith('text/plain', 'a');
   });
@@ -109,7 +110,7 @@ describe('Sheet', () => {
     render(<Sheet />);
     await typeCell(user, 0, 0, 'a');
     await user.click(cellAt(0, 0));
-    const clipboardData = { setData: jest.fn(), getData: jest.fn() };
+    const clipboardData = { setData: vi.fn(), getData: vi.fn() };
     fireEvent.cut(screen.getByLabelText('CSV spreadsheet'), { clipboardData });
     expect(clipboardData.setData).toHaveBeenCalledWith('text/plain', 'a');
     expect(cellAt(0, 0)).toHaveTextContent('');
@@ -117,7 +118,7 @@ describe('Sheet', () => {
 
   it('pastes TSV data starting at the selection', () => {
     render(<Sheet />);
-    const clipboardData = { getData: () => '1\t2\n3\t4', setData: jest.fn() };
+    const clipboardData = { getData: () => '1\t2\n3\t4', setData: vi.fn() };
     fireEvent.paste(screen.getByLabelText('CSV spreadsheet'), {
       clipboardData,
     });
@@ -233,8 +234,8 @@ describe('Sheet', () => {
     fireEvent.change(screen.getByLabelText('Export as'), {
       target: { value: 'csv' },
     });
-    expect(jest.mocked(saveAs)).toHaveBeenCalledTimes(1);
-    const [, filename] = jest.mocked(saveAs).mock.calls[0];
+    expect(vi.mocked(saveAs, true)).toHaveBeenCalledTimes(1);
+    const [, filename] = vi.mocked(saveAs, true).mock.calls[0];
     expect(filename).toBe('Sheet_1.csv');
   });
 

@@ -32,6 +32,7 @@ import {
 } from '@/lib/office/keynotes/deckFactory';
 import type { Deck, Slide } from '@/types/keynotes/deck';
 import { themeById } from '@/data/office/keynotes/themes';
+import { vi, type Mock } from 'vitest';
 
 const deckWithSlide = () => newDeck({ slides: [newSlide('cover', themeById('midnight'), 1)] });
 
@@ -481,14 +482,14 @@ describe('slideToSvg', () => {
 });
 
 describe('export helpers', () => {
-  let createUrl: jest.Mock;
-  let click: jest.Mock;
+  let createUrl: Mock;
+  let click: Mock;
 
   beforeEach(() => {
-    createUrl = jest.fn().mockReturnValue('blob:test');
+    createUrl = vi.fn().mockReturnValue('blob:test');
     URL.createObjectURL = createUrl as unknown as typeof URL.createObjectURL;
-    URL.revokeObjectURL = jest.fn();
-    click = jest.fn();
+    URL.revokeObjectURL = vi.fn();
+    click = vi.fn();
     HTMLAnchorElement.prototype.click = click;
   });
 
@@ -507,10 +508,10 @@ describe('export helpers', () => {
   it('exportSlidePng draws the slide to a canvas', async () => {
     HTMLCanvasElement.prototype.getContext = (() =>
       ({
-        drawImage: jest.fn(),
-        fillRect: jest.fn(),
+        drawImage: vi.fn(),
+        fillRect: vi.fn(),
       }) as unknown as CanvasRenderingContext2D) as unknown as typeof HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.toBlob = jest.fn((cb: BlobCallback) => cb(new Blob(['png'])));
+    HTMLCanvasElement.prototype.toBlob = vi.fn((cb: BlobCallback) => cb(new Blob(['png'])));
     global.Image = class {
       set src(_v: string) {
         setTimeout(() => this.onload?.(), 0);
@@ -618,10 +619,10 @@ describe('export helpers', () => {
 function setupCanvasForPng() {
   HTMLCanvasElement.prototype.getContext = (() =>
     ({
-      drawImage: jest.fn(),
-      fillRect: jest.fn(),
+      drawImage: vi.fn(),
+      fillRect: vi.fn(),
     }) as unknown as CanvasRenderingContext2D) as unknown as typeof HTMLCanvasElement.prototype.getContext;
-  HTMLCanvasElement.prototype.toBlob = jest.fn((cb: BlobCallback) => cb(new Blob(['png'])));
+  HTMLCanvasElement.prototype.toBlob = vi.fn((cb: BlobCallback) => cb(new Blob(['png'])));
   global.Image = class {
     set src(_v: string) {
       setTimeout(() => this.onload?.(), 0);

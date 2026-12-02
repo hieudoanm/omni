@@ -1,13 +1,14 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { TasksView } from '@/components/office/tasks/organisms/TasksView';
+import { vi } from 'vitest';
 
-const mockUseAuth = jest.fn();
-const mockUseData = jest.fn();
+const mockUseAuth = vi.fn();
+const mockUseData = vi.fn();
 
-jest.mock('@/lib/office/tasks/auth', () => ({
+vi.mock('@/lib/office/tasks/auth', () => ({
   useAuth: () => mockUseAuth(),
 }));
-jest.mock('@/lib/office/tasks/data-provider', () => ({
+vi.mock('@/lib/office/tasks/data-provider', () => ({
   useData: () => mockUseData(),
 }));
 
@@ -15,18 +16,18 @@ const user = { id: 'mem-1', name: 'Alice', email: 'a@x.io', avatar: 'A' };
 
 describe('TasksView', () => {
   beforeEach(() => {
-    mockUseAuth.mockReturnValue({ currentUser: user, switchMember: jest.fn() });
+    mockUseAuth.mockReturnValue({ currentUser: user, switchMember: vi.fn() });
     mockUseData.mockReturnValue({
       members: [user],
       tasks: [],
-      addTask: jest.fn(),
-      toggleTask: jest.fn(),
-      deleteTask: jest.fn(),
+      addTask: vi.fn(),
+      toggleTask: vi.fn(),
+      deleteTask: vi.fn(),
     });
   });
 
   it('shows the sign-in state when no user is present', () => {
-    mockUseAuth.mockReturnValue({ currentUser: null, switchMember: jest.fn() });
+    mockUseAuth.mockReturnValue({ currentUser: null, switchMember: vi.fn() });
     render(<TasksView />);
     expect(screen.getByText('Sign in to view your tasks')).toBeInTheDocument();
   });
@@ -65,9 +66,9 @@ describe('TasksView', () => {
           updatedAt: 3,
         },
       ],
-      addTask: jest.fn(),
-      toggleTask: jest.fn(),
-      deleteTask: jest.fn(),
+      addTask: vi.fn(),
+      toggleTask: vi.fn(),
+      deleteTask: vi.fn(),
     });
     render(<TasksView />);
     const container = screen.getByText('New pending').closest('ul')!;
@@ -76,13 +77,13 @@ describe('TasksView', () => {
   });
 
   it('calls addTask when a new task is submitted', () => {
-    const addTask = jest.fn();
+    const addTask = vi.fn();
     mockUseData.mockReturnValue({
       members: [user],
       tasks: [],
       addTask,
-      toggleTask: jest.fn(),
-      deleteTask: jest.fn(),
+      toggleTask: vi.fn(),
+      deleteTask: vi.fn(),
     });
     render(<TasksView />);
     fireEvent.change(screen.getByPlaceholderText('Add a task...'), {

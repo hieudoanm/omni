@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { FileToolbar } from '@/components/office/md/molecules/FileToolbar';
+import { vi } from 'vitest';
 
-const mockReadAsText = jest.fn(function (this: FakeFileReader) {
+const mockReadAsText = vi.fn(function (this: FakeFileReader) {
   this.result = FakeFileReader.result;
   this.onload?.();
 });
@@ -19,18 +20,18 @@ describe('FileToolbar', () => {
   afterEach(() => {
     global.FileReader = originalFileReader;
     FakeFileReader.result = 'imported content';
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   const renderToolbar = (overrides = {}) => {
     const props = {
       canExport: true,
-      onNew: jest.fn(),
-      onImport: jest.fn(),
-      onExportMarkdown: jest.fn(),
-      onExportHtml: jest.fn(),
-      onExportPdf: jest.fn(),
-      onDelete: jest.fn(),
+      onNew: vi.fn(),
+      onImport: vi.fn(),
+      onExportMarkdown: vi.fn(),
+      onExportHtml: vi.fn(),
+      onExportPdf: vi.fn(),
+      onDelete: vi.fn(),
       ...overrides,
     };
     render(<FileToolbar {...props} />);
@@ -64,7 +65,7 @@ describe('FileToolbar', () => {
   it('opens the file picker when importing', () => {
     renderToolbar();
     const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
-    const click = jest.fn();
+    const click = vi.fn();
     fileInput.click = click;
     fireEvent.click(screen.getByRole('button', { name: 'Import Markdown' }));
     expect(click).toHaveBeenCalled();

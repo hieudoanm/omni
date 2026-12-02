@@ -1,35 +1,36 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { GraphView } from '@/components/office/md/organisms/GraphView';
 import { seedNotes } from '@/data/office/md/seed';
+import { vi, type Mock } from 'vitest';
 
-const chainable = (): Record<string, jest.Mock> => {
-  const self: Record<string, jest.Mock> = {};
-  self.id = jest.fn(() => self);
-  self.distance = jest.fn(() => self);
-  self.strength = jest.fn(() => self);
+const chainable = (): Record<string, Mock> => {
+  const self: Record<string, Mock> = {};
+  self.id = vi.fn(() => self);
+  self.distance = vi.fn(() => self);
+  self.strength = vi.fn(() => self);
   return self;
 };
 
-jest.mock('d3-force', () => ({
-  forceSimulation: jest.fn(() => {
-    const sim: Record<string, jest.Mock> = {
-      tick: jest.fn(),
-      stop: jest.fn(),
-      force: jest.fn(),
+vi.mock('d3-force', () => ({
+  forceSimulation: vi.fn(() => {
+    const sim: Record<string, Mock> = {
+      tick: vi.fn(),
+      stop: vi.fn(),
+      force: vi.fn(),
     };
     sim.force.mockReturnValue(sim);
     sim.stop.mockReturnValue(sim);
     return sim;
   }),
-  forceLink: jest.fn(() => chainable()),
-  forceManyBody: jest.fn(() => chainable()),
-  forceCenter: jest.fn(() => ({})),
-  forceCollide: jest.fn(() => ({})),
+  forceLink: vi.fn(() => chainable()),
+  forceManyBody: vi.fn(() => chainable()),
+  forceCenter: vi.fn(() => ({})),
+  forceCollide: vi.fn(() => ({})),
 }));
 
 const resizeObserver = {
-  observe: jest.fn(),
-  disconnect: jest.fn(),
+  observe: vi.fn(),
+  disconnect: vi.fn(),
 };
 
 class MockResizeObserver {
@@ -42,14 +43,14 @@ class MockResizeObserver {
 }
 
 const createCtx = (): Record<string, unknown> => ({
-  setTransform: jest.fn(),
-  clearRect: jest.fn(),
-  beginPath: jest.fn(),
-  moveTo: jest.fn(),
-  lineTo: jest.fn(),
-  stroke: jest.fn(),
-  arc: jest.fn(),
-  fill: jest.fn(),
+  setTransform: vi.fn(),
+  clearRect: vi.fn(),
+  beginPath: vi.fn(),
+  moveTo: vi.fn(),
+  lineTo: vi.fn(),
+  stroke: vi.fn(),
+  arc: vi.fn(),
+  fill: vi.fn(),
   strokeStyle: '',
   lineWidth: 1,
   fillStyle: '',
@@ -71,7 +72,7 @@ describe('GraphView', () => {
   const notes = seedNotes();
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
     resizeObserver.observe.mockClear();
     resizeObserver.disconnect.mockClear();
     delete (global as { ResizeObserver?: unknown }).ResizeObserver;
@@ -79,14 +80,14 @@ describe('GraphView', () => {
 
   it('renders with the graph summary and canvas 2d drawing', () => {
     (global as { ResizeObserver?: unknown }).ResizeObserver = MockResizeObserver;
-    jest.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(rect as DOMRect);
-    jest
-      .spyOn(HTMLCanvasElement.prototype, 'getContext')
-      .mockReturnValue(createCtx() as unknown as CanvasRenderingContext2D);
-    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(rect as DOMRect);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+      createCtx() as unknown as CanvasRenderingContext2D,
+    );
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
 
-    const onSelectNote = jest.fn();
-    const onClose = jest.fn();
+    const onSelectNote = vi.fn();
+    const onClose = vi.fn();
     render(<GraphView notes={notes} onSelectNote={onSelectNote} onClose={onClose} />);
 
     expect(screen.getByRole('heading', { name: 'Graph' })).toBeInTheDocument();
@@ -97,13 +98,13 @@ describe('GraphView', () => {
 
   it('shows the hovered note and clears it on mouse leave', () => {
     (global as { ResizeObserver?: unknown }).ResizeObserver = MockResizeObserver;
-    jest.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(rect as DOMRect);
-    jest
-      .spyOn(HTMLCanvasElement.prototype, 'getContext')
-      .mockReturnValue(createCtx() as unknown as CanvasRenderingContext2D);
-    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(rect as DOMRect);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+      createCtx() as unknown as CanvasRenderingContext2D,
+    );
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
 
-    render(<GraphView notes={notes} onSelectNote={jest.fn()} onClose={jest.fn()} />);
+    render(<GraphView notes={notes} onSelectNote={vi.fn()} onClose={vi.fn()} />);
 
     const canvas = screen.getByLabelText('Notes graph');
     fireEvent.mouseMove(canvas, { clientX: 50, clientY: 40 });
@@ -115,14 +116,14 @@ describe('GraphView', () => {
 
   it('selects a note when a node is clicked and ignores empty space', () => {
     (global as { ResizeObserver?: unknown }).ResizeObserver = MockResizeObserver;
-    jest.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(rect as DOMRect);
-    jest
-      .spyOn(HTMLCanvasElement.prototype, 'getContext')
-      .mockReturnValue(createCtx() as unknown as CanvasRenderingContext2D);
-    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(rect as DOMRect);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+      createCtx() as unknown as CanvasRenderingContext2D,
+    );
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
 
-    const onSelectNote = jest.fn();
-    render(<GraphView notes={notes} onSelectNote={onSelectNote} onClose={jest.fn()} />);
+    const onSelectNote = vi.fn();
+    render(<GraphView notes={notes} onSelectNote={onSelectNote} onClose={vi.fn()} />);
 
     const canvas = screen.getByLabelText('Notes graph');
     fireEvent.click(canvas, { clientX: 50, clientY: 40 });
@@ -135,21 +136,21 @@ describe('GraphView', () => {
 
   it('closes the graph via the close button', () => {
     (global as { ResizeObserver?: unknown }).ResizeObserver = MockResizeObserver;
-    jest.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(rect as DOMRect);
-    jest
-      .spyOn(HTMLCanvasElement.prototype, 'getContext')
-      .mockReturnValue(createCtx() as unknown as CanvasRenderingContext2D);
-    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(rect as DOMRect);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+      createCtx() as unknown as CanvasRenderingContext2D,
+    );
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
 
-    const onClose = jest.fn();
-    render(<GraphView notes={notes} onSelectNote={jest.fn()} onClose={onClose} />);
+    const onClose = vi.fn();
+    render(<GraphView notes={notes} onSelectNote={vi.fn()} onClose={onClose} />);
 
     fireEvent.click(screen.getByLabelText('Close graph'));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   it('mounts safely when there is no canvas 2d context', () => {
-    render(<GraphView notes={notes} onSelectNote={jest.fn()} onClose={jest.fn()} />);
+    render(<GraphView notes={notes} onSelectNote={vi.fn()} onClose={vi.fn()} />);
 
     expect(screen.getByRole('heading', { name: 'Graph' })).toBeInTheDocument();
   });

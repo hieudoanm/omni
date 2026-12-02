@@ -4,8 +4,9 @@ import { DataProvider, useData } from '@/lib/office/tasks/data-provider';
 import { db } from '@/lib/office/tasks/db';
 import { seedDatabase } from '@/data/office/tasks/seed';
 import type { Board, Card, List, Member, Task } from '@/lib/office/tasks/types';
+import { vi } from 'vitest';
 
-jest.mock('@/lib/office/tasks/db', () => {
+vi.mock('@/lib/office/tasks/db', () => {
   const stores: Record<string, Map<string, unknown>> = {};
 
   const reset = () => {
@@ -47,12 +48,16 @@ jest.mock('@/lib/office/tasks/db', () => {
   return { db: new Proxy({}, handler), resetTasksDbStores: reset };
 });
 
-jest.mock('@/data/office/tasks/seed', () => ({
-  seedDatabase: jest.fn().mockResolvedValue(undefined),
+vi.mock('@/data/office/tasks/seed', () => ({
+  seedDatabase: vi.fn().mockResolvedValue(undefined),
 }));
 
-const mockedSeedDatabase = jest.mocked(seedDatabase);
-const resetTasksDbStores = jest.requireMock('@/lib/office/tasks/db').resetTasksDbStores;
+const mockedSeedDatabase = vi.mocked(seedDatabase, true);
+const resetTasksDbStores = (
+  await vi.importMock<typeof import('@/lib/office/tasks/db') & { resetTasksDbStores: () => void }>(
+    '@/lib/office/tasks/db',
+  )
+).resetTasksDbStores;
 
 const Probe: FC = () => {
   const {
@@ -289,7 +294,7 @@ const wrapper: FC<{ children: ReactNode }> = ({ children }) => (
 
 describe('DataProvider', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     resetTasksDbStores();
   });
 
@@ -598,7 +603,7 @@ describe('DataProvider', () => {
 
 describe('useData', () => {
   it('throws when used outside DataProvider', () => {
-    const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const ErrorProbe: FC = () => {
       useData();
       return null;

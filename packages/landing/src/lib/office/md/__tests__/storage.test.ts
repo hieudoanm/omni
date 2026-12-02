@@ -7,6 +7,7 @@ import {
 } from '@/lib/office/md/storage';
 import { seedNotes } from '@/data/office/md/seed';
 import type { Note } from '@/lib/office/md/types';
+import { vi } from 'vitest';
 
 const customNote: Note = {
   id: 'custom',
@@ -51,8 +52,8 @@ describe('storage', () => {
   });
 
   it('warns and keeps the vault when persisting fails', () => {
-    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
-    const setItem = jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('quota');
     });
     saveNotes([customNote]);
@@ -80,7 +81,7 @@ describe('loadUiPreference', () => {
   });
 
   it('returns the fallback when storage access throws', () => {
-    const getItem = jest.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+    const getItem = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new Error('denied');
     });
     expect(loadUiPreference('pref', true)).toBe(true);
@@ -97,7 +98,7 @@ describe('saveUiPreference', () => {
   });
 
   it('swallows storage errors', () => {
-    const setItem = jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('quota');
     });
     expect(() => saveUiPreference('pref', true)).not.toThrow();

@@ -1,5 +1,6 @@
 import { renderHook, act } from '@testing-library/react';
 import { useCaptions } from '@/hooks/office/keynotes/useCaptions';
+import { vi, type Mock } from 'vitest';
 
 interface MockRecognition {
   lang: string;
@@ -8,12 +9,12 @@ interface MockRecognition {
   onresult: ((e: unknown) => void) | null;
   onend: (() => void) | null;
   onerror: ((e: { error: string }) => void) | null;
-  start: jest.Mock;
-  stop: jest.Mock;
+  start: Mock;
+  stop: Mock;
 }
 
 let mockRec: MockRecognition;
-let MockSpeechRecognition: jest.Mock;
+let MockSpeechRecognition: Mock;
 
 beforeEach(() => {
   mockRec = {
@@ -23,10 +24,12 @@ beforeEach(() => {
     onresult: null,
     onend: null,
     onerror: null,
-    start: jest.fn(),
-    stop: jest.fn(),
+    start: vi.fn(),
+    stop: vi.fn(),
   };
-  MockSpeechRecognition = jest.fn(() => mockRec);
+  MockSpeechRecognition = vi.fn(function () {
+    return mockRec;
+  });
   Object.defineProperty(window, 'SpeechRecognition', {
     writable: true,
     value: MockSpeechRecognition,
@@ -38,7 +41,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  jest.restoreAllMocks();
+  vi.restoreAllMocks();
 });
 
 describe('useCaptions', () => {

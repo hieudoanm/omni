@@ -6,6 +6,7 @@ import { newDeck, newSlide, newTextObject } from '@/lib/office/keynotes/deckFact
 import { themeById } from '@/data/office/keynotes/themes';
 import { __resetIdbMock } from '@/lib/office/keynotes/__mocks__/idb';
 import { db } from '@/lib/office/keynotes/db';
+import { vi } from 'vitest';
 
 const resetDB = __resetIdbMock;
 const theme = themeById('midnight');
@@ -87,7 +88,7 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
-  jest.restoreAllMocks();
+  vi.restoreAllMocks();
 });
 
 describe('useObjectKeyboard', () => {

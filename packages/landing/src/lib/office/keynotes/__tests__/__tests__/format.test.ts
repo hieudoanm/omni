@@ -6,6 +6,7 @@ import {
   formatDuration,
   formatFileSize,
 } from '@/lib/office/keynotes/format';
+import { vi } from 'vitest';
 
 describe('formatFileSize', () => {
   it('formats bytes, kilobytes and megabytes', () => {
@@ -34,7 +35,7 @@ describe('formatDate', () => {
 
 describe('copyToClipboard', () => {
   it('uses the clipboard API when available', async () => {
-    const writeText = jest.fn().mockResolvedValue(undefined);
+    const writeText = vi.fn().mockResolvedValue(undefined);
     Object.assign(navigator, { clipboard: { writeText } });
     await copyToClipboard('hello');
     expect(writeText).toHaveBeenCalledWith('hello');
@@ -44,9 +45,7 @@ describe('copyToClipboard', () => {
     const originalClipboard = navigator.clipboard;
     const originalExecCommand = document.execCommand;
     Object.assign(navigator, { clipboard: undefined });
-    document.execCommand = jest
-      .fn()
-      .mockReturnValue(true) as unknown as typeof document.execCommand;
+    document.execCommand = vi.fn().mockReturnValue(true) as unknown as typeof document.execCommand;
     await copyToClipboard('fallback');
     expect(document.execCommand).toHaveBeenCalledWith('copy');
     document.execCommand = originalExecCommand;
@@ -56,11 +55,11 @@ describe('copyToClipboard', () => {
 
 describe('downloadText / downloadBlob', () => {
   it('creates an object URL and triggers a click', () => {
-    const revoke = jest.fn();
-    const createUrl = jest.fn().mockReturnValue('blob:mock');
+    const revoke = vi.fn();
+    const createUrl = vi.fn().mockReturnValue('blob:mock');
     URL.createObjectURL = createUrl as unknown as typeof URL.createObjectURL;
     URL.revokeObjectURL = revoke as unknown as typeof URL.revokeObjectURL;
-    const click = jest.fn();
+    const click = vi.fn();
     HTMLAnchorElement.prototype.click = click;
 
     downloadText('file.txt', 'content', 'text/plain');

@@ -1,29 +1,29 @@
 import { render, screen, waitFor } from '@testing-library/react';
 
-jest.mock('next/navigation', () => ({
+vi.mock('next/navigation', () => ({
   useSearchParams: () =>
     new URLSearchParams(typeof window !== 'undefined' ? window.location.search : ''),
 }));
 
-jest.mock('@/components/office/tasks/Providers', () => ({
+vi.mock('@/components/office/tasks/Providers', () => ({
   TasksProviders: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
 
-const mockUseData = jest.fn();
-jest.mock('@/lib/office/tasks/data-provider', () => ({
+const mockUseData = vi.fn();
+vi.mock('@/lib/office/tasks/data-provider', () => ({
   useData: () => mockUseData(),
 }));
 
-const mockProjectSidebar = jest.fn();
-jest.mock('@/components/office/tasks/organisms/ProjectSidebar', () => ({
+const mockProjectSidebar = vi.fn();
+vi.mock('@/components/office/tasks/organisms/ProjectSidebar', () => ({
   ProjectSidebar: (props: Record<string, unknown>) => {
     mockProjectSidebar(props);
     return <div data-testid='sidebar' />;
   },
 }));
 
-const mockBoardBody = jest.fn();
-jest.mock('@/components/office/tasks/organisms/BoardBody', () => ({
+const mockBoardBody = vi.fn();
+vi.mock('@/components/office/tasks/organisms/BoardBody', () => ({
   BoardBody: (props: Record<string, unknown>) => {
     mockBoardBody(props);
     return <div data-testid='boardbody' />;
@@ -31,10 +31,11 @@ jest.mock('@/components/office/tasks/organisms/BoardBody', () => ({
 }));
 
 import TasksPage from '@/app/apps/office/tasks/page';
+import { vi } from 'vitest';
 
 describe('TasksPage', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     mockUseData.mockReturnValue({
       boards: [
         { id: 'b1', name: 'Roadmap' },

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import MemberFilters from '@/components/office/tasks/molecules/MemberFilters';
 import type { Member } from '@/lib/office/tasks/types';
+import { vi } from 'vitest';
 
 const members: Member[] = [
   { id: 'm1', name: 'alice', email: 'a@x.io', avatar: 'AL' },
@@ -15,14 +16,14 @@ describe('MemberFilters', () => {
   });
 
   it('activates a member on click', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(<MemberFilters members={members} activeMember={null} onChange={onChange} />);
     fireEvent.click(screen.getByText('A'));
     expect(onChange).toHaveBeenCalledWith('m1');
   });
 
   it('deactivates the active member on click', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(<MemberFilters members={members} activeMember='m2' onChange={onChange} />);
     fireEvent.click(screen.getByText('B'));
     expect(onChange).toHaveBeenCalledWith(null);

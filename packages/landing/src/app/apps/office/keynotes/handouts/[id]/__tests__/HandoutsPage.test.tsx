@@ -4,6 +4,7 @@ import { db } from '@/lib/office/keynotes/db';
 import { newDeck, newSlide } from '@/lib/office/keynotes/deckFactory';
 import { themeById } from '@/data/office/keynotes/themes';
 import { renderWithDeck, resetDb } from '@/test/keynotes/helpers';
+import { vi } from 'vitest';
 
 const seed = async () => {
   resetDb();
@@ -34,7 +35,7 @@ describe('HandoutsPage', () => {
     await renderHandouts();
     expect(screen.getByText('2 slides · handouts')).toBeInTheDocument();
     expect(screen.getByText('Handout note')).toBeInTheDocument();
-    window.print = jest.fn();
+    window.print = vi.fn();
     fireEvent.click(screen.getByRole('button', { name: 'Print handouts' }));
     expect(window.print).toHaveBeenCalled();
   });

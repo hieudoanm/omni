@@ -2,6 +2,7 @@ import { render, fireEvent, act } from '@testing-library/react';
 import PresentPage from '@/app/apps/office/keynotes/present/[id]/PresentPage';
 import { newDeck, newShapeObject, newSlide } from '@/lib/office/keynotes/deckFactory';
 import type { Deck, Slide, ObjectAnimation } from '@/types/keynotes/deck';
+import { vi } from 'vitest';
 
 const anim = (overrides: Partial<ObjectAnimation> = {}): ObjectAnimation => ({
   type: 'entrance',
@@ -33,12 +34,12 @@ const makeDeck = (slides: Slide[] = []): Deck =>
   });
 
 let currentDeck: Deck | null = null;
-const mockOpenDeck = jest.fn(async () => {});
-const mockCloseDeck = jest.fn();
-const mockAddQuestion = jest.fn();
-const mockRouterBack = jest.fn();
+const mockOpenDeck = vi.fn(async () => {});
+const mockCloseDeck = vi.fn();
+const mockAddQuestion = vi.fn();
+const mockRouterBack = vi.fn();
 
-jest.mock('@/components/office/keynotes/organisms/DeckProvider', () => ({
+vi.mock('@/components/office/keynotes/organisms/DeckProvider', () => ({
   useDeck: () => ({
     currentDeck,
     openDeck: mockOpenDeck,
@@ -47,25 +48,25 @@ jest.mock('@/components/office/keynotes/organisms/DeckProvider', () => ({
   }),
 }));
 
-jest.mock('@/components/office/keynotes/molecules/AnnotationOverlay', () => ({
+vi.mock('@/components/office/keynotes/molecules/AnnotationOverlay', () => ({
   AnnotationOverlay: () => <div data-testid='annotation-overlay' />,
 }));
 
-jest.mock('@/components/office/keynotes/molecules/PresentTools', () => ({
+vi.mock('@/components/office/keynotes/molecules/PresentTools', () => ({
   PresentTools: () => <div data-testid='present-tools' />,
 }));
 
-jest.mock('@/components/office/keynotes/molecules/BlackoutOverlay', () => ({
+vi.mock('@/components/office/keynotes/molecules/BlackoutOverlay', () => ({
   BlackoutOverlay: ({ mode }: { mode: string }) =>
     mode !== 'normal' ? <div data-testid='blackout' /> : null,
 }));
 
-jest.mock('@/components/office/keynotes/molecules/CaptionsBar', () => ({
+vi.mock('@/components/office/keynotes/molecules/CaptionsBar', () => ({
   CaptionsBar: ({ text }: { text: string }) =>
     text ? <div data-testid='captions'>{text}</div> : null,
 }));
 
-jest.mock('next/navigation', () => ({
+vi.mock('next/navigation', () => ({
   useParams: () => ({ id: 'deck-test' }),
   useRouter: () => ({ back: mockRouterBack }),
 }));
@@ -76,11 +77,11 @@ beforeEach(() => {
   mockCloseDeck.mockClear();
   mockAddQuestion.mockClear();
   mockRouterBack.mockClear();
-  jest.useFakeTimers();
+  vi.useFakeTimers();
 });
 
 afterEach(() => {
-  jest.useRealTimers();
+  vi.useRealTimers();
 });
 
 describe('PresentPage loading state', () => {
@@ -426,14 +427,14 @@ describe('PresentPage timer', () => {
   it('increments elapsed time', () => {
     render(<PresentPage />);
     act(() => {
-      jest.advanceTimersByTime(3000);
+      vi.advanceTimersByTime(3000);
     });
   });
 
   it('updates clock display', () => {
     render(<PresentPage />);
     act(() => {
-      jest.advanceTimersByTime(1000);
+      vi.advanceTimersByTime(1000);
     });
   });
 });
@@ -492,7 +493,7 @@ describe('PresentPage autoAdvance', () => {
     currentDeck = makeDeck([slide]);
     render(<PresentPage />);
     act(() => {
-      jest.advanceTimersByTime(6000);
+      vi.advanceTimersByTime(6000);
     });
   });
 });

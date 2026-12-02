@@ -1,12 +1,13 @@
 import { act, renderHook } from '@testing-library/react';
 import { renderMarkdown } from '@/lib/office/md/markdown';
 import { useMarkdownRender } from '@/hooks/office/md/useMarkdownRender';
+import { vi, type Mock } from 'vitest';
 
-jest.mock('@/lib/office/md/markdown', () => ({
-  renderMarkdown: jest.fn(),
+vi.mock('@/lib/office/md/markdown', () => ({
+  renderMarkdown: vi.fn(),
 }));
 
-const mockRender = renderMarkdown as jest.Mock;
+const mockRender = renderMarkdown as Mock;
 
 describe('useMarkdownRender', () => {
   it('renders content and reports the busy state', async () => {

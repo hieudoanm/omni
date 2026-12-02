@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import DueFilterSelect from '@/components/office/tasks/atoms/DueFilterSelect';
+import { vi } from 'vitest';
 
 describe('DueFilterSelect', () => {
   it('renders all due options with the current value selected', () => {
@@ -11,7 +12,7 @@ describe('DueFilterSelect', () => {
   });
 
   it('calls onChange with the newly selected value', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(<DueFilterSelect value='all' onChange={onChange} />);
     fireEvent.change(screen.getByRole('combobox'), {
       target: { value: 'overdue' },

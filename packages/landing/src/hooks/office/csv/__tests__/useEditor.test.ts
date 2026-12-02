@@ -1,5 +1,5 @@
-jest.mock('file-saver', () => ({
-  saveAs: jest.fn(),
+vi.mock('file-saver', () => ({
+  saveAs: vi.fn(),
 }));
 
 import { act, renderHook } from '@testing-library/react';
@@ -7,6 +7,7 @@ import { createGrid } from '@/lib/office/csv/grid';
 import { createWorkbook, setActiveSheetGrid } from '@/lib/office/csv/workbook';
 import type { Workbook } from '@/lib/office/csv/types';
 import { useEditor } from '@/hooks/office/csv/useEditor';
+import { vi } from 'vitest';
 
 const gridKey = (
   key: string,
@@ -16,8 +17,8 @@ const gridKey = (
     key,
     shiftKey: false,
     ...extra,
-    preventDefault: jest.fn(),
-    stopPropagation: jest.fn(),
+    preventDefault: vi.fn(),
+    stopPropagation: vi.fn(),
   }) as unknown as React.KeyboardEvent<HTMLDivElement>;
 
 const cellKey = (
@@ -29,15 +30,15 @@ const cellKey = (
 const clipboardEvent = (clipboardData: Partial<DataTransfer>): React.ClipboardEvent =>
   ({
     clipboardData,
-    preventDefault: jest.fn(),
+    preventDefault: vi.fn(),
   }) as unknown as React.ClipboardEvent;
 
 const renderEditor = (initial?: Workbook) => {
   let workbook = initial ?? createWorkbook();
-  const setWorkbook = jest.fn((updater: Workbook | ((prev: Workbook) => Workbook)) => {
+  const setWorkbook = vi.fn((updater: Workbook | ((prev: Workbook) => Workbook)) => {
     workbook = typeof updater === 'function' ? updater(workbook) : updater;
   });
-  const reset = jest.fn((next: Workbook) => {
+  const reset = vi.fn((next: Workbook) => {
     workbook = next;
   });
   const { result, rerender } = renderHook(() => useEditor(workbook, setWorkbook, reset));
@@ -48,7 +49,7 @@ const renderEditor = (initial?: Workbook) => {
 describe('useEditor', () => {
   beforeEach(() => {
     Object.defineProperty(window, 'print', {
-      value: jest.fn(),
+      value: vi.fn(),
       writable: true,
     });
   });
@@ -156,9 +157,9 @@ describe('useEditor', () => {
     act(() => result.current.onGridKeyDown(gridKey('ArrowDown')));
     expect(result.current.selection.focus).toEqual({ row: 0, col: 0 });
 
-    const setData = jest.fn();
-    const cutSetData = jest.fn();
-    const getData = jest.fn(() => 'should-not-paste');
+    const setData = vi.fn();
+    const cutSetData = vi.fn();
+    const getData = vi.fn(() => 'should-not-paste');
     act(() => result.current.onCopy(clipboardEvent({ setData } as unknown as DataTransfer)));
     act(() =>
       result.current.onCut(clipboardEvent({ setData: cutSetData } as unknown as DataTransfer)),
@@ -176,11 +177,11 @@ describe('useEditor', () => {
     act(() => result.current.onSelect({ row: 0, col: 0 }));
     act(() => result.current.onSelect({ row: 0, col: 1 }, true));
 
-    const setData = jest.fn();
+    const setData = vi.fn();
     act(() => result.current.onCopy(clipboardEvent({ setData } as unknown as DataTransfer)));
     expect(setData).toHaveBeenCalledWith('text/plain', 'a\tb');
 
-    const cutSetData = jest.fn();
+    const cutSetData = vi.fn();
     act(() =>
       result.current.onCut(clipboardEvent({ setData: cutSetData } as unknown as DataTransfer)),
     );
@@ -188,7 +189,7 @@ describe('useEditor', () => {
     expect(getWorkbook().sheets[0].grid[0][0]).toBe('');
 
     act(() => result.current.onSelect({ row: 0, col: 0 }));
-    const getData = jest.fn(() => 'x,y\nz,w');
+    const getData = vi.fn(() => 'x,y\nz,w');
     act(() => result.current.onPaste(clipboardEvent({ getData } as unknown as DataTransfer)));
     act(() => refresh());
     const grid = getWorkbook().sheets[0].grid;

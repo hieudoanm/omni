@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import PriorityFilterSelect from '@/components/office/tasks/atoms/PriorityFilterSelect';
+import { vi } from 'vitest';
 
 describe('PriorityFilterSelect', () => {
   it('renders all priority options with the current value selected', () => {
@@ -11,7 +12,7 @@ describe('PriorityFilterSelect', () => {
   });
 
   it('calls onChange with the newly selected value', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(<PriorityFilterSelect value='all' onChange={onChange} />);
     fireEvent.change(screen.getByRole('combobox'), {
       target: { value: 'low' },

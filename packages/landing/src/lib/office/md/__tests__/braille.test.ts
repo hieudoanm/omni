@@ -1,4 +1,5 @@
 import { braillify, applyBraille, downloadBrf } from '../braille';
+import { vi } from 'vitest';
 
 const BRAILLE_SPACE = '⠀';
 
@@ -56,12 +57,12 @@ describe('applyBraille', () => {
 
 describe('downloadBrf', () => {
   beforeAll(() => {
-    globalThis.URL.createObjectURL = jest.fn(() => 'blob:url');
-    globalThis.URL.revokeObjectURL = jest.fn();
+    globalThis.URL.createObjectURL = vi.fn(() => 'blob:url');
+    globalThis.URL.revokeObjectURL = vi.fn();
   });
 
   it('creates a download link', () => {
-    const createElementSpy = jest.spyOn(document, 'createElement');
+    const createElementSpy = vi.spyOn(document, 'createElement');
     downloadBrf('Hello');
     expect(createElementSpy).toHaveBeenCalledWith('a');
     createElementSpy.mockRestore();

@@ -1,11 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TocSidebar } from '@/components/office/md/molecules/TocSidebar';
+import { vi } from 'vitest';
 
 describe('TocSidebar', () => {
   it('lists headings and scrolls to a heading on click', async () => {
     const user = userEvent.setup();
-    const scrollIntoView = jest.fn();
+    const scrollIntoView = vi.fn();
     Element.prototype.scrollIntoView = scrollIntoView;
 
     const heading = document.createElement('h2');

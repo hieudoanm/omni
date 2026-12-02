@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { FC } from 'react';
 import { ToastProvider, useToast } from '@/lib/office/tasks/toast';
+import { vi } from 'vitest';
 
 const Probe: FC = () => {
   const { addToast } = useToast();
@@ -46,7 +47,7 @@ describe('ToastProvider', () => {
   });
 
   it('auto-removes toasts after 3000ms', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     render(
       <ToastProvider>
         <Probe />
@@ -55,14 +56,14 @@ describe('ToastProvider', () => {
     fireEvent.click(screen.getByText('info'));
     expect(screen.getByText('Info')).toBeInTheDocument();
     act(() => {
-      jest.advanceTimersByTime(3000);
+      vi.advanceTimersByTime(3000);
     });
     expect(screen.queryByText('Info')).not.toBeInTheDocument();
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('removes a toast straight away when the timer fires early', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     render(
       <ToastProvider>
         <Probe />
@@ -70,20 +71,20 @@ describe('ToastProvider', () => {
     );
     fireEvent.click(screen.getByText('info'));
     act(() => {
-      jest.advanceTimersByTime(1000);
+      vi.advanceTimersByTime(1000);
     });
     expect(screen.getByText('Info')).toBeInTheDocument();
     act(() => {
-      jest.advanceTimersByTime(2000);
+      vi.advanceTimersByTime(2000);
     });
     expect(screen.queryByText('Info')).not.toBeInTheDocument();
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 });
 
 describe('useToast', () => {
   it('throws when used outside a provider', () => {
-    const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const ErrorProbe: FC = () => {
       useToast();
       return null;

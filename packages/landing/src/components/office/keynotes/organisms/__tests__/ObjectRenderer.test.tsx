@@ -2,9 +2,10 @@ import { render, screen } from '@testing-library/react';
 import { ObjectRenderer } from '@/components/office/keynotes/organisms/ObjectRenderer';
 import { newShapeObject } from '@/lib/office/keynotes/deckFactory';
 import type { SlideObject } from '@/types/keynotes/deck';
+import { vi } from 'vitest';
 
 describe('ObjectRenderer hyperlinks', () => {
-  const renderLinked = (link: SlideObject['link'], onSlideLink = jest.fn()) => {
+  const renderLinked = (link: SlideObject['link'], onSlideLink = vi.fn()) => {
     const obj = { ...newShapeObject(), link } as SlideObject;
     const { container } = render(
       <ObjectRenderer obj={obj} interactive onSlideLink={onSlideLink} />,
@@ -25,7 +26,7 @@ describe('ObjectRenderer hyperlinks', () => {
   });
 
   it('renders a slide link that calls onSlideLink on click', () => {
-    const onSlideLink = jest.fn();
+    const onSlideLink = vi.fn();
     const { container } = renderLinked({ type: 'slide', slideId: 'abc' }, onSlideLink);
     const a = screen.getByRole('link');
     a.click();

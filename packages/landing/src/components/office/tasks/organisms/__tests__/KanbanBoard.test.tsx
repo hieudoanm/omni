@@ -3,8 +3,9 @@ import { createRef, type RefObject } from 'react';
 import { DataProvider } from '@/lib/office/tasks/data-provider';
 import { ToastProvider } from '@/lib/office/tasks/toast';
 import { KanbanBoard } from '@/components/office/tasks/organisms/KanbanBoard';
+import { vi } from 'vitest';
 
-jest.mock('@/lib/office/tasks/db', () => {
+vi.mock('@/lib/office/tasks/db', () => {
   const storeMaps: Record<string, Map<string, unknown>> = {};
 
   const reset = () => {
@@ -46,13 +47,18 @@ jest.mock('@/lib/office/tasks/db', () => {
   return { db: new Proxy({}, handler), resetTasksDbStores: reset };
 });
 
-jest.mock('@/data/office/tasks/seed', () => ({
-  seedDatabase: jest.fn().mockResolvedValue(undefined),
+vi.mock('@/data/office/tasks/seed', () => ({
+  seedDatabase: vi.fn().mockResolvedValue(undefined),
 }));
 
-const resetTasksDbStores = jest.requireMock('@/lib/office/tasks/db')
-  .resetTasksDbStores as () => void;
-const { db } = jest.requireMock('@/lib/office/tasks/db') as {
+const resetTasksDbStores = (
+  await vi.importMock<typeof import('@/lib/office/tasks/db') & { resetTasksDbStores: () => void }>(
+    '@/lib/office/tasks/db',
+  )
+).resetTasksDbStores as () => void;
+const { db } = (await vi.importMock<
+  typeof import('@/lib/office/tasks/db') & { resetTasksDbStores: () => void }
+>('@/lib/office/tasks/db')) as {
   db: Record<string, any>;
 };
 
@@ -181,7 +187,7 @@ const renderBoard = (
           search={props.search ?? ''}
           searchRef={searchRef}
           showArchive={props.showArchive ?? false}
-          setShowArchive={props.setShowArchive ?? jest.fn()}
+          setShowArchive={props.setShowArchive ?? vi.fn()}
         />
       </ToastProvider>
     </DataProvider>,
@@ -190,7 +196,7 @@ const renderBoard = (
 
 describe('KanbanBoard', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     resetTasksDbStores();
     seedBoard();
   });
@@ -249,7 +255,7 @@ describe('KanbanBoard', () => {
   });
 
   it('archives a list via the menu', async () => {
-    const setShowArchive = jest.fn();
+    const setShowArchive = vi.fn();
     renderBoard({ setShowArchive });
     await screen.findByText('To Do');
     fireEvent.click(screen.getByLabelText('Menu for To Do'));

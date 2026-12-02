@@ -12,6 +12,7 @@ import { themeById } from '@/data/office/keynotes/themes';
 import { __resetIdbMock } from '@/lib/office/keynotes/__mocks__/idb';
 import { useEffect, type ReactNode } from 'react';
 import type { SlideObject } from '@/types/keynotes/deck';
+import { vi } from 'vitest';
 
 const resetDB = __resetIdbMock;
 
@@ -49,7 +50,7 @@ const CanvasConsumer: React.FC<{
 }> = ({
   deckId,
   zoom = 1,
-  setZoom = jest.fn(),
+  setZoom = vi.fn(),
   readOnly = false,
   drawMode = false,
   onBackgroundClick,
@@ -109,7 +110,7 @@ describe('SlideCanvas', () => {
   it('renders "No slide selected" when no deck is loaded', () => {
     render(
       <DeckProvider>
-        <SlideCanvas zoom={1} setZoom={jest.fn()} />
+        <SlideCanvas zoom={1} setZoom={vi.fn()} />
       </DeckProvider>,
     );
     expect(screen.getByText('No slide selected')).toBeInTheDocument();
@@ -132,7 +133,7 @@ describe('SlideCanvas', () => {
   });
 
   it('passes onBackgroundClick prop to SlideCanvas', async () => {
-    const onBg = jest.fn();
+    const onBg = vi.fn();
     await makeDeck({ objects: [] });
     await renderWithDeck({ onBackgroundClick: onBg });
     expect(screen.queryByTestId('loading')).not.toBeInTheDocument();
@@ -140,7 +141,7 @@ describe('SlideCanvas', () => {
   });
 
   it('handles wheel zoom with ctrlKey', async () => {
-    const setZoom = jest.fn();
+    const setZoom = vi.fn();
     await makeDeck();
     const { container } = await renderWithDeck({ setZoom });
     const outer = container.querySelector('[data-testid="canvas-root"]')!
@@ -150,7 +151,7 @@ describe('SlideCanvas', () => {
   });
 
   it('does not zoom without ctrl/meta key', async () => {
-    const setZoom = jest.fn();
+    const setZoom = vi.fn();
     await makeDeck();
     const { container } = await renderWithDeck({ setZoom });
     const outer = container.querySelector('[data-testid="canvas-root"]')!
@@ -172,7 +173,7 @@ describe('SlideCanvas', () => {
   it('starts marquee selection on background pointer down', async () => {
     await makeDeck();
     const { container } = await renderWithDeck({
-      onBackgroundClick: jest.fn(),
+      onBackgroundClick: vi.fn(),
     });
     const outer = container.querySelector('[data-testid="canvas-root"]')!
       .firstElementChild as HTMLElement;
@@ -184,7 +185,7 @@ describe('SlideCanvas', () => {
   it('pointer move with marquee hits objects', async () => {
     await makeDeck();
     const { container } = await renderWithDeck({
-      onBackgroundClick: jest.fn(),
+      onBackgroundClick: vi.fn(),
     });
     const outer = container.querySelector('[data-testid="canvas-root"]')!
       .firstElementChild as HTMLElement;
@@ -330,7 +331,7 @@ describe('SlideCanvas', () => {
   it('marquee with shift key keeps existing selection', async () => {
     await makeDeck();
     const { container } = await renderWithDeck({
-      onBackgroundClick: jest.fn(),
+      onBackgroundClick: vi.fn(),
     });
     const outer = container.querySelector('[data-testid="canvas-root"]')!
       .firstElementChild as HTMLElement;
@@ -355,7 +356,7 @@ describe('SlideCanvas', () => {
   it('pointer cancel clears marquee', async () => {
     await makeDeck();
     const { container } = await renderWithDeck({
-      onBackgroundClick: jest.fn(),
+      onBackgroundClick: vi.fn(),
     });
     const outer = container.querySelector('[data-testid="canvas-root"]')!
       .firstElementChild as HTMLElement;
@@ -414,7 +415,7 @@ describe('SlideCanvas', () => {
   it('marquee selection resets on pointer up', async () => {
     await makeDeck();
     const { container } = await renderWithDeck({
-      onBackgroundClick: jest.fn(),
+      onBackgroundClick: vi.fn(),
     });
     const outer = container.querySelector('[data-testid="canvas-root"]')!
       .firstElementChild as HTMLElement;
@@ -426,7 +427,7 @@ describe('SlideCanvas', () => {
   it('shift-click on background keeps selection', async () => {
     await makeDeck();
     const { container } = await renderWithDeck({
-      onBackgroundClick: jest.fn(),
+      onBackgroundClick: vi.fn(),
     });
     const outer = container.querySelector('[data-testid="canvas-root"]')!
       .firstElementChild as HTMLElement;

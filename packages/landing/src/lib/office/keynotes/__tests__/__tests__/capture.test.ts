@@ -1,4 +1,5 @@
 import { captureScreen } from '@/lib/office/keynotes/capture';
+import { vi } from 'vitest';
 
 describe('captureScreen', () => {
   it('returns null when getDisplayMedia is unavailable', async () => {
@@ -12,7 +13,7 @@ describe('captureScreen', () => {
   it('returns null when getDisplayMedia throws', async () => {
     Object.defineProperty(navigator, 'mediaDevices', {
       value: {
-        getDisplayMedia: jest.fn().mockRejectedValue(new Error('denied')),
+        getDisplayMedia: vi.fn().mockRejectedValue(new Error('denied')),
       },
       configurable: true,
     });
@@ -20,10 +21,10 @@ describe('captureScreen', () => {
   });
 
   it('captures a frame and returns a data URL', async () => {
-    const stop = jest.fn();
+    const stop = vi.fn();
     const stream = { getTracks: () => [{ stop }] };
     Object.defineProperty(navigator, 'mediaDevices', {
-      value: { getDisplayMedia: jest.fn().mockResolvedValue(stream) },
+      value: { getDisplayMedia: vi.fn().mockResolvedValue(stream) },
       configurable: true,
     });
 
@@ -33,12 +34,12 @@ describe('captureScreen', () => {
         queueMicrotask(() => video.onloadedmetadata?.(new Event('loaded')));
       },
     });
-    video.play = jest.fn().mockResolvedValue(undefined);
+    video.play = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(video, 'videoWidth', { value: 640 });
     Object.defineProperty(video, 'videoHeight', { value: 360 });
 
     const realCreate = document.createElement.bind(document);
-    const spy = jest
+    const spy = vi
       .spyOn(document, 'createElement')
       .mockImplementation((tag: string, options?: ElementCreationOptions) => {
         if (tag === 'video') return video as unknown as HTMLVideoElement;
@@ -54,7 +55,7 @@ describe('captureScreen', () => {
   it('returns null when the video fails to load', async () => {
     Object.defineProperty(navigator, 'mediaDevices', {
       value: {
-        getDisplayMedia: jest.fn().mockResolvedValue({ getTracks: () => [] }),
+        getDisplayMedia: vi.fn().mockResolvedValue({ getTracks: () => [] }),
       },
       configurable: true,
     });
@@ -65,7 +66,7 @@ describe('captureScreen', () => {
       },
     });
     const realCreate = document.createElement.bind(document);
-    const spy = jest
+    const spy = vi
       .spyOn(document, 'createElement')
       .mockImplementation((tag: string, options?: ElementCreationOptions) => {
         if (tag === 'video') return video as unknown as HTMLVideoElement;

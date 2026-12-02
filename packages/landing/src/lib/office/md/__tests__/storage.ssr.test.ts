@@ -1,5 +1,5 @@
 /**
- * @jest-environment node
+ * @vitest-environment node
  */
 
 import { loadNotes, saveNotes } from '@/lib/office/md/storage';

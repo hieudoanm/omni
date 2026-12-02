@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { AnimationOrderList } from '@/components/office/keynotes/organisms/panels/animations/AnimationOrderList';
 import type { SlideObject } from '@/types/keynotes/deck';
+import { vi } from 'vitest';
 
 const makeObjects = (
   overrides: Array<Partial<SlideObject> & { id: string; name: string }>,
@@ -38,7 +39,7 @@ const makeObjects = (
   })) as SlideObject[];
 
 describe('AnimationOrderList', () => {
-  const onMove = jest.fn();
+  const onMove = vi.fn();
 
   beforeEach(() => {
     onMove.mockClear();

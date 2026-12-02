@@ -1,9 +1,10 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { configure } from '@testing-library/react';
-import { TextDecoder, TextEncoder } from 'util';
+import { TextDecoder, TextEncoder } from 'node:util';
+import { vi } from 'vitest';
 
-global.TextEncoder = TextEncoder as any;
-global.TextDecoder = TextDecoder as any;
+global.TextEncoder = TextEncoder as unknown as typeof global.TextEncoder;
+global.TextDecoder = TextDecoder as unknown as typeof global.TextDecoder;
 
 if (typeof Element !== 'undefined') {
   Element.prototype.scrollIntoView = () => {};
@@ -66,11 +67,11 @@ const context2d = (): CanvasRenderingContext2D => {
     'setTransform',
     'putImageData',
   ];
-  for (const method of methods) ctx[method] = jest.fn();
-  ctx.measureText = jest.fn(() => ({ width: 10 }));
-  ctx.createLinearGradient = jest.fn(() => ({ addColorStop: jest.fn() }));
-  ctx.createRadialGradient = jest.fn(() => ({ addColorStop: jest.fn() }));
-  ctx.getImageData = jest.fn(() => ({
+  for (const method of methods) ctx[method] = vi.fn();
+  ctx.measureText = vi.fn(() => ({ width: 10 }));
+  ctx.createLinearGradient = vi.fn(() => ({ addColorStop: vi.fn() }));
+  ctx.createRadialGradient = vi.fn(() => ({ addColorStop: vi.fn() }));
+  ctx.getImageData = vi.fn(() => ({
     data: new Uint8ClampedArray(4),
     width: 1,
     height: 1,
@@ -82,69 +83,69 @@ const installDomMocks = (): void => {
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
     writable: true,
-    value: jest.fn().mockImplementation((query: string) => ({
+    value: vi.fn().mockImplementation((query: string) => ({
       matches: false,
       media: query,
-      addEventListener: jest.fn(),
-      removeEventListener: jest.fn(),
-      addListener: jest.fn(),
-      removeListener: jest.fn(),
-      dispatchEvent: jest.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
     })),
   });
 
   Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
     configurable: true,
     writable: true,
-    value: jest.fn(() => context2d()),
+    value: vi.fn(() => context2d()),
   });
   Object.defineProperty(HTMLCanvasElement.prototype, 'toDataURL', {
     configurable: true,
     writable: true,
-    value: jest.fn(() => 'data:image/png;base64,iVBORw0KGgo='),
+    value: vi.fn(() => 'data:image/png;base64,iVBORw0KGgo='),
   });
   Object.defineProperty(HTMLCanvasElement.prototype, 'toBlob', {
     configurable: true,
     writable: true,
-    value: jest.fn((cb: BlobCallback) => cb(new Blob(['png']))),
+    value: vi.fn((cb: BlobCallback) => cb(new Blob(['png']))),
   });
 
   Object.defineProperty(window, 'alert', {
     configurable: true,
     writable: true,
-    value: jest.fn(),
+    value: vi.fn(),
   });
   Object.defineProperty(window, 'confirm', {
     configurable: true,
     writable: true,
-    value: jest.fn(() => true),
+    value: vi.fn(() => true),
   });
   Object.defineProperty(window, 'prompt', {
     configurable: true,
     writable: true,
-    value: jest.fn(() => null),
+    value: vi.fn(() => null),
   });
 
   Object.defineProperty(URL, 'createObjectURL', {
     configurable: true,
     writable: true,
-    value: jest.fn(() => 'blob:test'),
+    value: vi.fn(() => 'blob:test'),
   });
   Object.defineProperty(URL, 'revokeObjectURL', {
     configurable: true,
     writable: true,
-    value: jest.fn(),
+    value: vi.fn(),
   });
 
   Object.defineProperty(HTMLElement.prototype, 'requestFullscreen', {
     configurable: true,
     writable: true,
-    value: jest.fn(),
+    value: vi.fn(),
   });
   Object.defineProperty(document, 'exitFullscreen', {
     configurable: true,
     writable: true,
-    value: jest.fn(),
+    value: vi.fn(),
   });
 };
 
@@ -156,10 +157,10 @@ process.env.NEXT_PUBLIC_AUTOSAVE_DEBOUNCE_MS = '20';
 
 configure({ asyncUtilTimeout: 5000 });
 
-const mockRouterPush = jest.fn();
-const mockRouterBack = jest.fn();
+const mockRouterPush = vi.fn();
+const mockRouterBack = vi.fn();
 
-jest.mock('next/navigation', () => ({
+vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: mockRouterPush, back: mockRouterBack }),
   useParams: () => ({ id: 'deck-test' }),
   usePathname: () => '/keynotes/',
@@ -169,4 +170,10 @@ jest.mock('next/navigation', () => ({
 (globalThis as unknown as { __resetRouterMock: () => void }).__resetRouterMock = () => {
   mockRouterPush.mockClear();
   mockRouterBack.mockClear();
+};
+
+// @testing-library/dom detects fake timers through the `jest` global and
+// calls `jest.advanceTimersByTime` inside waitFor — bridge it to vitest.
+(globalThis as Record<string, unknown>).jest = {
+  advanceTimersByTime: (ms: number) => vi.advanceTimersByTime(ms),
 };

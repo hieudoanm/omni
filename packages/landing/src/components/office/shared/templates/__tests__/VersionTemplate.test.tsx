@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { VersionTemplate } from '../VersionTemplate';
+import { vi } from 'vitest';
 
 describe('VersionTemplate', () => {
   it('renders heading and copy button', () => {
@@ -18,7 +19,7 @@ describe('VersionTemplate', () => {
 
   it('copies version to clipboard', async () => {
     Object.assign(navigator, {
-      clipboard: { writeText: jest.fn().mockResolvedValue(undefined) },
+      clipboard: { writeText: vi.fn().mockResolvedValue(undefined) },
     });
     render(<VersionTemplate version='2026.08.09.10.20.30' />);
     fireEvent.click(screen.getByRole('button', { name: /Copy version/i }));

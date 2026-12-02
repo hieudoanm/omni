@@ -11,6 +11,7 @@ import {
 import { themeById } from '@/data/office/keynotes/themes';
 import { __resetIdbMock } from '@/lib/office/keynotes/__mocks__/idb';
 import { useEffect, type ReactNode } from 'react';
+import { vi } from 'vitest';
 
 const resetDB = __resetIdbMock;
 
@@ -66,7 +67,7 @@ const CanvasConsumer: React.FC<{
 }> = ({
   deckId,
   zoom = 1,
-  setZoom = jest.fn(),
+  setZoom = vi.fn(),
   readOnly = false,
   drawMode = false,
   onBackgroundClick,
@@ -158,7 +159,7 @@ describe('SlideCanvas – move branches', () => {
 
   it('readOnly prevents marquee and background click', async () => {
     await makeDeck({ objects: [] });
-    const onBg = jest.fn();
+    const onBg = vi.fn();
     await renderWithDeck({ readOnly: true, onBackgroundClick: onBg });
     const canvas = getCanvas(document.querySelector('[data-testid="canvas-root"]')!.parentElement!);
     fireEvent.pointerDown(canvas, { clientX: 10, clientY: 10, button: 0 });
@@ -336,7 +337,7 @@ describe('SlideCanvas – marquee branches', () => {
         newTextObject({ id: 'm2', text: 'M2', x: 200, y: 200, w: 100, h: 50 }),
       ],
     });
-    await renderWithDeck({ onBackgroundClick: jest.fn() });
+    await renderWithDeck({ onBackgroundClick: vi.fn() });
     const canvas = getCanvas(document.querySelector('[data-testid="canvas-root"]')!.parentElement!);
     fireEvent.pointerDown(canvas, { clientX: 0, clientY: 0, button: 0 });
     fireEvent.pointerMove(canvas, { clientX: 500, clientY: 500 });
@@ -347,7 +348,7 @@ describe('SlideCanvas – marquee branches', () => {
     await makeDeck({
       objects: [newTextObject({ id: 'ml', text: 'ML', locked: true, x: 20, y: 20 })],
     });
-    await renderWithDeck({ onBackgroundClick: jest.fn() });
+    await renderWithDeck({ onBackgroundClick: vi.fn() });
     const canvas = getCanvas(document.querySelector('[data-testid="canvas-root"]')!.parentElement!);
     fireEvent.pointerDown(canvas, { clientX: 0, clientY: 0, button: 0 });
     fireEvent.pointerMove(canvas, { clientX: 500, clientY: 500 });
@@ -445,7 +446,7 @@ describe('SlideCanvas – drop branches', () => {
     await renderWithDeck();
     const canvas = getCanvas(document.querySelector('[data-testid="canvas-root"]')!.parentElement!);
     const e = new Event('dragover', { bubbles: true, cancelable: true });
-    const prevent = jest.fn();
+    const prevent = vi.fn();
     Object.defineProperty(e, 'preventDefault', { value: prevent });
     canvas.dispatchEvent(e);
     expect(prevent).toHaveBeenCalled();
@@ -454,7 +455,7 @@ describe('SlideCanvas – drop branches', () => {
 
 describe('SlideCanvas – zoom branches', () => {
   it('ctrl+wheel zoom in sets larger zoom', async () => {
-    const setZoom = jest.fn();
+    const setZoom = vi.fn();
     await makeDeck();
     await renderWithDeck({ zoom: 1, setZoom });
     const canvas = getCanvas(document.querySelector('[data-testid="canvas-root"]')!.parentElement!);
@@ -465,7 +466,7 @@ describe('SlideCanvas – zoom branches', () => {
   });
 
   it('ctrl+wheel zoom out sets smaller zoom', async () => {
-    const setZoom = jest.fn();
+    const setZoom = vi.fn();
     await makeDeck();
     await renderWithDeck({ zoom: 1, setZoom });
     const canvas = getCanvas(document.querySelector('[data-testid="canvas-root"]')!.parentElement!);
@@ -476,7 +477,7 @@ describe('SlideCanvas – zoom branches', () => {
   });
 
   it('meta+wheel zoom triggers zoom', async () => {
-    const setZoom = jest.fn();
+    const setZoom = vi.fn();
     await makeDeck();
     await renderWithDeck({ zoom: 1, setZoom });
     const canvas = getCanvas(document.querySelector('[data-testid="canvas-root"]')!.parentElement!);
@@ -577,7 +578,7 @@ describe('SlideCanvas – onPointerCancel', () => {
 
   it('pointer cancel clears marquee drag state', async () => {
     await makeDeck({ objects: [] });
-    await renderWithDeck({ onBackgroundClick: jest.fn() });
+    await renderWithDeck({ onBackgroundClick: vi.fn() });
     const canvas = getCanvas(document.querySelector('[data-testid="canvas-root"]')!.parentElement!);
     fireEvent.pointerDown(canvas, { clientX: 10, clientY: 10, button: 0 });
     fireEvent.pointerMove(canvas, { clientX: 200, clientY: 200 });
@@ -587,7 +588,7 @@ describe('SlideCanvas – onPointerCancel', () => {
 
 describe('SlideCanvas – background click callback', () => {
   it('passes onBackgroundClick to the canvas container', async () => {
-    const onBg = jest.fn();
+    const onBg = vi.fn();
     await makeDeck({ objects: [] });
     await renderWithDeck({ onBackgroundClick: onBg });
     expect(screen.getByTestId('canvas-root')).toBeInTheDocument();

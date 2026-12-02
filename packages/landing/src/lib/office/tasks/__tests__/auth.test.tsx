@@ -3,15 +3,16 @@ import { FC } from 'react';
 import { AuthProvider, useAuth } from '@/lib/office/tasks/auth';
 import { db } from '@/lib/office/tasks/db';
 import type { Member } from '@/lib/office/tasks/types';
+import { vi } from 'vitest';
 
-jest.mock('@/lib/office/tasks/db', () => ({
+vi.mock('@/lib/office/tasks/db', () => ({
   db: {
-    session: { get: jest.fn(), put: jest.fn() },
-    members: { getAll: jest.fn() },
+    session: { get: vi.fn(), put: vi.fn() },
+    members: { getAll: vi.fn() },
   },
 }));
 
-const mockedDb = jest.mocked(db);
+const mockedDb = vi.mocked(db, true);
 
 const members: Member[] = [
   { id: 'mem-1', name: 'Alice Chen', email: 'alice@x.io', avatar: 'AC' },
@@ -32,7 +33,7 @@ const Probe: FC = () => {
 
 describe('AuthProvider', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('falls back to the first member when the session has no userId', async () => {
@@ -135,7 +136,7 @@ describe('AuthProvider', () => {
 
 describe('useAuth', () => {
   it('throws when used outside a provider', () => {
-    const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const ErrorProbe: FC = () => {
       useAuth();
       return null;

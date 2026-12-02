@@ -1,9 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { DaysCountModal } from '@/components/office/calendar/organisms/DaysCountModal';
+import { vi } from 'vitest';
 
 beforeEach(() => {
-  HTMLDialogElement.prototype.showModal = jest.fn();
-  HTMLDialogElement.prototype.close = jest.fn();
+  HTMLDialogElement.prototype.showModal = vi.fn();
+  HTMLDialogElement.prototype.close = vi.fn();
 });
 
 describe('DaysCountModal', () => {

@@ -1,13 +1,14 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemberSwitcher } from '@/components/office/tasks/organisms/MemberSwitcher';
+import { vi } from 'vitest';
 
-const mockUseAuth = jest.fn();
-const mockUseData = jest.fn();
+const mockUseAuth = vi.fn();
+const mockUseData = vi.fn();
 
-jest.mock('@/lib/office/tasks/auth', () => ({
+vi.mock('@/lib/office/tasks/auth', () => ({
   useAuth: () => mockUseAuth(),
 }));
-jest.mock('@/lib/office/tasks/data-provider', () => ({
+vi.mock('@/lib/office/tasks/data-provider', () => ({
   useData: () => mockUseData(),
 }));
 
@@ -20,8 +21,8 @@ describe('MemberSwitcher', () => {
   beforeEach(() => {
     mockUseAuth.mockReturnValue({
       currentUser: users[0],
-      switchMember: jest.fn(),
-      signOut: jest.fn(),
+      switchMember: vi.fn(),
+      signOut: vi.fn(),
     });
     mockUseData.mockReturnValue({ members: users });
   });
@@ -35,19 +36,19 @@ describe('MemberSwitcher', () => {
   it('renders a generic icon when signed out', () => {
     mockUseAuth.mockReturnValue({
       currentUser: null,
-      switchMember: jest.fn(),
-      signOut: jest.fn(),
+      switchMember: vi.fn(),
+      signOut: vi.fn(),
     });
     render(<MemberSwitcher />);
     expect(screen.getByText('Sign in')).toBeInTheDocument();
   });
 
   it('opens the menu and switches member', () => {
-    const switchMember = jest.fn();
+    const switchMember = vi.fn();
     mockUseAuth.mockReturnValue({
       currentUser: users[0],
       switchMember,
-      signOut: jest.fn(),
+      signOut: vi.fn(),
     });
     render(<MemberSwitcher />);
     fireEvent.click(screen.getByLabelText('Account menu'));
@@ -57,10 +58,10 @@ describe('MemberSwitcher', () => {
   });
 
   it('signs out from the open menu', () => {
-    const signOut = jest.fn();
+    const signOut = vi.fn();
     mockUseAuth.mockReturnValue({
       currentUser: users[0],
-      switchMember: jest.fn(),
+      switchMember: vi.fn(),
       signOut,
     });
     render(<MemberSwitcher />);

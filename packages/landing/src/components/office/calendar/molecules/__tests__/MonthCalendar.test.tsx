@@ -1,17 +1,18 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MonthCalendar } from '@/components/office/calendar/molecules/MonthCalendar';
+import { vi } from 'vitest';
 
 const defaultProps = {
   year: 2024,
   month: 0,
   chosenDate: new Date(2024, 0, 15),
-  onDateSelect: jest.fn(),
+  onDateSelect: vi.fn(),
   events: [],
 };
 
 describe('MonthCalendar', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('renders weekday headers', () => {
@@ -48,7 +49,7 @@ describe('MonthCalendar', () => {
   });
 
   it('calls onDateSelect when a day is clicked', () => {
-    const onDateSelect = jest.fn();
+    const onDateSelect = vi.fn();
     render(<MonthCalendar {...defaultProps} onDateSelect={onDateSelect} />);
     fireEvent.click(screen.getByText('10'));
     expect(onDateSelect).toHaveBeenCalledWith(new Date(2024, 0, 10));

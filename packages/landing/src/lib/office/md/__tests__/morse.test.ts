@@ -1,4 +1,5 @@
 import { morsify, applyMorse, playMorse } from '../morse';
+import { vi } from 'vitest';
 
 describe('morsify', () => {
   it('converts a single letter', () => {
@@ -51,45 +52,47 @@ describe('applyMorse', () => {
 describe('playMorse', () => {
   beforeAll(() => {
     const mockOsc = {
-      connect: jest.fn(),
-      start: jest.fn(),
-      stop: jest.fn(),
+      connect: vi.fn(),
+      start: vi.fn(),
+      stop: vi.fn(),
       frequency: { value: 0 },
     };
     const mockGain = {
-      connect: jest.fn(),
-      gain: { setValueAtTime: jest.fn() },
+      connect: vi.fn(),
+      gain: { setValueAtTime: vi.fn() },
     };
     const mockCtx = {
       currentTime: 0,
       destination: {},
-      createOscillator: jest.fn(() => mockOsc),
-      createGain: jest.fn(() => mockGain),
+      createOscillator: vi.fn(() => mockOsc),
+      createGain: vi.fn(() => mockGain),
     };
-    (globalThis as any).AudioContext = jest.fn(() => mockCtx);
+    (globalThis as any).AudioContext = vi.fn(function () {
+      return mockCtx;
+    });
     (globalThis as any).webkitAudioContext = undefined;
   });
 
-  jest.useFakeTimers();
+  vi.useFakeTimers();
 
   it('calls onDone after playback', () => {
-    const onDone = jest.fn();
+    const onDone = vi.fn();
     playMorse('a', onDone);
-    jest.runAllTimers();
+    vi.runAllTimers();
     expect(onDone).toHaveBeenCalledTimes(1);
   });
 
   it('does not throw for empty string', () => {
-    const onDone = jest.fn();
+    const onDone = vi.fn();
     expect(() => playMorse('', onDone)).not.toThrow();
-    jest.runAllTimers();
+    vi.runAllTimers();
     expect(onDone).toHaveBeenCalledTimes(1);
   });
 
   it('handles word gaps and slashes during playback', () => {
-    const onDone = jest.fn();
+    const onDone = vi.fn();
     playMorse('a b', onDone);
-    jest.runAllTimers();
+    vi.runAllTimers();
     expect(onDone).toHaveBeenCalledTimes(1);
   });
 });

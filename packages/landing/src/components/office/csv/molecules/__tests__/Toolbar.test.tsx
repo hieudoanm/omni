@@ -1,41 +1,42 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import Toolbar from '@/components/office/csv/molecules/Toolbar';
+import { vi } from 'vitest';
 
 describe('Toolbar', () => {
   const baseProps = {
     canUndo: false,
     canRedo: false,
-    onUndo: jest.fn(),
-    onRedo: jest.fn(),
-    onNew: jest.fn(),
-    onImport: jest.fn(),
-    onExport: jest.fn(),
-    onPrint: jest.fn(),
-    onAddRow: jest.fn(),
-    onAddColumn: jest.fn(),
-    onDeleteRow: jest.fn(),
-    onDeleteColumn: jest.fn(),
-    onSort: jest.fn(),
-    onToggleFilter: jest.fn(),
+    onUndo: vi.fn(),
+    onRedo: vi.fn(),
+    onNew: vi.fn(),
+    onImport: vi.fn(),
+    onExport: vi.fn(),
+    onPrint: vi.fn(),
+    onAddRow: vi.fn(),
+    onAddColumn: vi.fn(),
+    onDeleteRow: vi.fn(),
+    onDeleteColumn: vi.fn(),
+    onSort: vi.fn(),
+    onToggleFilter: vi.fn(),
     filterActive: false,
-    onToggleFind: jest.fn(),
+    onToggleFind: vi.fn(),
     findOpen: false,
-    onToggleComment: jest.fn(),
+    onToggleComment: vi.fn(),
     canComment: true,
     freezeMode: 'none' as const,
-    onSetFreeze: jest.fn(),
+    onSetFreeze: vi.fn(),
     theme: 'dark' as const,
-    onToggleTheme: jest.fn(),
-    onOpenShortcuts: jest.fn(),
+    onToggleTheme: vi.fn(),
+    onOpenShortcuts: vi.fn(),
     activeCellLabel: 'A1',
     activeFormat: 'general' as const,
     activeAlignment: 'left' as const,
-    onFormatChange: jest.fn(),
-    onAlignmentChange: jest.fn(),
+    onFormatChange: vi.fn(),
+    onAlignmentChange: vi.fn(),
   };
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('disables undo and redo when history is empty', () => {
@@ -182,7 +183,7 @@ describe('Toolbar', () => {
     const input = screen.getByLabelText('Import CSV file');
     const file = new File(['a,b'], 'data.csv', { type: 'text/csv' });
     Object.defineProperty(file, 'text', {
-      value: jest.fn().mockResolvedValue('a,b'),
+      value: vi.fn().mockResolvedValue('a,b'),
     });
     fireEvent.change(input, { target: { files: [file] } });
     await waitFor(() => expect(baseProps.onImport).toHaveBeenCalledWith('a,b'));

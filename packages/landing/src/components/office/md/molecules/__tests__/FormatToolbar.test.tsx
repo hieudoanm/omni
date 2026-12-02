@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { EditorState } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
 import { FormatToolbar } from '@/components/office/md/molecules/FormatToolbar';
+import { vi } from 'vitest';
 
 const createView = (doc: string): EditorView => {
   const host = document.createElement('div');
@@ -16,7 +17,7 @@ const createView = (doc: string): EditorView => {
 describe('FormatToolbar', () => {
   afterEach(() => {
     document.body.innerHTML = '';
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('disables every button when there is no view', () => {
@@ -62,7 +63,7 @@ describe('FormatToolbar', () => {
   });
 
   it('inserts a table from the prompt dimensions', () => {
-    jest.spyOn(window, 'prompt').mockReturnValue('2x3');
+    vi.spyOn(window, 'prompt').mockReturnValue('2x3');
     const view = createView('text');
     render(<FormatToolbar view={view} />);
 
@@ -74,7 +75,7 @@ describe('FormatToolbar', () => {
   });
 
   it('parses the unicode times sign in table dimensions', () => {
-    jest.spyOn(window, 'prompt').mockReturnValue('2×2');
+    vi.spyOn(window, 'prompt').mockReturnValue('2×2');
     const view = createView('text');
     render(<FormatToolbar view={view} />);
 
@@ -83,7 +84,7 @@ describe('FormatToolbar', () => {
   });
 
   it('leaves the doc untouched when the prompt is cancelled', () => {
-    jest.spyOn(window, 'prompt').mockReturnValue(null);
+    vi.spyOn(window, 'prompt').mockReturnValue(null);
     const view = createView('text');
     render(<FormatToolbar view={view} />);
 
@@ -92,7 +93,7 @@ describe('FormatToolbar', () => {
   });
 
   it('leaves the doc untouched when the dimensions are invalid', () => {
-    jest.spyOn(window, 'prompt').mockReturnValue('abc');
+    vi.spyOn(window, 'prompt').mockReturnValue('abc');
     const view = createView('text');
     render(<FormatToolbar view={view} />);
 
@@ -101,7 +102,7 @@ describe('FormatToolbar', () => {
   });
 
   it('leaves the doc untouched when the column count is invalid', () => {
-    jest.spyOn(window, 'prompt').mockReturnValue('3x');
+    vi.spyOn(window, 'prompt').mockReturnValue('3x');
     const view = createView('text');
     render(<FormatToolbar view={view} />);
 

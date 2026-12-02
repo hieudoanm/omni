@@ -1,17 +1,18 @@
 import { render, screen } from '@testing-library/react';
 import { createRef, type RefObject } from 'react';
 import { BoardBody } from '@/components/office/tasks/organisms/BoardBody';
+import { vi } from 'vitest';
 
-jest.mock('@/components/office/tasks/organisms/KanbanBoard', () => ({
+vi.mock('@/components/office/tasks/organisms/KanbanBoard', () => ({
   KanbanBoard: () => <div>kanban-content</div>,
 }));
-jest.mock('@/components/office/tasks/organisms/ListView', () => ({
+vi.mock('@/components/office/tasks/organisms/ListView', () => ({
   ListView: () => <div>list-content</div>,
 }));
-jest.mock('@/components/office/tasks/organisms/CalendarView', () => ({
+vi.mock('@/components/office/tasks/organisms/CalendarView', () => ({
   CalendarView: () => <div>calendar-content</div>,
 }));
-jest.mock('@/components/office/tasks/organisms/TimelineView', () => ({
+vi.mock('@/components/office/tasks/organisms/TimelineView', () => ({
   TimelineView: () => <div>timeline-content</div>,
 }));
 

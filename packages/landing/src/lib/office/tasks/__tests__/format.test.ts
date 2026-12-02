@@ -1,4 +1,5 @@
 import { copyToClipboard, formatDate, formatRelativeTime } from '@/lib/office/tasks/format';
+import { vi } from 'vitest';
 
 describe('formatRelativeTime', () => {
   it('returns "just now" for timestamps under a minute old', () => {
@@ -28,7 +29,7 @@ describe('formatDate', () => {
 
 describe('copyToClipboard', () => {
   it('resolves true when the clipboard write succeeds', async () => {
-    const writeText = jest.fn().mockResolvedValue(undefined);
+    const writeText = vi.fn().mockResolvedValue(undefined);
     Object.assign(navigator, { clipboard: { writeText } });
     await expect(copyToClipboard('hello')).resolves.toBe(true);
     expect(writeText).toHaveBeenCalledWith('hello');
@@ -37,7 +38,7 @@ describe('copyToClipboard', () => {
   it('resolves false when the clipboard write throws', async () => {
     Object.assign(navigator, {
       clipboard: {
-        writeText: jest.fn().mockRejectedValue(new Error('denied')),
+        writeText: vi.fn().mockRejectedValue(new Error('denied')),
       },
     });
     await expect(copyToClipboard('hello')).resolves.toBe(false);

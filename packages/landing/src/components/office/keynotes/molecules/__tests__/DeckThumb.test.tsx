@@ -4,8 +4,9 @@ import { db } from '@/lib/office/keynotes/db';
 import { newDeck, newSlide } from '@/lib/office/keynotes/deckFactory';
 import { themeById } from '@/data/office/keynotes/themes';
 import { __resetIdbMock } from '@/lib/office/keynotes/__mocks__/idb';
+import { vi } from 'vitest';
 
-jest.mock('@/components/office/keynotes/organisms/SlidePreview', () => ({
+vi.mock('@/components/office/keynotes/organisms/SlidePreview', () => ({
   SlidePreview: ({ slide, width }: { slide: { id: string }; width: number }) => (
     <div data-testid='slide-preview' data-slide={slide.id} data-width={width}>
       preview

@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { WordCounterDialog } from '../WordCounterDialog';
+import { vi } from 'vitest';
 
 describe('WordCounterDialog', () => {
   const renderDialog = (
@@ -30,7 +31,7 @@ describe('WordCounterDialog', () => {
   });
 
   it('copies text to the clipboard', () => {
-    const writeText = jest.fn().mockResolvedValue(undefined);
+    const writeText = vi.fn().mockResolvedValue(undefined);
     Object.assign(navigator, { clipboard: { writeText } });
     renderDialog();
     fireEvent.click(screen.getByRole('button', { name: 'Copy text' }));
@@ -38,7 +39,7 @@ describe('WordCounterDialog', () => {
   });
 
   it('closes via backdrop and close button', () => {
-    const onClose = jest.fn();
+    const onClose = vi.fn();
     renderDialog({ onClose });
     fireEvent.click(screen.getByLabelText('Close word counter'));
     expect(onClose).toHaveBeenCalledTimes(1);

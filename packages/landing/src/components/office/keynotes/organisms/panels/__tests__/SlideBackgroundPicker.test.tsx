@@ -4,6 +4,7 @@ import {
   normalizeBackground,
 } from '@/components/office/keynotes/organisms/panels/SlideBackgroundPicker';
 import type { SlideBackground } from '@/types/keynotes/deck';
+import { vi } from 'vitest';
 
 describe('normalizeBackground', () => {
   it('returns existing non-none background as-is', () => {
@@ -44,7 +45,7 @@ describe('normalizeBackground', () => {
 
 describe('SlideBackgroundPicker', () => {
   it('renders solid/gradient/image type buttons', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <SlideBackgroundPicker
         value={{ type: 'solid', color: '#ff0000', opacity: 1 }}
@@ -57,7 +58,7 @@ describe('SlideBackgroundPicker', () => {
   });
 
   it('shows ColorInput for solid type', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <SlideBackgroundPicker
         value={{ type: 'solid', color: '#ff0000', opacity: 1 }}
@@ -68,7 +69,7 @@ describe('SlideBackgroundPicker', () => {
   });
 
   it('clicking solid button calls onChange with solid fill', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <SlideBackgroundPicker
         value={{ type: 'solid', color: '#ff0000', opacity: 1 }}
@@ -84,7 +85,7 @@ describe('SlideBackgroundPicker', () => {
   });
 
   it('clicking gradient button calls onChange with gradient fill', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <SlideBackgroundPicker
         value={{ type: 'solid', color: '#ff0000', opacity: 1 }}
@@ -102,7 +103,7 @@ describe('SlideBackgroundPicker', () => {
   });
 
   it('clicking image button calls onChange with image fill', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <SlideBackgroundPicker
         value={{ type: 'solid', color: '#ff0000', opacity: 1 }}
@@ -118,7 +119,7 @@ describe('SlideBackgroundPicker', () => {
   });
 
   it('shows gradient controls when gradient is selected', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <SlideBackgroundPicker
         value={{
@@ -137,7 +138,7 @@ describe('SlideBackgroundPicker', () => {
   });
 
   it('gradient from/to color inputs trigger onChange', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <SlideBackgroundPicker
         value={{
@@ -157,7 +158,7 @@ describe('SlideBackgroundPicker', () => {
   });
 
   it('shows image controls when image is selected', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <SlideBackgroundPicker
         value={{
@@ -173,7 +174,7 @@ describe('SlideBackgroundPicker', () => {
   });
 
   it('image URL input triggers onChange', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <SlideBackgroundPicker
         value={{ type: 'image', imageUrl: '', opacity: 1 }}
@@ -190,7 +191,7 @@ describe('SlideBackgroundPicker', () => {
   });
 
   it('upload button in image mode triggers file input click', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <SlideBackgroundPicker
         value={{ type: 'image', imageUrl: '', opacity: 1 }}
@@ -203,7 +204,7 @@ describe('SlideBackgroundPicker', () => {
   });
 
   it('file input change triggers upload with data URL', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <SlideBackgroundPicker
         value={{ type: 'image', imageUrl: '', opacity: 1 }}
@@ -217,13 +218,13 @@ describe('SlideBackgroundPicker', () => {
   });
 
   it('handles none background type as solid', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(<SlideBackgroundPicker value={{ type: 'none' }} onChange={onChange} />);
     expect(screen.getByText('Color')).toBeInTheDocument();
   });
 
   it('color input for solid background calls onChange', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <SlideBackgroundPicker
         value={{ type: 'solid', color: '#ff0000', opacity: 1 }}

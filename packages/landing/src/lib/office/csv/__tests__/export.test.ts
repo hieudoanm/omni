@@ -1,10 +1,11 @@
-jest.mock('file-saver', () => ({
-  saveAs: jest.fn(),
+vi.mock('file-saver', () => ({
+  saveAs: vi.fn(),
 }));
 
 import { saveAs } from 'file-saver';
 import { downloadWorkbook } from '@/lib/office/csv/export';
 import { createSheet, createWorkbook } from '@/lib/office/csv/workbook';
+import { vi } from 'vitest';
 
 const buildWorkbook = (name = 'My Sheet'): ReturnType<typeof createWorkbook> => {
   const workbook = createWorkbook([createSheet(name, 2, 2)]);
@@ -16,11 +17,11 @@ const buildWorkbook = (name = 'My Sheet'): ReturnType<typeof createWorkbook> => 
 
 describe('downloadWorkbook', () => {
   beforeEach(() => {
-    jest.mocked(saveAs).mockClear();
+    vi.mocked(saveAs, true).mockClear();
   });
 
   const lastBlob = (): Blob => {
-    const call = jest.mocked(saveAs).mock.calls[0];
+    const call = vi.mocked(saveAs, true).mock.calls[0];
     return call[0] as Blob;
   };
 
@@ -34,7 +35,7 @@ describe('downloadWorkbook', () => {
 
   it('exports CSV', async () => {
     downloadWorkbook(buildWorkbook(), 'csv');
-    const [, filename] = jest.mocked(saveAs).mock.calls[0];
+    const [, filename] = vi.mocked(saveAs, true).mock.calls[0];
     expect(filename).toBe('My_Sheet.csv');
     expect(lastBlob().type).toBe('text/csv;charset=utf-8');
     await expect(readBlob(lastBlob())).resolves.toBe('a,b\r\n,');
@@ -42,14 +43,14 @@ describe('downloadWorkbook', () => {
 
   it('exports TSV', async () => {
     downloadWorkbook(buildWorkbook(), 'tsv');
-    expect(jest.mocked(saveAs).mock.calls[0][1]).toBe('My_Sheet.tsv');
+    expect(vi.mocked(saveAs, true).mock.calls[0][1]).toBe('My_Sheet.tsv');
     expect(lastBlob().type).toBe('text/tab-separated-values;charset=utf-8');
     await expect(readBlob(lastBlob())).resolves.toBe('a\tb\r\n\t');
   });
 
   it('exports JSON', async () => {
     downloadWorkbook(buildWorkbook(), 'json');
-    expect(jest.mocked(saveAs).mock.calls[0][1]).toBe('My_Sheet.json');
+    expect(vi.mocked(saveAs, true).mock.calls[0][1]).toBe('My_Sheet.json');
     expect(lastBlob().type).toBe('application/json;charset=utf-8');
     const parsed = JSON.parse(await readBlob(lastBlob())) as {
       name: string;
@@ -61,7 +62,7 @@ describe('downloadWorkbook', () => {
 
   it('exports HTML', async () => {
     downloadWorkbook(buildWorkbook(), 'html');
-    expect(jest.mocked(saveAs).mock.calls[0][1]).toBe('My_Sheet.html');
+    expect(vi.mocked(saveAs, true).mock.calls[0][1]).toBe('My_Sheet.html');
     expect(lastBlob().type).toBe('text/html;charset=utf-8');
     const html = await readBlob(lastBlob());
     expect(html).toContain('<table>');
@@ -72,7 +73,7 @@ describe('downloadWorkbook', () => {
 
   it('exports XML', async () => {
     downloadWorkbook(buildWorkbook(), 'xml');
-    expect(jest.mocked(saveAs).mock.calls[0][1]).toBe('My_Sheet.xml');
+    expect(vi.mocked(saveAs, true).mock.calls[0][1]).toBe('My_Sheet.xml');
     expect(lastBlob().type).toBe('application/xml;charset=utf-8');
     const xml = await readBlob(lastBlob());
     expect(xml).toContain('<spreadsheet>');
@@ -82,7 +83,7 @@ describe('downloadWorkbook', () => {
 
   it('exports XLSX as a ZIP blob', () => {
     downloadWorkbook(buildWorkbook(), 'xlsx');
-    expect(jest.mocked(saveAs).mock.calls[0][1]).toBe('My_Sheet.xlsx');
+    expect(vi.mocked(saveAs, true).mock.calls[0][1]).toBe('My_Sheet.xlsx');
     expect(lastBlob().type).toBe(
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     );
@@ -99,7 +100,7 @@ describe('downloadWorkbook', () => {
 
   it('sanitizes the sheet name for the filename', () => {
     downloadWorkbook(buildWorkbook('My/Sneaky:Name!'), 'csv');
-    expect(jest.mocked(saveAs).mock.calls[0][1]).toBe('My_Sneaky_Name_.csv');
+    expect(vi.mocked(saveAs, true).mock.calls[0][1]).toBe('My_Sneaky_Name_.csv');
   });
 
   it('exports HTML for an empty sheet', async () => {

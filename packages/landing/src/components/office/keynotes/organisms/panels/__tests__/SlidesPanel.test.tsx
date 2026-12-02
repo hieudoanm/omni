@@ -6,11 +6,12 @@ import { newDeck, newSlide } from '@/lib/office/keynotes/deckFactory';
 import { themeById } from '@/data/office/keynotes/themes';
 import { __resetIdbMock } from '@/lib/office/keynotes/__mocks__/idb';
 import { db } from '@/lib/office/keynotes/db';
+import { vi } from 'vitest';
 
 const resetDB = __resetIdbMock;
 const theme = themeById('midnight');
 
-jest.mock('@/components/office/keynotes/organisms/panels/SlideThumb', () => ({
+vi.mock('@/components/office/keynotes/organisms/panels/SlideThumb', () => ({
   SlideThumb: ({
     slideId,
     index,
@@ -34,7 +35,7 @@ jest.mock('@/components/office/keynotes/organisms/panels/SlideThumb', () => ({
   ),
 }));
 
-jest.mock('@/components/office/keynotes/organisms/panels/SectionGroup', () => ({
+vi.mock('@/components/office/keynotes/organisms/panels/SectionGroup', () => ({
   SectionGroup: ({ section }: any) => (
     <div data-testid={`section-${section.id}`}>
       <span>{section.title}</span>
@@ -42,7 +43,7 @@ jest.mock('@/components/office/keynotes/organisms/panels/SectionGroup', () => ({
   ),
 }));
 
-jest.mock('@/components/office/keynotes/organisms/panels/ReuseSlidesModal', () => ({
+vi.mock('@/components/office/keynotes/organisms/panels/ReuseSlidesModal', () => ({
   ReuseSlidesModal: ({ onClose }: { onClose: () => void }) => (
     <div data-testid='reuse-modal'>
       <button onClick={onClose}>close modal</button>
@@ -50,7 +51,7 @@ jest.mock('@/components/office/keynotes/organisms/panels/ReuseSlidesModal', () =
   ),
 }));
 
-jest.mock('@/components/office/keynotes/organisms/SlidePreview', () => ({
+vi.mock('@/components/office/keynotes/organisms/SlidePreview', () => ({
   SlidePreview: () => <div data-testid='slide-preview' />,
 }));
 

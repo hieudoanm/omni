@@ -2,6 +2,7 @@ import { fireEvent, render } from '@testing-library/react';
 import { PresentSlide } from '@/components/office/keynotes/molecules/PresentSlide';
 import { newDeck, newShapeObject, newSlide } from '@/lib/office/keynotes/deckFactory';
 import type { ObjectAnimation, ShapeObject, Slide, SlideObject } from '@/types/keynotes/deck';
+import { vi } from 'vitest';
 
 const anim = (overrides: Partial<ObjectAnimation> = {}): ObjectAnimation => ({
   type: 'entrance',
@@ -198,7 +199,7 @@ describe('PresentSlide hidden objects', () => {
 
 describe('PresentSlide with slide link', () => {
   it('passes onSlideLink callback to ObjectRenderer', () => {
-    const onSlideLink = jest.fn();
+    const onSlideLink = vi.fn();
     const slide = buildSlide([shapeAt('a', 0, 0)]);
     const deck = newDeck({ slides: [slide] });
     expect(() =>

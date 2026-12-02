@@ -1,10 +1,11 @@
 import { render, screen } from '@testing-library/react';
 
-jest.mock('@/components/office/calendar/organisms/CalendarApp', () => ({
+vi.mock('@/components/office/calendar/organisms/CalendarApp', () => ({
   CalendarApp: () => <div data-testid='calendar-app'>CalendarApp</div>,
 }));
 
 import CalendarPage from '@/app/apps/office/calendar/page';
+import { vi } from 'vitest';
 
 describe('CalendarPage', () => {
   it('renders CalendarApp', () => {

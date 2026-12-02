@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 const mockIdbStores = new Map<string, Map<string, unknown>>();
 const mockIdbCreated = new Set<string>();
 
@@ -6,7 +7,7 @@ export const __resetIdbMock = (): void => {
   mockIdbCreated.clear();
 };
 
-export const openDB = jest.fn(
+export const openDB = vi.fn(
   async (_name: string, _version: number, opts?: { upgrade?: (db: unknown) => void }) => {
     const fakeDb = {
       objectStoreNames: { contains: (s: string) => mockIdbCreated.has(s) },

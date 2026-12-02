@@ -4,8 +4,9 @@ import { db } from '@/lib/office/keynotes/db';
 import { newDeck, newSlide } from '@/lib/office/keynotes/deckFactory';
 import { themeById } from '@/data/office/keynotes/themes';
 import { renderWithDeck, resetDb } from '@/test/keynotes/helpers';
+import { vi } from 'vitest';
 
-jest.setTimeout(20000);
+vi.setConfig({ testTimeout: 20000 });
 
 const theme = themeById('midnight');
 

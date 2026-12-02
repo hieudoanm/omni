@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MarkdownSidebar } from '@/components/office/md/organisms/MarkdownSidebar';
 import { seedNotes } from '@/data/office/md/seed';
+import { vi } from 'vitest';
 
 describe('MarkdownSidebar', () => {
   it('filters notes by search query', () => {
@@ -40,8 +41,8 @@ describe('MarkdownSidebar', () => {
 
   it('reports search input changes and closes from mobile', async () => {
     const user = userEvent.setup();
-    const onSearchChange = jest.fn();
-    const onClose = jest.fn();
+    const onSearchChange = vi.fn();
+    const onClose = vi.fn();
     render(
       <MarkdownSidebar
         notes={seedNotes()}

@@ -4,6 +4,7 @@ import { db } from '@/lib/office/keynotes/db';
 import { newDeck, newSlide } from '@/lib/office/keynotes/deckFactory';
 import { themeById } from '@/data/office/keynotes/themes';
 import { renderWithDeck, resetDb } from '@/test/keynotes/helpers';
+import { vi } from 'vitest';
 
 const seed = async () => {
   resetDb();
@@ -34,7 +35,7 @@ describe('PrintPage', () => {
     await renderPrint();
     expect(screen.getByText('2 slides · 16:9')).toBeInTheDocument();
     expect(screen.getByText('Speaker note')).toBeInTheDocument();
-    window.print = jest.fn();
+    window.print = vi.fn();
     fireEvent.click(screen.getByRole('button', { name: /Print \/ Save as PDF/ }));
     expect(window.print).toHaveBeenCalled();
   });

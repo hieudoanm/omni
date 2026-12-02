@@ -1,11 +1,12 @@
-jest.mock('file-saver', () => ({
-  saveAs: jest.fn(),
+vi.mock('file-saver', () => ({
+  saveAs: vi.fn(),
 }));
 
 import { LiteSheet } from '@/components/office/csv/organisms/LiteSheet';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { saveAs } from 'file-saver';
+import { vi } from 'vitest';
 
 const grid = (): HTMLElement[] => screen.getAllByRole('gridcell');
 const cellAt = (row: number, col: number): HTMLElement => grid()[row * 5 + col];
@@ -26,7 +27,7 @@ const typeCell = async (
 describe('LiteSheet', () => {
   beforeEach(() => {
     window.localStorage.clear();
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('renders the grid with the lite toolbar', () => {

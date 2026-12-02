@@ -5,10 +5,11 @@ import {
   exportPdf,
 } from '@/lib/office/md/export';
 import { saveAs } from 'file-saver';
+import { vi, type Mock } from 'vitest';
 
-jest.mock('file-saver', () => ({ saveAs: jest.fn() }));
+vi.mock('file-saver', () => ({ saveAs: vi.fn() }));
 
-const mockSaveAs = saveAs as unknown as jest.Mock;
+const mockSaveAs = saveAs as unknown as Mock;
 
 describe('export', () => {
   beforeEach(() => {
@@ -16,7 +17,7 @@ describe('export', () => {
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('builds a standalone html document', () => {
@@ -49,25 +50,25 @@ describe('export', () => {
   });
 
   it('prints the export via a hidden iframe and cleans up', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     Object.defineProperty(URL, 'createObjectURL', {
       configurable: true,
       writable: true,
-      value: jest.fn(() => 'blob:pdf'),
+      value: vi.fn(() => 'blob:pdf'),
     });
     Object.defineProperty(URL, 'revokeObjectURL', {
       configurable: true,
       writable: true,
-      value: jest.fn(),
+      value: vi.fn(),
     });
     const realCreate = document.createElement.bind(document);
     let iframe: HTMLIFrameElement | null = null;
-    jest.spyOn(document, 'createElement').mockImplementation((tag: string) => {
+    vi.spyOn(document, 'createElement').mockImplementation((tag: string) => {
       const el = realCreate(tag);
       if (String(tag).toLowerCase() === 'iframe') iframe = el as HTMLIFrameElement;
       return el;
     });
-    const append = jest
+    const append = vi
       .spyOn(document.body, 'appendChild')
       .mockImplementation(() => document.createElement('div'));
 
@@ -76,12 +77,12 @@ describe('export', () => {
     expect(append).toHaveBeenCalled();
     expect(iframe).not.toBeNull();
     expect(iframe!.src).toContain('blob:pdf');
-    const remove = jest.spyOn(iframe!, 'remove').mockImplementation(() => {});
+    const remove = vi.spyOn(iframe!, 'remove').mockImplementation(() => {});
     iframe!.onload?.({} as Event);
-    jest.advanceTimersByTime(60_000);
+    vi.advanceTimersByTime(60_000);
     expect(remove).toHaveBeenCalled();
     expect((URL as any).revokeObjectURL).toHaveBeenCalledWith('blob:pdf');
     expect((URL as any).createObjectURL).toHaveBeenCalledWith(expect.any(Blob));
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 });

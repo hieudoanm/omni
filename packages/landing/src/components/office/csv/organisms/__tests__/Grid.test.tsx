@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import Grid from '@/components/office/csv/organisms/Grid';
 import { createSheet } from '@/lib/office/csv/workbook';
 import type { Selection } from '@/lib/office/csv/types';
+import { vi } from 'vitest';
 
 describe('Grid', () => {
   const pointer = (type: string, init: MouseEventInit): MouseEvent =>
@@ -26,20 +27,20 @@ describe('Grid', () => {
       findResults: [],
       currentMatch: null,
       commentDraft: null,
-      onSelect: jest.fn(),
-      onStartEdit: jest.fn(),
-      onChange: jest.fn(),
-      onCommit: jest.fn(),
-      onKeyDown: jest.fn(),
-      onResizeColumn: jest.fn(),
-      onResizeRow: jest.fn(),
-      onAutoFill: jest.fn(),
+      onSelect: vi.fn(),
+      onStartEdit: vi.fn(),
+      onChange: vi.fn(),
+      onCommit: vi.fn(),
+      onKeyDown: vi.fn(),
+      onResizeColumn: vi.fn(),
+      onResizeRow: vi.fn(),
+      onAutoFill: vi.fn(),
       ...overrides,
     };
   };
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('renders column headers and row numbers', () => {

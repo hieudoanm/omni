@@ -6,6 +6,7 @@ import { newDeck, newSlide } from '@/lib/office/keynotes/deckFactory';
 import { themeById } from '@/data/office/keynotes/themes';
 import { __resetIdbMock } from '@/lib/office/keynotes/__mocks__/idb';
 import { useEffect } from 'react';
+import { vi, type MockInstance } from 'vitest';
 
 const resetDB = __resetIdbMock;
 
@@ -26,7 +27,7 @@ const renderMenu = async () => {
   await waitFor(() => expect(screen.queryByText('loading')).not.toBeInTheDocument());
 };
 
-let clickSpy: jest.SpyInstance;
+let clickSpy: MockInstance;
 
 beforeEach(async () => {
   resetDB();
@@ -37,9 +38,9 @@ beforeEach(async () => {
     slides: [newSlide('cover', themeById('midnight'), 1)],
   });
   await db.decks.put(deck);
-  clickSpy = jest.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
-  URL.createObjectURL = jest.fn(() => 'blob:test') as unknown as typeof URL.createObjectURL;
-  URL.revokeObjectURL = jest.fn();
+  clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  URL.createObjectURL = vi.fn(() => 'blob:test') as unknown as typeof URL.createObjectURL;
+  URL.revokeObjectURL = vi.fn();
 });
 
 afterEach(() => {
@@ -88,10 +89,10 @@ describe('ExportMenu', () => {
   it('exports all slides as PNG', async () => {
     HTMLCanvasElement.prototype.getContext = (() =>
       ({
-        drawImage: jest.fn(),
-        fillRect: jest.fn(),
+        drawImage: vi.fn(),
+        fillRect: vi.fn(),
       }) as unknown as CanvasRenderingContext2D) as unknown as typeof HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.toBlob = jest.fn((cb: BlobCallback) => cb(new Blob(['png'])));
+    HTMLCanvasElement.prototype.toBlob = vi.fn((cb: BlobCallback) => cb(new Blob(['png'])));
     global.Image = class {
       set src(_v: string) {
         setTimeout(() => this.onload?.(), 0);
@@ -113,10 +114,10 @@ describe('ExportMenu', () => {
   it('exports image story PNG', async () => {
     HTMLCanvasElement.prototype.getContext = (() =>
       ({
-        drawImage: jest.fn(),
-        fillRect: jest.fn(),
+        drawImage: vi.fn(),
+        fillRect: vi.fn(),
       }) as unknown as CanvasRenderingContext2D) as unknown as typeof HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.toBlob = jest.fn((cb: BlobCallback) => cb(new Blob(['png'])));
+    HTMLCanvasElement.prototype.toBlob = vi.fn((cb: BlobCallback) => cb(new Blob(['png'])));
     global.Image = class {
       set src(_v: string) {
         setTimeout(() => this.onload?.(), 0);
@@ -132,10 +133,10 @@ describe('ExportMenu', () => {
   it('exports current slide as PNG when slide is active', async () => {
     HTMLCanvasElement.prototype.getContext = (() =>
       ({
-        drawImage: jest.fn(),
-        fillRect: jest.fn(),
+        drawImage: vi.fn(),
+        fillRect: vi.fn(),
       }) as unknown as CanvasRenderingContext2D) as unknown as typeof HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.toBlob = jest.fn((cb: BlobCallback) => cb(new Blob(['png'])));
+    HTMLCanvasElement.prototype.toBlob = vi.fn((cb: BlobCallback) => cb(new Blob(['png'])));
     global.Image = class {
       set src(_v: string) {
         setTimeout(() => this.onload?.(), 0);

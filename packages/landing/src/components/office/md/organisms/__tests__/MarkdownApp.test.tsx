@@ -4,31 +4,33 @@ import { MarkdownApp } from '@/components/office/md/organisms/MarkdownApp';
 import { exportHtmlFile, exportMarkdownFile, exportPdf } from '@/lib/office/md/export';
 import { loadNotes } from '@/lib/office/md/storage';
 import * as storage from '@/lib/office/md/storage';
+import { vi, type Mock } from 'vitest';
 
 let mockOnEditorChange: ((content: string) => void) | undefined;
 let mockView: unknown = null;
 
-jest.mock('@/hooks/office/md/useCodeMirror', () => ({
+vi.mock('@/hooks/office/md/useCodeMirror', () => ({
   useCodeMirror: (options: { onChange?: (content: string) => void }) => {
     mockOnEditorChange = options.onChange;
     return {
       view: mockView,
-      setDoc: jest.fn(),
+      setDoc: vi.fn(),
       getDoc: () => '',
-      focus: jest.fn(),
+      focus: vi.fn(),
     };
   },
 }));
 
-jest.mock('@/lib/office/md/export', () => ({
-  exportMarkdownFile: jest.fn(),
-  exportHtmlFile: jest.fn(),
-  exportPdf: jest.fn(),
+vi.mock('@/lib/office/md/export', () => ({
+  exportMarkdownFile: vi.fn(),
+  exportHtmlFile: vi.fn(),
+  exportPdf: vi.fn(),
 }));
 
-jest.mock('@/lib/office/md/storage', () => {
-  const actual = jest.requireActual('@/lib/office/md/storage');
-  return { ...actual, loadNotes: jest.fn(actual.loadNotes) };
+vi.mock('@/lib/office/md/storage', async () => {
+  const actual =
+    await vi.importActual<typeof import('@/lib/office/md/storage')>('@/lib/office/md/storage');
+  return { ...actual, loadNotes: vi.fn(actual.loadNotes) };
 });
 
 describe('MarkdownApp', () => {
@@ -40,13 +42,13 @@ describe('MarkdownApp', () => {
     mockView = null;
   });
 
-  afterEach(() => {
+  afterEach(async () => {
     const real =
-      jest.requireActual<typeof import('@/lib/office/md/storage')>('@/lib/office/md/storage');
-    (storage.loadNotes as jest.Mock).mockImplementation(real.loadNotes);
+      await vi.importActual<typeof import('@/lib/office/md/storage')>('@/lib/office/md/storage');
+    (storage.loadNotes as Mock).mockImplementation(real.loadNotes);
     global.FileReader = originalFileReader;
-    jest.clearAllMocks();
-    jest.restoreAllMocks();
+    vi.clearAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('shows a selected note and vault chrome', async () => {
@@ -118,16 +120,16 @@ describe('MarkdownApp', () => {
   });
 
   it('persists new notes to localStorage after the save delay', async () => {
-    jest.useFakeTimers();
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    vi.useFakeTimers();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     render(<MarkdownApp />);
 
     await user.click(screen.getAllByLabelText('New note')[0]);
-    jest.advanceTimersByTime(500);
+    vi.advanceTimersByTime(500);
 
     const saved = loadNotes();
     expect(saved.some((note) => note.title === 'Untitled')).toBe(true);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('writes editor changes back into the active note', async () => {
@@ -144,7 +146,7 @@ describe('MarkdownApp', () => {
     class FakeFileReader {
       result: string | null = null;
       onload: (() => void) | null = null;
-      readAsText = jest.fn(() => {
+      readAsText = vi.fn(() => {
         this.result = '# Imported';
         this.onload?.();
       });
@@ -165,7 +167,7 @@ describe('MarkdownApp', () => {
 
   it('deletes the active note after confirmation', async () => {
     const user = userEvent.setup();
-    const confirmSpy = jest.spyOn(window, 'confirm').mockReturnValue(true);
+    const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true);
     render(<MarkdownApp />);
 
     const title = document.querySelector('header h1')!.textContent;
@@ -177,7 +179,7 @@ describe('MarkdownApp', () => {
 
   it('keeps the note when deletion is cancelled', async () => {
     const user = userEvent.setup();
-    jest.spyOn(window, 'confirm').mockReturnValue(false);
+    vi.spyOn(window, 'confirm').mockReturnValue(false);
     render(<MarkdownApp />);
 
     const title = document.querySelector('header h1')!.textContent;
@@ -200,7 +202,7 @@ describe('MarkdownApp', () => {
       ]),
     );
     const user = userEvent.setup();
-    jest.spyOn(window, 'confirm').mockReturnValue(true);
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
     render(<MarkdownApp />);
 
     await user.click(screen.getByLabelText('Delete note'));
@@ -315,7 +317,7 @@ describe('MarkdownApp', () => {
   });
 
   it('renders the empty vault state and ignores edits without a note', () => {
-    (storage.loadNotes as jest.Mock).mockReturnValue([]);
+    (storage.loadNotes as Mock).mockReturnValue([]);
     render(<MarkdownApp />);
 
     expect(screen.getByRole('heading', { name: 'Empty vault' })).toBeInTheDocument();
@@ -328,7 +330,7 @@ describe('MarkdownApp', () => {
   });
 
   it('creates the first note from the empty vault state', async () => {
-    (storage.loadNotes as jest.Mock).mockReturnValue([]);
+    (storage.loadNotes as Mock).mockReturnValue([]);
     const user = userEvent.setup();
     render(<MarkdownApp />);
 

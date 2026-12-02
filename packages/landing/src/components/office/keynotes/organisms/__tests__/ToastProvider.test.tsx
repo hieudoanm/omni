@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ToastProvider, useToast } from '@/components/office/keynotes/organisms/ToastProvider';
+import { vi } from 'vitest';
 
 const Consumer: React.FC = () => {
   const { toasts, addToast, removeToast } = useToast();
@@ -34,11 +35,11 @@ const ConsumerError: React.FC = () => {
 };
 
 beforeEach(() => {
-  jest.useFakeTimers();
+  vi.useFakeTimers();
 });
 
 afterEach(() => {
-  jest.useRealTimers();
+  vi.useRealTimers();
 });
 
 describe('ToastProvider', () => {
@@ -107,7 +108,7 @@ describe('ToastProvider', () => {
     fireEvent.click(screen.getByText('addInfo'));
     expect(screen.getByTestId('count')).toHaveTextContent('1');
     act(() => {
-      jest.advanceTimersByTime(3000);
+      vi.advanceTimersByTime(3000);
     });
     expect(screen.getByTestId('count')).toHaveTextContent('0');
   });
@@ -134,7 +135,7 @@ describe('ToastProvider', () => {
     fireEvent.click(screen.getByText('addSuccess'));
     expect(screen.getByTestId('count')).toHaveTextContent('2');
     act(() => {
-      jest.advanceTimersByTime(3000);
+      vi.advanceTimersByTime(3000);
     });
     expect(screen.getByTestId('count')).toHaveTextContent('0');
   });

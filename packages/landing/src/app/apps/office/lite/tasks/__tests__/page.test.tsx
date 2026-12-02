@@ -1,41 +1,42 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { FC } from 'react';
 
-const mockUseAuth = jest.fn();
-const mockUseData = jest.fn();
+const mockUseAuth = vi.fn();
+const mockUseData = vi.fn();
 
-jest.mock('@/components/office/tasks/Providers', () => ({
+vi.mock('@/components/office/tasks/Providers', () => ({
   TasksProviders: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
-jest.mock('@/lib/office/tasks/auth', () => ({
+vi.mock('@/lib/office/tasks/auth', () => ({
   useAuth: () => mockUseAuth(),
 }));
-jest.mock('@/lib/office/tasks/data-provider', () => ({
+vi.mock('@/lib/office/tasks/data-provider', () => ({
   useData: () => mockUseData(),
 }));
-jest.mock('@/components/office/tasks/molecules/TaskEmptyState', () => ({
+vi.mock('@/components/office/tasks/molecules/TaskEmptyState', () => ({
   TaskEmptyState: () => <div>Empty tasks</div>,
 }));
-jest.mock('@/components/office/tasks/molecules/TaskSignInState', () => ({
+vi.mock('@/components/office/tasks/molecules/TaskSignInState', () => ({
   TaskSignInState: ({ onSignIn }: { onSignIn: () => void }) => (
     <button onClick={onSignIn}>Sign in</button>
   ),
 }));
 
 import LiteTasksPage from '@/app/apps/office/lite/tasks/page';
+import { vi } from 'vitest';
 
 const user = { id: 'mem-1', name: 'Alice', email: 'a@x.io', avatar: 'A' };
 
 describe('LiteTasksPage', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
-    mockUseAuth.mockReturnValue({ currentUser: user, switchMember: jest.fn() });
+    vi.clearAllMocks();
+    mockUseAuth.mockReturnValue({ currentUser: user, switchMember: vi.fn() });
     mockUseData.mockReturnValue({
       members: [user],
       tasks: [],
-      addTask: jest.fn(),
-      toggleTask: jest.fn(),
-      deleteTask: jest.fn(),
+      addTask: vi.fn(),
+      toggleTask: vi.fn(),
+      deleteTask: vi.fn(),
       isLoading: false,
     });
   });
@@ -44,9 +45,9 @@ describe('LiteTasksPage', () => {
     mockUseData.mockReturnValue({
       members: [user],
       tasks: [],
-      addTask: jest.fn(),
-      toggleTask: jest.fn(),
-      deleteTask: jest.fn(),
+      addTask: vi.fn(),
+      toggleTask: vi.fn(),
+      deleteTask: vi.fn(),
       isLoading: true,
     });
     render(<LiteTasksPage />);
@@ -58,14 +59,14 @@ describe('LiteTasksPage', () => {
   it('shows the sign-in state when signed out', () => {
     mockUseAuth.mockReturnValue({
       currentUser: null,
-      switchMember: jest.fn(),
+      switchMember: vi.fn(),
     });
     render(<LiteTasksPage />);
     expect(screen.getByText('Sign in')).toBeInTheDocument();
   });
 
   it('signs in as the first member', () => {
-    const switchMember = jest.fn();
+    const switchMember = vi.fn();
     mockUseAuth.mockReturnValue({ currentUser: null, switchMember });
     render(<LiteTasksPage />);
     fireEvent.click(screen.getByText('Sign in'));
@@ -73,14 +74,14 @@ describe('LiteTasksPage', () => {
   });
 
   it('does nothing on sign in when there are no members', () => {
-    const switchMember = jest.fn();
+    const switchMember = vi.fn();
     mockUseAuth.mockReturnValue({ currentUser: null, switchMember });
     mockUseData.mockReturnValue({
       members: [],
       tasks: [],
-      addTask: jest.fn(),
-      toggleTask: jest.fn(),
-      deleteTask: jest.fn(),
+      addTask: vi.fn(),
+      toggleTask: vi.fn(),
+      deleteTask: vi.fn(),
       isLoading: false,
     });
     render(<LiteTasksPage />);
@@ -95,13 +96,13 @@ describe('LiteTasksPage', () => {
   });
 
   it('adds a task on button click', async () => {
-    const addTask = jest.fn().mockResolvedValue(undefined);
+    const addTask = vi.fn().mockResolvedValue(undefined);
     mockUseData.mockReturnValue({
       members: [user],
       tasks: [],
       addTask,
-      toggleTask: jest.fn(),
-      deleteTask: jest.fn(),
+      toggleTask: vi.fn(),
+      deleteTask: vi.fn(),
       isLoading: false,
     });
     render(<LiteTasksPage />);
@@ -113,13 +114,13 @@ describe('LiteTasksPage', () => {
   });
 
   it('adds a task on Enter key', async () => {
-    const addTask = jest.fn().mockResolvedValue(undefined);
+    const addTask = vi.fn().mockResolvedValue(undefined);
     mockUseData.mockReturnValue({
       members: [user],
       tasks: [],
       addTask,
-      toggleTask: jest.fn(),
-      deleteTask: jest.fn(),
+      toggleTask: vi.fn(),
+      deleteTask: vi.fn(),
       isLoading: false,
     });
     render(<LiteTasksPage />);
@@ -131,8 +132,8 @@ describe('LiteTasksPage', () => {
   });
 
   it('toggles and deletes tasks', async () => {
-    const toggleTask = jest.fn().mockResolvedValue(undefined);
-    const deleteTask = jest.fn().mockResolvedValue(undefined);
+    const toggleTask = vi.fn().mockResolvedValue(undefined);
+    const deleteTask = vi.fn().mockResolvedValue(undefined);
     mockUseData.mockReturnValue({
       members: [user],
       tasks: [
@@ -145,7 +146,7 @@ describe('LiteTasksPage', () => {
           updatedAt: 1,
         },
       ],
-      addTask: jest.fn(),
+      addTask: vi.fn(),
       toggleTask,
       deleteTask,
       isLoading: false,
@@ -186,9 +187,9 @@ describe('LiteTasksPage', () => {
           updatedAt: 2,
         },
       ],
-      addTask: jest.fn(),
-      toggleTask: jest.fn(),
-      deleteTask: jest.fn(),
+      addTask: vi.fn(),
+      toggleTask: vi.fn(),
+      deleteTask: vi.fn(),
       isLoading: false,
     });
     render(<LiteTasksPage />);
@@ -218,9 +219,9 @@ describe('LiteTasksPage', () => {
           updatedAt: 1,
         },
       ],
-      addTask: jest.fn(),
-      toggleTask: jest.fn(),
-      deleteTask: jest.fn(),
+      addTask: vi.fn(),
+      toggleTask: vi.fn(),
+      deleteTask: vi.fn(),
       isLoading: false,
     });
     render(<LiteTasksPage />);
@@ -230,13 +231,13 @@ describe('LiteTasksPage', () => {
   });
 
   it('ignores an empty new task on Enter', async () => {
-    const addTask = jest.fn().mockResolvedValue(undefined);
+    const addTask = vi.fn().mockResolvedValue(undefined);
     mockUseData.mockReturnValue({
       members: [user],
       tasks: [],
       addTask,
-      toggleTask: jest.fn(),
-      deleteTask: jest.fn(),
+      toggleTask: vi.fn(),
+      deleteTask: vi.fn(),
       isLoading: false,
     });
     render(<LiteTasksPage />);

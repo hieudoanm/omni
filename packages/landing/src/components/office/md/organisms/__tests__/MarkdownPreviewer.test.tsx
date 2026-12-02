@@ -1,10 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { MarkdownPreviewer } from '@/components/office/md/organisms/MarkdownPreviewer';
+import { vi } from 'vitest';
 
-jest.mock('@/lib/office/md/typoglycemia', () => ({
-  scrambleNodes: jest.fn(),
-  applyCaseNodes: jest.fn(),
+vi.mock('@/lib/office/md/typoglycemia', () => ({
+  scrambleNodes: vi.fn(),
+  applyCaseNodes: vi.fn(),
 }));
 
 const renderPreviewer = (overrides = {}) => {
@@ -52,7 +53,7 @@ describe('MarkdownPreviewer', () => {
 
   it('shows the typoglycemia toggle when onToggleScramble is provided', () => {
     renderPreviewer({
-      onToggleScramble: jest.fn(),
+      onToggleScramble: vi.fn(),
       scramble: false,
     });
     expect(screen.getByRole('button', { name: 'Enable typoglycemia' })).toBeInTheDocument();
@@ -64,7 +65,7 @@ describe('MarkdownPreviewer', () => {
   });
 
   it('calls onToggleScramble when the toggle is clicked', () => {
-    const onToggleScramble = jest.fn();
+    const onToggleScramble = vi.fn();
     renderPreviewer({ onToggleScramble, scramble: false });
     fireEvent.click(screen.getByRole('button', { name: 'Enable typoglycemia' }));
     expect(onToggleScramble).toHaveBeenCalledTimes(1);
@@ -72,7 +73,7 @@ describe('MarkdownPreviewer', () => {
 
   it('shows "Disable typoglycemia" label when scramble is active', () => {
     renderPreviewer({
-      onToggleScramble: jest.fn(),
+      onToggleScramble: vi.fn(),
       scramble: true,
     });
     expect(screen.getByRole('button', { name: 'Disable typoglycemia' })).toBeInTheDocument();
@@ -80,7 +81,7 @@ describe('MarkdownPreviewer', () => {
 
   it('applies active style when scramble is enabled', () => {
     renderPreviewer({
-      onToggleScramble: jest.fn(),
+      onToggleScramble: vi.fn(),
       scramble: true,
     });
     const btn = screen.getByRole('button', { name: 'Disable typoglycemia' });

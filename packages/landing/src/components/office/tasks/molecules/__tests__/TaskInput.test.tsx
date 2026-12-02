@@ -1,9 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import TaskInput from '@/components/office/tasks/molecules/TaskInput';
+import { vi } from 'vitest';
 
 describe('TaskInput', () => {
   it('adds a trimmed task and clears the field', () => {
-    const onAdd = jest.fn();
+    const onAdd = vi.fn();
     render(<TaskInput onAdd={onAdd} />);
     const input = screen.getByPlaceholderText('Add a task...');
     fireEvent.change(input, { target: { value: '  Buy milk  ' } });
@@ -13,7 +14,7 @@ describe('TaskInput', () => {
   });
 
   it('submits on Enter', () => {
-    const onAdd = jest.fn();
+    const onAdd = vi.fn();
     render(<TaskInput onAdd={onAdd} />);
     const input = screen.getByPlaceholderText('Add a task...');
     fireEvent.change(input, { target: { value: 'Refactor' } });
@@ -22,7 +23,7 @@ describe('TaskInput', () => {
   });
 
   it('ignores whitespace-only input', () => {
-    const onAdd = jest.fn();
+    const onAdd = vi.fn();
     render(<TaskInput onAdd={onAdd} />);
     const input = screen.getByPlaceholderText('Add a task...');
     fireEvent.change(input, { target: { value: '   ' } });

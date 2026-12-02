@@ -1,6 +1,7 @@
 import type { Board, Task } from '@/lib/office/tasks/types';
+import { vi } from 'vitest';
 
-jest.mock('idb', () => {
+vi.mock('idb', () => {
   const stores = new Map<string, Map<string, unknown>>();
   const storeNames = new Set<string>([
     'boards',
@@ -43,7 +44,7 @@ jest.mock('idb', () => {
   };
 
   return {
-    openDB: jest.fn(
+    openDB: vi.fn(
       (
         _name: string,
         _version: number,
@@ -58,7 +59,7 @@ jest.mock('idb', () => {
 
 const loadDB = async () => {
   process.env.NEXT_PUBLIC_MOCK_DELAY = '0';
-  jest.resetModules();
+  vi.resetModules();
   return (await import('@/lib/office/tasks/db')).db;
 };
 

@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import Cell from '@/components/office/csv/atoms/Cell';
+import { vi } from 'vitest';
 
 describe('Cell', () => {
   const baseProps = {
@@ -13,16 +14,16 @@ describe('Cell', () => {
     height: 28,
     cellRow: 0,
     cellCol: 0,
-    onSelect: jest.fn(),
-    onStartEdit: jest.fn(),
-    onChange: jest.fn(),
-    onCommit: jest.fn(),
-    onKeyDown: jest.fn(),
-    onPointerDown: jest.fn(),
+    onSelect: vi.fn(),
+    onStartEdit: vi.fn(),
+    onChange: vi.fn(),
+    onCommit: vi.fn(),
+    onKeyDown: vi.fn(),
+    onPointerDown: vi.fn(),
   };
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('renders the value in a gridcell', () => {
@@ -88,7 +89,7 @@ describe('Cell', () => {
   });
 
   it('renders the fill handle and reports its pointer down', () => {
-    const onFillHandlePointerDown = jest.fn();
+    const onFillHandlePointerDown = vi.fn();
     render(
       <Cell {...baseProps} showFillHandle onFillHandlePointerDown={onFillHandlePointerDown} />,
     );

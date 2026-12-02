@@ -1,10 +1,11 @@
-jest.mock('next/font/google', () => ({
+vi.mock('next/font/google', () => ({
   Inter: () => ({ variable: '--font-sans' }),
   JetBrains_Mono: () => ({ variable: '--font-mono' }),
   Lora: () => ({ variable: '--font-serif' }),
 }));
 
 import { sans, mono, serif } from '../fonts';
+import { vi } from 'vitest';
 
 describe('fonts', () => {
   it('exports sans font with variable', () => {

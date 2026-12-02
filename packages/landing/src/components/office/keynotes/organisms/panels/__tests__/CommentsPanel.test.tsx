@@ -26,18 +26,19 @@ import type {
   DeckSection,
   ObjectAnimation,
 } from '@/types/keynotes/deck';
+import { vi } from 'vitest';
 
-const mockUpdateObject = jest.fn();
-const mockSetDeckSize = jest.fn();
-const mockSetObjectAnimation = jest.fn();
-const mockMutate = jest.fn();
-const mockAddComment = jest.fn();
-const mockAddCommentReply = jest.fn();
-const mockToggleCommentResolved = jest.fn();
-const mockDeleteComment = jest.fn();
-const mockAddQuestion = jest.fn();
-const mockUpvoteQuestion = jest.fn();
-const mockMarkQuestionAnswered = jest.fn();
+const mockUpdateObject = vi.fn();
+const mockSetDeckSize = vi.fn();
+const mockSetObjectAnimation = vi.fn();
+const mockMutate = vi.fn();
+const mockAddComment = vi.fn();
+const mockAddCommentReply = vi.fn();
+const mockToggleCommentResolved = vi.fn();
+const mockDeleteComment = vi.fn();
+const mockAddQuestion = vi.fn();
+const mockUpvoteQuestion = vi.fn();
+const mockMarkQuestionAnswered = vi.fn();
 
 const defaultDeck: Deck = newDeck({ id: 'deck-1', width: 1800, height: 1013 });
 
@@ -80,7 +81,7 @@ const mockState: MockState = {
   questions: [],
 };
 
-jest.mock('@/components/office/keynotes/organisms/DeckProvider', () => ({
+vi.mock('@/components/office/keynotes/organisms/DeckProvider', () => ({
   useDeck: () => ({
     activeSlide: mockState.activeSlide,
     currentDeck: mockState.currentDeck,
@@ -102,7 +103,7 @@ jest.mock('@/components/office/keynotes/organisms/DeckProvider', () => ({
   }),
 }));
 
-jest.mock('@/components/office/keynotes/organisms/panels/SlideThumb', () => ({
+vi.mock('@/components/office/keynotes/organisms/panels/SlideThumb', () => ({
   SlideThumb: (p: { slideId: string; onSelect: (id: string) => void }) => (
     <div data-testid={`thumb-${p.slideId}`}>
       <button onClick={() => p.onSelect(p.slideId)}>select</button>
@@ -110,20 +111,20 @@ jest.mock('@/components/office/keynotes/organisms/panels/SlideThumb', () => ({
   ),
 }));
 
-jest.mock('@/components/office/keynotes/organisms/panels/animations/AnimationOrderList', () => ({
+vi.mock('@/components/office/keynotes/organisms/panels/animations/AnimationOrderList', () => ({
   AnimationOrderList: () => <div data-testid='anim-order' />,
 }));
 
-jest.mock('@/components/office/keynotes/organisms/panels/animations/AnimationPreview', () => ({
+vi.mock('@/components/office/keynotes/organisms/panels/animations/AnimationPreview', () => ({
   AnimationPreview: () => <div data-testid='anim-preview' />,
 }));
 
-jest.mock('@/lib/office/keynotes/highlight', () => ({
+vi.mock('@/lib/office/keynotes/highlight', () => ({
   CODE_LANGUAGES: ['javascript', 'typescript', 'python'],
 }));
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   mockState.activeSlide = null;
   mockState.currentDeck = null;
   mockState.selectedObjectIds = [];

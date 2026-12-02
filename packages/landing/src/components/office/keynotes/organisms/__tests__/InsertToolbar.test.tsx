@@ -7,9 +7,10 @@ import { themeById } from '@/data/office/keynotes/themes';
 import { __resetIdbMock } from '@/lib/office/keynotes/__mocks__/idb';
 import { useEffect } from 'react';
 import { captureScreen } from '@/lib/office/keynotes/capture';
+import { vi, type Mock } from 'vitest';
 
-jest.mock('@/lib/office/keynotes/capture', () => ({
-  captureScreen: jest.fn(),
+vi.mock('@/lib/office/keynotes/capture', () => ({
+  captureScreen: vi.fn(),
 }));
 
 const resetDB = __resetIdbMock;
@@ -132,33 +133,33 @@ describe('InsertToolbar', () => {
   });
 
   it('insertMedia prompts for URL and adds media', async () => {
-    (window.prompt as jest.Mock).mockReturnValue('https://example.com/video.mp4');
+    (window.prompt as Mock).mockReturnValue('https://example.com/video.mp4');
     await renderToolbar();
     fireEvent.click(screen.getByLabelText('Media'));
     expect(window.prompt).toHaveBeenCalled();
   });
 
   it('insertMedia cancels when prompt returns null', async () => {
-    (window.prompt as jest.Mock).mockReturnValue(null);
+    (window.prompt as Mock).mockReturnValue(null);
     await renderToolbar();
     fireEvent.click(screen.getByLabelText('Media'));
   });
 
   it('insertEmbed prompts for URL and adds embed', async () => {
-    (window.prompt as jest.Mock).mockReturnValue('https://youtube.com/123');
+    (window.prompt as Mock).mockReturnValue('https://youtube.com/123');
     await renderToolbar();
     fireEvent.click(screen.getByLabelText('Embed'));
     expect(window.prompt).toHaveBeenCalled();
   });
 
   it('insertEmbed cancels when prompt returns null', async () => {
-    (window.prompt as jest.Mock).mockReturnValue(null);
+    (window.prompt as Mock).mockReturnValue(null);
     await renderToolbar();
     fireEvent.click(screen.getByLabelText('Embed'));
   });
 
   it('insertImage from URL prompts and adds image', async () => {
-    (window.prompt as jest.Mock).mockReturnValue('https://example.com/img.png');
+    (window.prompt as Mock).mockReturnValue('https://example.com/img.png');
     await renderToolbar();
     const imageBtn = screen.getByText('Image').closest('button')!;
     fireEvent.click(imageBtn);
@@ -167,7 +168,7 @@ describe('InsertToolbar', () => {
   });
 
   it('insertImage from URL cancels when prompt returns null', async () => {
-    (window.prompt as jest.Mock).mockReturnValue(null);
+    (window.prompt as Mock).mockReturnValue(null);
     await renderToolbar();
     const imageBtn = screen.getByText('Image').closest('button')!;
     fireEvent.click(imageBtn);
@@ -175,21 +176,21 @@ describe('InsertToolbar', () => {
   });
 
   it('screenshot calls captureScreen and adds image on success', async () => {
-    (captureScreen as jest.Mock).mockResolvedValue('data:image/png;base64,abc');
+    (captureScreen as Mock).mockResolvedValue('data:image/png;base64,abc');
     await renderToolbar();
     fireEvent.click(screen.getByLabelText('Screenshot'));
     await waitFor(() => expect(captureScreen).toHaveBeenCalled());
   });
 
   it('screenshot alerts when captureScreen returns null', async () => {
-    (captureScreen as jest.Mock).mockResolvedValue(null);
+    (captureScreen as Mock).mockResolvedValue(null);
     await renderToolbar();
     fireEvent.click(screen.getByLabelText('Screenshot'));
     await waitFor(() => expect(window.alert).toHaveBeenCalled());
   });
 
   it('toggles drawing mode', async () => {
-    const onToggle = jest.fn();
+    const onToggle = vi.fn();
     await renderToolbar({ onToggleDrawing: onToggle });
     fireEvent.click(screen.getByLabelText('Draw'));
     expect(onToggle).toHaveBeenCalled();
