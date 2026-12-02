@@ -170,6 +170,7 @@ export const DeckProvider = ({ children }: { children: ReactNode }) => {
   const [settings, setSettings] = useState<AppSettings | null>(null);
 
   const deckRef = useRef<Deck | null>(null);
+  const mountedRef = useRef(true);
   const [questions, setQuestions] = useState<QaQuestion[]>([]);
   const peerRef = useRef<Peer | null>(null);
   const channelRef = useRef<BroadcastChannel | null>(null);
@@ -194,6 +195,7 @@ export const DeckProvider = ({ children }: { children: ReactNode }) => {
   const reloadDecks = useCallback(async () => {
     setLoadingDecks(true);
     const all = await db.decks.getAll();
+    if (!mountedRef.current) return;
     setDecks(all.map(toSummary).sort((a, b) => b.updatedAt - a.updatedAt));
     setLoadingDecks(false);
   }, []);
@@ -201,6 +203,7 @@ export const DeckProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     reloadDecks();
     db.settings.get().then((s) => {
+      if (!mountedRef.current) return;
       setSettings(
         s ?? {
           id: 'app',
@@ -212,6 +215,13 @@ export const DeckProvider = ({ children }: { children: ReactNode }) => {
       );
     });
   }, [reloadDecks]);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const persist = useCallback(async (deck: Deck) => {
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
@@ -244,7 +254,12 @@ export const DeckProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (!currentDeck) return;
-    db.versions.getAll(currentDeck.id).then(setSnapshots);
+    db.versions
+      .getAll(currentDeck.id)
+      .then((s) => {
+        if (mountedRef.current) setSnapshots(s);
+      })
+      .catch(() => {});
   }, [currentDeck]);
 
   // Realtime (mock via BroadcastChannel)
@@ -357,7 +372,7 @@ export const DeckProvider = ({ children }: { children: ReactNode }) => {
 
   const openDeck = useCallback(async (id: string) => {
     const deck = await db.decks.get(id);
-    if (!deck) return;
+    if (!deck || !mountedRef.current) return;
     setCurrentDeck(cloneDeck(deck));
     setUndoStack([]);
     setRedoStack([]);
@@ -378,6 +393,7 @@ export const DeckProvider = ({ children }: { children: ReactNode }) => {
     if (!deckRef.current) return;
     const deck = { ...deckRef.current, updatedAt: Date.now() };
     await db.decks.put(deck);
+    if (!mountedRef.current) return;
     setCurrentDeck(deck);
     setDecks((all) => {
       const rest = all.filter((d) => d.id !== deck.id);
@@ -937,7 +953,7 @@ export const DeckProvider = ({ children }: { children: ReactNode }) => {
         createdAt: Date.now(),
       };
       await db.versions.put(snapshot);
-      setSnapshots((s) => [snapshot, ...s]);
+      if (mountedRef.current) setSnapshots((s) => [snapshot, ...s]);
     },
     [currentDeck, snapshots.length],
   );
@@ -946,7 +962,7 @@ export const DeckProvider = ({ children }: { children: ReactNode }) => {
     async (snapshotId: string) => {
       const all = await db.versions.getAll(currentDeck?.id ?? '');
       const snapshot = all.find((v) => v.id === snapshotId);
-      if (!snapshot) return;
+      if (!snapshot || !mountedRef.current) return;
       setCurrentDeck(cloneDeck(snapshot.deck));
       setUndoStack([]);
       setRedoStack([]);
@@ -958,7 +974,7 @@ export const DeckProvider = ({ children }: { children: ReactNode }) => {
 
   const deleteSnapshot = useCallback(async (id: string) => {
     await db.versions.delete(id);
-    setSnapshots((s) => s.filter((v) => v.id !== id));
+    if (mountedRef.current) setSnapshots((s) => s.filter((v) => v.id !== id));
   }, []);
 
   const addQuestion = useCallback(
