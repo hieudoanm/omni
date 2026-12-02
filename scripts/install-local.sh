@@ -3,21 +3,19 @@
 # Build Omni from source and install it locally.
 #
 # What gets built/installed depends on the toolchains available:
-#   - CLI       -> make build in packages/cli (Rust), binary -> $INSTALL_DIR/omni
-#   - Android   -> ./gradlew assembleDebug, APK copied to $DOWNLOAD_DIR
-#   - Web       -> pnpm build in packages/landing, prints the static export path
+#   - CLI -> make build in crates/omni-cli (Rust), binary -> $INSTALL_DIR/omni
+#   - Web -> pnpm build in packages/landing, prints the static export path
 #
 # Usage:
-#   ./scripts/install-local.sh [--cli] [--android] [--web]
+#   ./scripts/install-local.sh [--cli] [--web]
 #
 # With no flags every component whose toolchain is present is built.
-# Env: INSTALL_DIR (default ~/.local/bin), DOWNLOAD_DIR (default ~/Downloads),
+# Env: INSTALL_DIR (default ~/.local/bin).
 #
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/bin}"
-DOWNLOAD_DIR="${DOWNLOAD_DIR:-$HOME/Downloads}"
 
 # --- logging ---------------------------------------------------------------
 if [[ -t 1 ]]; then
@@ -44,31 +42,18 @@ log() {
 
 err() { log error "$@" >&2; }
 
-# --- platform detection ----------------------------------------------------
-OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
-
-have_cargo()  { command -v cargo  >/dev/null 2>&1; }
-have_pnpm()   { command -v pnpm   >/dev/null 2>&1; }
-have_java()   { command -v java   >/dev/null 2>&1; }
-have_gradlew(){ [[ -x "$ROOT/packages/mobile/android/gradlew" ]]; }
-have_android_sdk() {
-  [[ -n "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}" ]] && return 0
-  [[ -f "$ROOT/packages/mobile/android/local.properties" ]] && return 0
-  [[ -d "$HOME/Library/Android/sdk" || -d "/opt/android-sdk" || -d "/usr/lib/android-sdk" ]]
-}
+have_cargo() { command -v cargo >/dev/null 2>&1; }
+have_pnpm()  { command -v pnpm  >/dev/null 2>&1; }
 
 want_cli=true
-want_android=true
 want_web=true
 
 if [[ $# -gt 0 ]]; then
-  want_cli=false; want_android=false
-  want_web=false
+  want_cli=false; want_web=false
   for arg in "$@"; do
     case "$arg" in
-      --cli)     want_cli=true ;;
-      --android) want_android=true ;;
-      --web)     want_web=true ;;
+      --cli) want_cli=true ;;
+      --web) want_web=true ;;
       -h|--help)
         awk 'NR>1 && /^#/{print; next} NR>1{exit}' "$0"
         exit 0
@@ -81,28 +66,13 @@ fi
 install_cli() {
   have_cargo || { log warn "cli: skipped (cargo not found)"; return; }
   log info "cli: building"
-  make -C "$ROOT/packages/cli" build
+  make -C "$ROOT/crates/omni-cli" build
   mkdir -p "$INSTALL_DIR"
-  cp "$ROOT/packages/cli/bin/omni" "$INSTALL_DIR/omni"
+  cp "$ROOT/crates/omni-cli/bin/omni" "$INSTALL_DIR/omni"
   chmod +x "$INSTALL_DIR/omni"
   log ok "CLI installed to $INSTALL_DIR/omni"
   if [[ ":$PATH:" != *":$INSTALL_DIR:"* ]]; then
     log warn "Add it to your PATH: export PATH=\"$INSTALL_DIR:\$PATH\""
-  fi
-}
-
-install_android() {
-  have_java || { log warn "android: skipped (java not found)"; return; }
-  have_gradlew || { log warn "android: skipped (no gradlew)"; return; }
-  have_android_sdk || { log warn "android: skipped (no Android SDK — set ANDROID_HOME)"; return; }
-  log info "android: building debug APK"
-  "$ROOT/packages/mobile/android/gradlew" -p "$ROOT/packages/mobile/android" assembleDebug
-  local apk="$ROOT/packages/mobile/android/app/build/outputs/apk/debug/app-debug.apk"
-  if [[ -f "$apk" ]]; then
-    mkdir -p "$DOWNLOAD_DIR"
-    cp "$apk" "$DOWNLOAD_DIR/app-debug.apk"
-    log ok "APK copied to $DOWNLOAD_DIR/app-debug.apk"
-    command -v adb >/dev/null 2>&1 && log step "Install with: adb install $DOWNLOAD_DIR/app-debug.apk"
   fi
 }
 
@@ -115,8 +85,7 @@ install_web() {
 
 log info "Building Omni from source ($ROOT)"
 
-if $want_cli;     then install_cli; fi
-if $want_android; then install_android; fi
-if $want_web;     then install_web; fi
+if $want_cli; then install_cli; fi
+if $want_web; then install_web; fi
 
 log ok "Done."

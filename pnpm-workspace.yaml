@@ -1,11 +1,11 @@
 packages:
   - 'packages/**'
+  - 'crates/*'
 
 minimumReleaseAge: 0
 
 allowBuilds:
   '@parcel/watcher': true
-  '@vscode/vsce-sign': true
 
 overrides:
   'minimatch@^3': '11.0.10'

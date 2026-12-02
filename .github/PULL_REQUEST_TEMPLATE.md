@@ -9,6 +9,6 @@
 ## Checklist
 
 - [ ] Tests added/updated for new behaviour
-- [ ] Documentation updated (`README.md`, `docs/`, or package README)
+- [ ] Documentation updated (`README.md`, `AGENTS.md`, or package README)
 - [ ] `CONTRIBUTING.md` conventions followed
 - [ ] No secrets or credentials committed

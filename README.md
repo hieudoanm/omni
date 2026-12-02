@@ -2,11 +2,11 @@
 
 [![CI](https://github.com/hieudoanm/omni/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/omni/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Topics: `cli`, `rust`, `android`, `ios`, `nfc`
+Topics: `mini-apps`, `web`, `cli`, `rust`
 
-**Native platforms plus extensions and a static web page, one codebase — Android, iOS, CLI, VS Code, and Web.**
+**A collection of mini web apps plus a Rust CLI toolbox — one codebase.**
 
-Omni is a personal toolbox that runs everywhere: a focus blocker and NFC toolkit on Android, an NFC toolkit on iOS, a 33-module CLI with an MCP server, a VS Code theme, and a J.A.R.V.I.S.-style web page deployed to GitHub Pages. All five share a single monorepo, a single CI pipeline, and a single rolling `latest` release.
+Omni is a mini-apps collection: 50+ browser mini-apps (calculators, converters, editors, trivia, utilities…) browsable from a J.A.R.V.I.S.-style app store, plus dependency-free static mini-apps under `/mini-apps/` — all deployed to GitHub Pages. Alongside it sits a Rust CLI (`omni`) with casino games, terminal mini-games, and Telegram bot tools. Both live in a single monorepo with a single CI pipeline and a single rolling `latest` release.
 
 **Live demo:** <https://hieudoanm.github.io/omni/>
 
@@ -16,15 +16,9 @@ Omni is a personal toolbox that runs everywhere: a focus blocker and NFC toolkit
 
 - [omni](#omni)
   - [Table of Contents](#table-of-contents)
-  - [The Problem](#the-problem)
-  - [The Solution](#the-solution)
   - [Features](#features)
-    - [Android (`packages/mobile/android`)](#android-packagesmobileandroid)
-    - [iOS (`packages/mobile/ios`)](#ios-packagesmobileios)
-    - [CLI (`packages/cli`)](#cli-packagescli)
-    - [CLI — Go reference (`packages/cli.go`)](#cli--go-reference-packagescligo)
+    - [CLI (`crates/omni-cli`)](#cli-cratesomni-cli)
     - [Web (`packages/landing`)](#web-packageslanding)
-  - [Key Benefits](#key-benefits)
   - [Get Started](#get-started)
     - [Prerequisites](#prerequisites)
     - [Run locally](#run-locally)
@@ -32,114 +26,37 @@ Omni is a personal toolbox that runs everywhere: a focus blocker and NFC toolkit
   - [CI Pipeline](#ci-pipeline)
   - [Install CLI](#install-cli)
   - [Project Structure](#project-structure)
-  - [Technical Reference](#technical-reference)
+  - [Contributing](#contributing)
   - [License](#license)
-
-## The Problem
-
-Personal tools are usually scattered across separate repos, each with its own build, release, and CI. You end up maintaining four pipelines, four versioning schemes, and four install paths for tools that conceptually belong together.
-
-Meanwhile, most "cross-platform" approaches mean Electron or a web wrapper — slow, heavy, and non-native. Native tooling per platform (Kotlin/Jetpack Compose, Swift/SwiftUI, Go) is better for performance, battery, and platform integration, but it fragments the codebase.
-
-## The Solution
-
-Omni keeps each platform **native** while unifying the rest:
-
-| Platform | Language   | UI Framework       | Package                      |
-| -------- | ---------- | ------------------ | ---------------------------- |
-| Android  | Kotlin     | Jetpack Compose    | `packages/mobile/android`    |
-| iOS      | Swift      | SwiftUI            | `packages/mobile/ios`        |
-| CLI      | Rust       | clap               | `packages/cli`               |
-| CLI (Go) | Go         | Bubble Tea / Cobra | `packages/cli.go`            |
-| VS Code  | TypeScript | Theme              | `packages/extensions/vscode` |
-| Web      | TypeScript | Next.js 16 / React | `packages/landing`           |
-
-- **Single monorepo** (pnpm + Turborepo) — one `pnpm install`, one `pnpm lint`, one `pnpm test`, one `pnpm build`.
-- **Single CI** (`.github/workflows/ci.yaml`) — per-platform runners (Ubuntu for Android/CLI), proper toolchains, artifact uploads. iOS builds locally via `xcodebuild` (not yet in CI).
-- **Single rolling release** — every push to `master` force-updates the `latest` GitHub Release with all platform artifacts.
-- **Single install script** — `curl -fsSL https://raw.githubusercontent.com/hieudoanm/omni/master/packages/cli.go/scripts/install.sh | bash` gets the right binary for your OS/arch.
-
-No Electron. No shared UI layer. Just native apps and a static site that happen to live together.
 
 ## Features
 
-### Android (`packages/mobile/android`)
+### CLI (`crates/omni-cli`)
 
-Two tools in one app:
+Rust implementation of the Omni CLI, built with Cargo + clap — the shipped `omni` binary (release artifacts and CI build from this package).
 
-- **Focus Blocker** — pick apps to block, set a timer, and an accessibility service enforces it. Uses Jetpack Compose, Hilt, Room, DataStore, Robolectric tests.
-- **NFC Toolkit** — scan tags, read NDEF records, view tech list, host-based card emulation (HCE). Foreground dispatch, tag dispatch, ISO-DEP APDU service.
+Commands: `casino` (blackjack, poker, baccarat, slots, coin, dice, roulette — play commands are ratatui TUIs), `games` (anagram, reaction, recall, typerace, wordle), `telegram` (Bot API tools), and `version`.
 
-**Stack:** Kotlin 2.4, Compose BOM 2026.09, Gradle 9.8, KSP, Hilt 2.60, Room 2.8, DataStore 1.3, ktlint 0.50 via Spotless.
-
-### iOS (`packages/mobile/ios`)
-
-The mobile hub plus the NFC Toolkit ported to iPhone:
-
-- **Omni hub** — home screen with app cards, same HUD visual language as Android/web.
-- **NFC Toolkit** — Core NFC tag discovery, NDEF read/write, tag metadata, scan history (SwiftData), settings. Local Orbitron/DM Mono fonts.
-
-Platform limits vs Android: **no Focus Blocker** (iOS has no AccessibilityService-style app blocking) and **no HCE** (iOS cannot emulate NFC cards to external readers). Real tag scans require a physical device; the simulator builds and runs the UI but cannot scan.
-
-**Stack:** Swift 6, SwiftUI, Core NFC, SwiftData, Xcode project (`Omni.xcodeproj`), `xcodebuild` via Makefile, `swiftformat`, Swift Testing.
-
-### CLI (`packages/cli`)
-
-Rust implementation of the Omni CLI, built with Cargo + clap — the shipped `omni` binary (release artifacts and CI build from this package). Ported from the Go reference with the same `--json` flag; an MCP server exposes the remaining modules as tools over stdio (host/network/file/search/pdf/media modules migrated to open-deck and the `harness-omni` agent harness).
-
-**Stack:** Rust (stable), clap derive, serde/serde_json, Makefile targets identical to the Go package.
-
-### CLI — Go reference (`packages/cli.go`)
-
-> Legacy implementation kept for reference — no longer built by CI or shipped in releases.
-
-33 modules + MCP server:
-
-| Category   | Modules                                                                                          |
-| ---------- | ------------------------------------------------------------------------------------------------ |
-| **Calc**   | age, base, bmi, compound, currency, date, loan, percent, tip, unit                               |
-| **Casino** | baccarat, blackjack (play/count/cheatsheet), coin, dice, poker (hand/odds/play), roulette, slots |
-| **Crypto** | hash, uuid                                                                                       |
-| **Dev**    | gh (languages, og), json (jq/fmt), regex, uuid                                                   |
-| **File**   | better (du, ls, tree), encode (base64, url), hash, mime, rename, split                           |
-| **Net**    | curl, dns, headers, ip, port, whois                                                              |
-| **OS**     | cpu, disk, load, mem, proc, sys, uptime                                                          |
-| **Text**   | diff, grep, sort, wc                                                                             |
-| **Web**    | fetch, html, youtube (thumbnails, transcript)                                                    |
-| **Write**  | grammar, rewrite, summarize, translate                                                           |
-| **MCP**    | `omni mcp serve` — exposes all modules as MCP tools                                              |
-
-**Stack:** Go 1.27, Cobra, Bubble Tea, Zig for cross-compilation, pdfcpu v0.15 (pinned), vendored Gemini API client. 479 test packages.
+**Stack:** Rust (stable), clap derive, ratatui/crossterm, ureq, serde/serde_json, Makefile targets (`format`/`lint`/`test`/`build`/`build-all`/`install`).
 
 ### Web (`packages/landing`)
 
-Static site deployed to GitHub Pages:
+Mini-apps collection deployed to GitHub Pages:
 
-- Next.js 16 App Router with static export (`output: "export"`), Tailwind CSS 4, Turbopack.
-- J.A.R.V.I.S.-style interface with speech recognition word lists in `public/data/`.
-
-## Key Benefits
-
-- **Native everywhere** — no Electron, no WebView, no compromises on performance or platform feel.
-- **One command to rule them all** — `pnpm lint`, `pnpm test`, `pnpm build` run the correct toolchain per package.
-- **Rolling `latest` release** — `https://github.com/hieudoanm/omni/releases/tag/latest` always has the newest build for every platform.
-- **Install in one line** — the CLI install script detects OS/arch and pulls the matching binary from the `latest` release.
-- **Vendored dependencies** — no external API module (`github.com/hieudoanm/api`); Gemini client copied into `packages/cli.go/src/libs/api/gemini.google.com`.
-- **Pinned stability** — `pdfcpu v0.15.0` (v0.16.x breaks the `pdf` command; upstream issue).
+- **App store** — `/apps` browses 50+ mini-apps grouped into categories (calculator, converter, data-excel, developer, editors, trivia, utilities, …), driven by `src/components/routes/apps/data/apps.csv`.
+- **Static mini-apps** — `public/mini-apps/` holds dependency-free HTML/CSS/JS apps (regex, currency converter, cron builder, lorem ipsum, screen recorder, …) served at `/mini-apps/<name>/` and registered as bookmark rows in the CSV.
+- Next.js 16 App Router with static export (`output: "export"`), Tailwind CSS 4, Turbopack; J.A.R.V.I.S.-style interface with speech recognition word lists in `public/data/`.
 
 ## Get Started
 
 ### Prerequisites
 
-| Tool        | Version                                     |
-| ----------- | ------------------------------------------- |
-| Node.js     | 26 (see `.node-version` / `.nvmrc`)         |
-| pnpm        | 12                                          |
-| JDK         | 25 (Temurin)                                |
-| Android SDK | API 37 (via Android Studio or `sdkmanager`) |
-| Xcode       | 15+ (macOS)                                 |
-| Go          | 1.27                                        |
-| Zig         | 0.13 (for CLI cross-compilation)            |
+| Tool    | Version                                      |
+| ------- | -------------------------------------------- |
+| Node.js | 26 (see `.node-version` / `.nvmrc`)          |
+| pnpm    | 12                                           |
+| Rust    | stable                                       |
+| Zig     | for CLI cross-compilation (`make build-all`) |
 
 ### Run locally
 
@@ -148,25 +65,13 @@ Static site deployed to GitHub Pages:
 git clone https://github.com/hieudoanm/omni.git
 cd omni
 
-# Install Node deps (extensions + web)
+# Install Node deps (web)
 pnpm install
 
-# Android
-cd packages/mobile/android
-ANDROID_HOME=$HOME/Library/Android/sdk ./gradlew assembleDebug
-
-# iOS (requires Xcode)
-cd ../ios
-make build        # simulator build via xcodebuild
-
 # CLI
-cd ../cli
+cd crates/omni-cli
 make build        # native binary at bin/omni
 make build-all    # all 4 platforms at bin/omni-{os}-{arch}
-
-# VS Code theme
-cd ../vscode
-pnpm package      # vsce package → build/*.vsix
 ```
 
 ### Quick test matrix
@@ -177,26 +82,33 @@ pnpm lint         # all workspace packages
 pnpm typecheck    # web
 pnpm test         # all workspace packages
 pnpm build        # all workspace packages
+
+# CLI (Rust)
+cd crates/omni-cli && make all   # format + lint + test + build
 ```
 
 ## CI Pipeline
 
 `.github/workflows/ci.yaml` runs on every push/PR to `master`:
 
-| Job                | Runner          | Steps                                                                                                              |
-| ------------------ | --------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **android**        | `ubuntu-latest` | JDK 25 + Android SDK → `make lint` → `make test` → `make build` → upload `app-debug.apk`                           |
-| **cli**            | `ubuntu-latest` | Go 1.27 + Zig → `make format` → `make lint` → `make test` → `make build` → `make build-all` → upload `omni-*`      |
-| **web**            | `ubuntu-latest` | Node 26 + pnpm → `pnpm install` → `pnpm build` → upload Pages artifact                                             |
-| **release-latest** | `ubuntu-latest` | _on push to master_ → downloads all artifacts → force-updates GitHub Release `latest`; web deploys to GitHub Pages |
+| Job                | Runner          | Steps                                                                                  |
+| ------------------ | --------------- | -------------------------------------------------------------------------------------- |
+| **cli-quality**    | `ubuntu-latest` | Rust → `cargo fmt --check` → `cargo clippy -D warnings` → `cargo test`                 |
+| **cli**            | matrix          | linux/darwin × amd64/arm64 → `make build-all` → upload `omni-*`                        |
+| **landing-build**  | `ubuntu-latest` | Node + pnpm → `pnpm install` → typecheck/lint/test/build → upload Pages artifact       |
+| **release-latest** | `ubuntu-latest` | _on push to master_ → force-updates GitHub Release `latest` with the four CLI binaries |
+| **landing-deploy** | `ubuntu-latest` | _on push to master_ → deploys `packages/landing/out` to GitHub Pages                   |
 
-The `latest` release is the **single source of truth** for downloads. The CLI install script, Dockerfile, and docs all reference `https://github.com/hieudoanm/omni/releases/download/latest/...`.
+The `latest` release is the **single source of truth** for CLI downloads.
 
 ## Install CLI
 
 ```sh
-# One-liner (auto-detects OS/arch, installs to ~/bin)
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/omni/master/packages/cli.go/scripts/install.sh | bash
+# One-liner (auto-detects OS/arch, installs to ~/.local/bin)
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/omni/master/scripts/install.sh | bash
+
+# Or build from source:
+./scripts/install-local.sh          # CLI (+ web build if pnpm is present)
 
 # Or download manually from the latest release:
 # https://github.com/hieudoanm/omni/releases/tag/latest
@@ -207,53 +119,25 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/omni/master/packages/cli.
 ```text
 omni/
 ├── .github/workflows/ci.yaml     # Unified CI
-├── turbo.json                    # Turborepo config (globalEnv for Android SDK)
+├── turbo.json                    # Turborepo config
 ├── pnpm-workspace.yaml           # packages/**
 ├── package.json                  # Root scripts: format, lint, test, build
 ├── packages/
-│   ├── mobile/                   # Mobile apps
-│   │   ├── android/              # Kotlin + Compose (not a pnpm workspace package)
-│   │   │   ├── app/              # Main module
-│   │   │   ├── build.gradle.kts  # Spotless + ktlint 0.50
-│   │   │   ├── Makefile          # format/lint/test/build/clean
-│   │   └── ios/                  # Swift + SwiftUI + Core NFC (not a pnpm workspace package)
-│   │       ├── Omni/             # App sources (Hub, NFC, Theme)
-│   │       ├── OmniTests/        # Swift Testing unit tests
-│   │       ├── Omni.xcodeproj    # Xcode project
-│   │       └── Makefile          # build/test/format/clean
-│   ├── cli/                      # Rust + clap (port of cli.go)
-│   │   ├── src/                  # cli.rs + modules (games, casino, telegram, write, ...)
+│   ├── cli/                      # Rust + clap
+│   │   ├── src/                  # cli.rs + modules (games, casino, telegram)
 │   │   ├── Makefile              # format/lint/test/build/build-all/install/clean
 │   │   └── package.json          # @omni/cli
-│   ├── cli.go/                   # Go + Cobra + Bubble Tea (port reference)
-│   │   ├── src/                  # 33 modules under cmd/
-│   │   ├── scripts/install.sh    # Rolling release downloader
-│   │   ├── docker/Dockerfile     # Alpine + install script
-│   │   ├── Makefile              # format/lint/test/build/build-all/build-darwin/coverage/tidy/install/clean
-│   │   └── package.json          # @omni/cli.go
-│   ├── extensions/               # Editor extensions
-│   │   └── vscode/               # Nothing-inspired VS Code theme
-│   │       ├── themes/           # nothing.json
-│   │       └── package.json      # @omni/vscode
-│   └── landing/                  # Next.js 16 static export → GitHub Pages
-│       ├── src/app/              # App Router pages
+│   └── landing/                  # Next.js 16 mini-apps collection → GitHub Pages
+│       ├── src/app/apps/         # /apps store + (products) mini-app routes
+│       ├── src/components/routes/apps/data/apps.csv  # app/bookmark source of truth
+│       ├── public/mini-apps/     # dependency-free static HTML/CSS/JS mini-apps
 │       └── package.json          # @omni/landing
+├── scripts/
+│   ├── install.sh                # Install CLI from the latest release
+│   └── install-local.sh          # Build from source and install locally
 ├── AGENTS.md                     # Technical reference
 └── LICENSE                       # MIT
 ```
-
-## Technical Reference
-
-See [AGENTS.md](AGENTS.md) for:
-
-- Architecture decisions per package
-- Adding a new CLI module
-- Android Compose/Hilt patterns
-- CI/CD details
-
----
-
-**Omni** — one toolbox, four native homes.
 
 ## Contributing
 
@@ -261,14 +145,6 @@ Each package owns its build, format, lint and test commands via per-package
 Makefiles — root `pnpm` scripts delegate to them. See [`AGENTS.md`](AGENTS.md)
 for per-package conventions and [`CONTRIBUTING.md`](CONTRIBUTING.md) for the
 workflow.
-
-## MCP over HTTP
-
-`omni mcp serve --http 127.0.0.1:8080` also accepts `--http <addr>` (and
-`--token <token>`, or the `MCP_AUTH_TOKEN` environment variable) to serve the
-same MCP surface over streamable HTTP at `http://<addr>/mcp` — the transport
-used by ChatGPT connectors and remote Claude clients. When a token is
-configured, every request must carry `Authorization: Bearer <token>`.
 
 ## License
 

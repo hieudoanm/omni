@@ -1,13 +1,34 @@
-import { FC } from 'react';
+import type { FC } from 'react';
+
+const GITHUB = 'https://github.com/hieudoanm/omni';
 
 export const Footer: FC = () => {
+  const year = new Date().getFullYear();
   return (
-    <footer className='border-base-300 border-t py-12 text-center'>
-      <p className='text-primary mb-3 font-serif text-3xl'>DaisyX</p>
-      <p className='text-base-content/30 text-sm'>
-        © 2026 DaisyX Design System · Built with care · MIT License
-      </p>
+    <footer className='border-base-300 mt-auto border-t'>
+      <div className='mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 sm:flex-row'>
+        <p className='text-base-content/40 font-mono text-xs'>
+          © {year} omni — a mini-apps collection
+        </p>
+        <nav aria-label='Footer' className='flex items-center gap-5'>
+          <a
+            href={GITHUB}
+            target='_blank'
+            rel='noreferrer'
+            className='text-base-content/40 hover:text-primary font-mono text-xs tracking-widest uppercase transition-colors'>
+            GitHub
+          </a>
+          <a
+            href={`${GITHUB}#readme`}
+            target='_blank'
+            rel='noreferrer'
+            className='text-base-content/40 hover:text-primary font-mono text-xs tracking-widest uppercase transition-colors'>
+            README
+          </a>
+        </nav>
+      </div>
     </footer>
   );
 };
+
 Footer.displayName = 'Footer';

@@ -2,23 +2,19 @@
 #
 # Install Omni from the rolling "latest" GitHub release.
 #
-# Downloads the prebuilt artifacts for this machine:
-#   - CLI binary        -> $INSTALL_DIR/omni            (all platforms)
-#   - Android APK        -> ~/Downloads/app-debug.apk    (printed for sideloading)
-#   - Browser extension  -> ~/Downloads/omni-v{2,3}.zip  (load unpacked)
+# Downloads the prebuilt CLI binary for this machine:
+#   - CLI binary -> $INSTALL_DIR/omni   (linux/darwin, amd64/arm64)
 #
 # Usage:
-#   ./scripts/install.sh [--cli] [--android] [--browser]
+#   ./scripts/install.sh
 #
-# With no flags every component supported on this OS is installed.
-# Env: REPO, INSTALL_DIR, DOWNLOAD_DIR, BROWSER_VARIANT (v2|v3, default v3).
+# Env: REPO, INSTALL_DIR.
 
 set -euo pipefail
 
 REPO="${REPO:-hieudoanm/omni}"
 RELEASE="${RELEASE:-latest}"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/bin}"
-DOWNLOAD_DIR="${DOWNLOAD_DIR:-$HOME/Downloads}"
 BASE_URL="https://github.com/$REPO/releases/download/$RELEASE"
 
 # --- logging ---------------------------------------------------------------
@@ -61,74 +57,26 @@ case "$OS" in
   *) err "Unsupported OS: $OS"; exit 1 ;;
 esac
 
-want_cli=true
-want_android=true
-want_browser=true
-
-if [[ $# -gt 0 ]]; then
-  want_cli=false; want_android=false; want_browser=false
-  for arg in "$@"; do
-    case "$arg" in
-      --cli) want_cli=true ;;
-      --android) want_android=true ;;
-      --browser) want_browser=true ;;
-      -h|--help)
-        sed -n '2,20p' "$0"
-        exit 0
-        ;;
-      *) err "Unknown flag: $arg"; exit 1 ;;
-    esac
-  done
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  sed -n '2,14p' "$0"
+  exit 0
 fi
 
-download() {
-  local url="$1" dest="$2"
-  log info "Downloading ${url##*/}"
-  curl -fsSL --connect-timeout 10 --max-time 300 "$url" -o "$dest"
-}
+tmp="$(mktemp "${TMPDIR:-/tmp}/omni.XXXXXX")"
+trap 'rm -f "$tmp"' EXIT
 
-install_cli() {
-  local tmp
-  tmp="$(mktemp "${TMPDIR:-/tmp}/omni.XXXXXX")"
-  trap 'rm -f "$tmp"' RETURN
-  download "$BASE_URL/omni-$OS-$ARCH" "$tmp"
-  chmod +x "$tmp"
-  mkdir -p "$INSTALL_DIR"
-  mv "$tmp" "$INSTALL_DIR/omni"
-  trap - RETURN
-  log ok "CLI installed to $INSTALL_DIR/omni"
-  if [[ ":$PATH:" != *":$INSTALL_DIR:"* ]]; then
-    log warn "Add it to your PATH: export PATH=\"$INSTALL_DIR:\$PATH\""
-  fi
-  log step "Try: omni version"
-}
+log info "Installing Omni CLI from $REPO@$RELEASE ($OS/$ARCH)"
+log info "Downloading omni-$OS-$ARCH"
+curl -fsSL --connect-timeout 10 --max-time 300 \
+  "$BASE_URL/omni-$OS-$ARCH" -o "$tmp"
+chmod +x "$tmp"
+mkdir -p "$INSTALL_DIR"
+mv "$tmp" "$INSTALL_DIR/omni"
+trap - EXIT
 
-install_android() {
-  mkdir -p "$DOWNLOAD_DIR"
-  download "$BASE_URL/app-debug.apk" "$DOWNLOAD_DIR/app-debug.apk"
-  log ok "APK downloaded to $DOWNLOAD_DIR/app-debug.apk"
-  if command -v adb >/dev/null 2>&1; then
-    log step "Install with: adb install $DOWNLOAD_DIR/app-debug.apk"
-  else
-    log step "Sideload it on your device, or install adb to use: adb install"
-  fi
-}
-
-install_browser() {
-  local variant="${BROWSER_VARIANT:-v3}"
-  mkdir -p "$DOWNLOAD_DIR"
-  download "$BASE_URL/omni-$variant.zip" "$DOWNLOAD_DIR/omni-$variant.zip"
-  log ok "omni-$variant.zip downloaded to $DOWNLOAD_DIR"
-  case "$variant" in
-    v2) log step "Firefox: about:debugging -> This Firefox -> Load Temporary Add-on -> pick manifest.json inside the unzipped folder." ;;
-    v3) log step "Chrome/Edge: chrome://extensions -> Developer mode -> Load unpacked -> pick the unzipped folder." ;;
-  esac
-}
-
-log info "Installing Omni from $REPO@$RELEASE ($OS/$ARCH)"
-
-if $want_cli; then install_cli; fi
-if $want_android; then install_android; fi
-if $want_browser; then install_browser; fi
-
+log ok "CLI installed to $INSTALL_DIR/omni"
+if [[ ":$PATH:" != *":$INSTALL_DIR:"* ]]; then
+  log warn "Add it to your PATH: export PATH=\"$INSTALL_DIR:\$PATH\""
+fi
+log step "Try: omni version"
 log ok "Done."

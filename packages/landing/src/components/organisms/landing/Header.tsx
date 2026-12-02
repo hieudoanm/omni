@@ -1,59 +1,52 @@
-import { FC } from 'react';
+import Link from 'next/link';
+import type { FC } from 'react';
+import { PiGithubLogo } from 'react-icons/pi';
 
-interface HeaderProps {
-  onSignInClick?: () => void;
-  onGetStartedClick?: () => void;
-}
+const NAV_LINKS = [
+  { href: '/apps', label: 'Apps' },
+  { href: '/apps/office', label: 'Office' },
+  { href: 'https://github.com/hieudoanm/omni', label: 'GitHub' },
+];
 
-export const Header: FC<HeaderProps> = ({ onSignInClick, onGetStartedClick }) => {
+export const Header: FC = () => {
   return (
-    <div className='navbar bg-base-100/85 border-base-300 sticky top-0 z-50 min-h-[60px] border-b px-12 backdrop-blur-xl'>
-      <div className='navbar-start'>
-        <span className='text-primary font-serif text-2xl font-bold tracking-widest'>DaisyX</span>
+    <header className='border-base-300 bg-base-100/85 sticky top-0 z-50 border-b backdrop-blur-xl'>
+      <div className='mx-auto flex h-14 max-w-6xl items-center justify-between px-6'>
+        <Link href='/' className='font-display text-primary text-lg font-bold tracking-widest'>
+          OMNI
+        </Link>
+        <nav className='flex items-center gap-1'>
+          {NAV_LINKS.map((link) =>
+            link.href.startsWith('http') ? (
+              <a
+                key={link.href}
+                href={link.href}
+                target='_blank'
+                rel='noreferrer'
+                className='text-base-content/60 hover:text-base-content rounded-lg px-3 py-1.5 font-mono text-xs tracking-widest uppercase transition-colors'>
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                className='text-base-content/60 hover:text-base-content rounded-lg px-3 py-1.5 font-mono text-xs tracking-widest uppercase transition-colors'>
+                {link.label}
+              </Link>
+            ),
+          )}
+          <a
+            href='https://github.com/hieudoanm/omni'
+            target='_blank'
+            rel='noreferrer'
+            aria-label='Omni on GitHub'
+            className='text-base-content/60 hover:text-primary rounded-lg p-1.5 transition-colors'>
+            <PiGithubLogo className='h-5 w-5' />
+          </a>
+        </nav>
       </div>
-      <div className='navbar-center hidden lg:flex'>
-        <ul className='menu menu-horizontal text-base-content/60 gap-2 px-1 text-sm'>
-          <li>
-            <a href='#primitives' className='hover:text-base-content'>
-              Components
-            </a>
-          </li>
-          <li>
-            <a href='#forms' className='hover:text-base-content'>
-              Forms
-            </a>
-          </li>
-          <li>
-            <a href='#feedback' className='hover:text-base-content'>
-              Feedback
-            </a>
-          </li>
-          <li>
-            <a href='#navigation' className='hover:text-base-content'>
-              Navigation
-            </a>
-          </li>
-          <li>
-            <a href='#data' className='hover:text-base-content'>
-              Data
-            </a>
-          </li>
-          <li>
-            <a href='#pricing' className='hover:text-base-content'>
-              Pricing
-            </a>
-          </li>
-        </ul>
-      </div>
-      <div className='navbar-end gap-2'>
-        <button type='button' className='btn btn-ghost btn-sm' onClick={onSignInClick}>
-          Sign in
-        </button>
-        <button type='button' className='btn btn-primary btn-sm' onClick={onGetStartedClick}>
-          Get started
-        </button>
-      </div>
-    </div>
+    </header>
   );
 };
+
 Header.displayName = 'Header';

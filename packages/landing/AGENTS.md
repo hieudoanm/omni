@@ -1,6 +1,9 @@
 # @omni/landing
 
-Next.js 16 app in the Omni monorepo with static export enabled.
+Next.js 16 mini-apps collection in the Omni monorepo with static export
+enabled. The site is an app store (`/apps`) plus mini-app routes: React apps
+under `src/app/apps/(products)/<category>/<tool>/` and dependency-free static
+HTML/CSS/JS apps under `public/mini-apps/<name>/` served at `/mini-apps/`.
 
 ## Commands
 
@@ -15,10 +18,11 @@ pnpm typecheck # Run TypeScript type checking
 ## Structure
 
 - `src/app/` - App Router pages and special files
-  - `page.tsx` - J.A.R.V.I.S. interface (migrated from jarvis/packages/desktop)
-  - `error.tsx`, `global-error.tsx`, `loading.tsx`, `not-found.tsx` - Error/loading states (arrow functions)
+  - `page.tsx` - home / app-store index
+  - `apps/` - `/apps` store + `(products)` mini-app categories
 - `public/` - Static assets
   - `data/` - Word lists for J.A.R.V.I.S. speech recognition
+  - `mini-apps/` - dependency-free static mini-apps (plain HTML/CSS/JS, no build step); registered as bookmark rows in `src/components/routes/apps/data/apps.csv` — see `src/components/routes/apps/AGENTS.md` for the data workflow
 - `next.config.ts` - Next.js config with `output: "export"` and Turbopack settings
 
 ## Conventions

@@ -1,7 +1,8 @@
 # Contributing to omni
 
-Thanks for contributing to Omni, a personal toolbox spanning Android, iOS,
-a Rust CLI, a VS Code theme, and a static web page — one monorepo, one CI pipeline, one rolling `latest` release.
+Thanks for contributing to Omni, a mini-apps collection: a Next.js mini-apps
+site plus a Rust CLI — one monorepo, one CI pipeline, one rolling `latest`
+release.
 
 ## Read this first
 
@@ -11,12 +12,8 @@ contribution workflow.
 
 ## Repository layout
 
-- `packages/mobile/android` — Kotlin + Jetpack Compose.
-- `packages/mobile/ios` — Swift + SwiftUI (Xcode project via xcodegen).
-- `packages/cli` — Rust CLI (the shipped `omni` binary).
-- `packages/cli.go` — legacy Go implementation kept as the port reference.
-- `packages/extensions/vscode` — VS Code theme.
-- `packages/landing` — Next.js static site.
+- `crates/omni-cli` — Rust CLI (the shipped `omni` binary); `crates/harness` — agent harness (`hieudoanm`/`hieudoanm-tools`).
+- `packages/landing` — Next.js mini-apps site (`/apps` store + `public/mini-apps/` static apps).
 
 ## Setup
 
@@ -26,8 +23,8 @@ cd omni
 pnpm install
 ```
 
-Platform builds use per-package Makefiles (Gradle for Android, xcodebuild for
-iOS/macOS, cargo for the Rust CLI). See the root commands in AGENTS.md.
+Platform builds use per-package Makefiles (cargo for the Rust CLI). See the
+root commands in AGENTS.md.
 
 ## Checks
 

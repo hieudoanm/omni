@@ -1,45 +1,52 @@
-import { FC } from 'react';
+import Link from 'next/link';
+import type { FC } from 'react';
 
-interface HeroProps {
-  onViewDemoClick?: () => void;
-  onDocsClick?: () => void;
-}
+const STATS = [
+  { value: '14', label: 'mini-apps' },
+  { value: '9', label: 'categories' },
+  { value: '1', label: 'Rust CLI' },
+];
 
-export const Hero: FC<HeroProps> = ({ onViewDemoClick, onDocsClick }) => {
+export const Hero: FC = () => {
   return (
-    <section id='hero' className='relative mx-auto max-w-5xl px-12 py-36 text-center'>
-      <div className='bg-primary/5 pointer-events-none absolute top-0 left-1/2 h-[600px] w-[600px] -translate-x-1/2 rounded-full blur-3xl' />
-      <p className='text-primary mb-7 text-xs tracking-[0.2em] uppercase'>
-        v2.4.0 · 47 components · MIT license
+    <section className='relative mx-auto max-w-5xl px-6 pt-28 pb-20 text-center'>
+      <div className='bg-primary/10 pointer-events-none absolute top-0 left-1/2 h-[500px] w-[700px] -translate-x-1/2 rounded-full blur-3xl' />
+      <p className='text-primary mb-6 font-mono text-xs tracking-[0.3em] uppercase'>
+        omni · mini-apps collection
       </p>
-      <h1 className='mb-6 font-serif text-7xl leading-[1.05] font-black tracking-tight'>
-        Build interfaces
+      <h1 className='font-display mb-6 text-6xl leading-[1.02] font-black tracking-tight sm:text-7xl'>
+        Everyday tools,
         <br />
-        that <span className='text-primary'>feel</span> right
+        <span className='text-primary'>one collection</span>
       </h1>
-      <p className='text-base-content/60 mx-auto mb-11 max-w-xl text-lg leading-relaxed'>
-        DaisyX is a refined design system for teams who care about every pixel. Accessible,
-        composable, and darkly beautiful.
+      <p className='text-base-content/60 mx-auto mb-10 max-w-xl font-mono text-sm leading-relaxed'>
+        Browser mini-apps, an office suite, and a Rust CLI — the small utilities you reach for
+        daily, gathered in one place. No accounts. No cloud. No tracking.
       </p>
-      <div className='flex flex-wrap justify-center gap-3'>
-        <button type='button' className='btn btn-primary' onClick={onViewDemoClick}>
-          ▶ View demo
-        </button>
-        <button type='button' className='btn btn-ghost' onClick={onDocsClick}>
-          Read the docs
-        </button>
-        <button type='button' className='btn btn-ghost text-primary font-mono text-sm'>
-          npm i @forma/ui
-        </button>
+      <div className='flex flex-wrap items-center justify-center gap-3'>
+        <Link href='/apps' className='btn btn-primary'>
+          Browse the apps
+        </Link>
+        <a
+          href='https://github.com/hieudoanm/omni'
+          target='_blank'
+          rel='noreferrer'
+          className='btn btn-ghost'>
+          <span className='font-mono text-xs'>omni --help</span>
+        </a>
       </div>
-      <div className='mt-16 flex flex-wrap justify-center gap-3'>
-        <span className='badge badge-success gap-1'>● Stable</span>
-        <span className='badge badge-info'>TypeScript</span>
-        <span className='badge badge-warning text-warning-content'>React 18</span>
-        <span className='badge badge-neutral'>Next.js ready</span>
-        <span className='badge badge-ghost border-base-300 border'>WCAG 2.1 AA</span>
+      <div className='mt-16 flex flex-wrap items-center justify-center gap-x-10 gap-y-4'>
+        {STATS.map((stat) => (
+          <div key={stat.label} className='flex items-baseline gap-2'>
+            <span className='font-display text-primary text-3xl font-bold'>{stat.value}</span>
+            <span className='text-base-content/40 font-mono text-xs tracking-widest uppercase'>
+              {stat.label}
+            </span>
+          </div>
+        ))}
       </div>
     </section>
   );
 };
+
 Hero.displayName = 'Hero';

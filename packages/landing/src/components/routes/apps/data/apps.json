@@ -271,5 +271,137 @@
       }
     ],
     "id": "utilities"
+  },
+  {
+    "label": "Mini-Apps",
+    "items": [
+      {
+        "label": "Sphere",
+        "description": "Interactive particle globe",
+        "icon": "PiGlobe",
+        "type": "mini-app",
+        "typeId": "Mini App",
+        "sectionId": "mini-apps",
+        "toolId": "sphere"
+      },
+      {
+        "label": "Awake",
+        "description": "Keep the screen awake",
+        "icon": "PiMoon",
+        "type": "mini-app",
+        "typeId": "Mini App",
+        "sectionId": "mini-apps",
+        "toolId": "awake"
+      },
+      {
+        "label": "Cron",
+        "description": "Cron expression builder",
+        "icon": "PiTimer",
+        "type": "mini-app",
+        "typeId": "Mini App",
+        "sectionId": "mini-apps",
+        "toolId": "cron"
+      },
+      {
+        "label": "Currency Converter",
+        "description": "Live rates base VND",
+        "icon": "PiCurrencyDollar",
+        "type": "mini-app",
+        "typeId": "Mini App",
+        "sectionId": "mini-apps",
+        "toolId": "currency"
+      },
+      {
+        "label": "Epoch Convert",
+        "description": "Unix timestamp to date",
+        "icon": "PiArrowsClockwise",
+        "type": "mini-app",
+        "typeId": "Mini App",
+        "sectionId": "mini-apps",
+        "toolId": "epoch"
+      },
+      {
+        "label": "Figlet",
+        "description": "Text to ASCII art",
+        "icon": "PiTextAa",
+        "type": "mini-app",
+        "typeId": "Mini App",
+        "sectionId": "mini-apps",
+        "toolId": "figlet"
+      },
+      {
+        "label": "Legislation",
+        "description": "Parliament hemicycle",
+        "icon": "PiBookOpen",
+        "type": "mini-app",
+        "typeId": "Mini App",
+        "sectionId": "mini-apps",
+        "toolId": "legislation"
+      },
+      {
+        "label": "Lorem Ipsum",
+        "description": "Dummy text generator",
+        "icon": "PiFileDoc",
+        "type": "mini-app",
+        "typeId": "Mini App",
+        "sectionId": "mini-apps",
+        "toolId": "lorem-ipsum"
+      },
+      {
+        "label": "Regex",
+        "description": "Generate and test patterns",
+        "icon": "PiCodeSimple",
+        "type": "mini-app",
+        "typeId": "Mini App",
+        "sectionId": "mini-apps",
+        "toolId": "regex"
+      },
+      {
+        "label": "Screen Recorder",
+        "description": "Record screen and audio",
+        "icon": "PiFilmStrip",
+        "type": "mini-app",
+        "typeId": "Mini App",
+        "sectionId": "mini-apps",
+        "toolId": "screen-recorder"
+      },
+      {
+        "label": "Service Status",
+        "description": "Live status pages",
+        "icon": "PiWaveSine",
+        "type": "mini-app",
+        "typeId": "Mini App",
+        "sectionId": "mini-apps",
+        "toolId": "service-status"
+      },
+      {
+        "label": "Split Bill",
+        "description": "Split with tip and tax",
+        "icon": "PiReceipt",
+        "type": "mini-app",
+        "typeId": "Mini App",
+        "sectionId": "mini-apps",
+        "toolId": "split-bill"
+      },
+      {
+        "label": "System Specs",
+        "description": "Browser and device info",
+        "icon": "PiGauge",
+        "type": "mini-app",
+        "typeId": "Mini App",
+        "sectionId": "mini-apps",
+        "toolId": "system-specs"
+      },
+      {
+        "label": "Tax",
+        "description": "Income tax estimator",
+        "icon": "PiMoney",
+        "type": "mini-app",
+        "typeId": "Mini App",
+        "sectionId": "mini-apps",
+        "toolId": "tax"
+      }
+    ],
+    "id": "mini-apps"
   }
 ]

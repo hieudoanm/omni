@@ -1,13 +1,13 @@
 ## Omni — latest build
 
-Omni is a multi-surface application: browser extensions (v2 and v3)
-and companion CLI tooling — all built from one pnpm/Turborepo
-workspace.
+Omni is a mini-apps collection plus a Rust CLI toolbox — the web apps deploy
+to GitHub Pages and the CLI ships as platform binaries from this release.
 
 ### Download
 
-- **Browser extensions**: `omni-v2.zip`, `omni-v3.zip`
-- **CLI**: platform binaries — see assets
+- **CLI**: `omni-linux-amd64`, `omni-linux-arm64`, `omni-darwin-amd64`,
+  `omni-darwin-arm64`
+- **Web**: <https://hieudoanm.github.io/omni/>
 
 ### Documentation
 

@@ -1,0 +1,22 @@
+{
+  "name": "@omni/cli",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Omni CLI - a personal CLI toolbox",
+  "bin": {
+    "omni": "bin/omni"
+  },
+  "scripts": {
+    "format": "make format",
+    "lint": "make lint",
+    "test": "make test",
+    "build": "make build",
+    "typecheck": "cargo check"
+  },
+  "author": {
+    "name": "hieudoanm",
+    "email": "hieu.doan.professional@gmail.com",
+    "url": "https://hieudoanm.github.io"
+  },
+  "license": "MIT"
+}
