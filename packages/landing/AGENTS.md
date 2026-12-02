@@ -21,7 +21,7 @@ pnpm typecheck # Run TypeScript type checking
   - `data/` - Word lists for J.A.R.V.I.S. speech recognition
 - `next.config.ts` - Next.js config with `output: "export"` and Turbopack settings
 
-## Configuration
+## Conventions
 
 - Output mode: Static export (`output: "export"`)
 - Uses Tailwind CSS v4
@@ -37,3 +37,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Validation
+
+`pnpm typecheck` + `pnpm lint` + `pnpm build` (static export must produce
+`out/`).

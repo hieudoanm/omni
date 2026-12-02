@@ -23,7 +23,7 @@ Version comes from `build.rs`: `OMNI_VERSION` env var if set, otherwise
 `<date +%Y.%m.%d.%H.%M.%S>-<git short sha>` — same format as the Go
 `-ldflags -X` injection.
 
-## Port status
+## Status
 
 All Go modules are ported. Most have since been migrated out — the crate now
 contains only the games/bots/LLM front-end half:
@@ -56,7 +56,7 @@ by the `hieudoanm-tools` binary) and deleted here. `requests.rs` stays —
 `browser.rs` moved with `web`. `openapi` was removed — covered by the `api`
 repo's converter (`api convert` + `api-mcp` tools).
 
-## Key conventions
+## Conventions
 
 - **clap derive** — `src/cli.rs` holds the root `Parser` + `Subcommand`
   enum; `dispatch()` matches on parsed args. Each module exposes an `Args`
@@ -73,7 +73,7 @@ repo's converter (`api convert` + `api-mcp` tools).
 - **Interactive input** — Go used `survey.AskOne`; Rust prints `Text: ` and
   reads a line from stdin (`convert::internal::resolve_text`).
 
-## Shared libs mapping (Go -> Rust)
+## Library mapping (Go -> Rust)
 
 | Go (`cli.go/src/libs/`) | Rust (`src/`)                                                                     | Status |
 | ----------------------- | --------------------------------------------------------------------------------- | ------ |
