@@ -5,12 +5,10 @@
 # What gets built/installed depends on the toolchains available:
 #   - CLI       -> make build in packages/cli (Rust), binary -> $INSTALL_DIR/omni
 #   - Android   -> ./gradlew assembleDebug, APK copied to $DOWNLOAD_DIR
-#   - Browser   -> pnpm build in packages/extensions/browser, loads dist/v2 into
-#                  Firefox/Firefox Dev Edition via web-ext (temporary install)
 #   - Web       -> pnpm build in packages/web, prints the static export path
 #
 # Usage:
-#   ./scripts/install-local.sh [--cli] [--android] [--browser] [--web]
+#   ./scripts/install-local.sh [--cli] [--android] [--web]
 #
 # With no flags every component whose toolchain is present is built.
 # Env: INSTALL_DIR (default ~/.local/bin), DOWNLOAD_DIR (default ~/Downloads),
@@ -61,17 +59,15 @@ have_android_sdk() {
 
 want_cli=true
 want_android=true
-want_browser=true
 want_web=true
 
 if [[ $# -gt 0 ]]; then
   want_cli=false; want_android=false
-  want_browser=false; want_web=false
+  want_web=false
   for arg in "$@"; do
     case "$arg" in
       --cli)     want_cli=true ;;
       --android) want_android=true ;;
-      --browser) want_browser=true ;;
       --web)     want_web=true ;;
       -h|--help)
         awk 'NR>1 && /^#/{print; next} NR>1{exit}' "$0"
@@ -110,43 +106,6 @@ install_android() {
   fi
 }
 
-firefox_binary() {
-  if [[ "$OS" == "darwin" ]]; then
-    local app="/Applications/Firefox Developer Edition.app/Contents/MacOS/firefox"
-    [[ -x "$app" ]] && { printf '%s' "$app"; return; }
-    app="/Applications/Firefox.app/Contents/MacOS/firefox"
-    [[ -x "$app" ]] && { printf '%s' "$app"; return; }
-  else
-    command -v firefoxdeveloperedition >/dev/null 2>&1 && { command -v firefoxdeveloperedition; return; }
-    command -v firefox >/dev/null 2>&1 && { command -v firefox; return; }
-  fi
-  return 1
-}
-
-install_browser() {
-  have_pnpm || { log warn "browser: skipped (pnpm not found)"; return; }
-  log info "browser: building extension"
-  (cd "$ROOT/packages/extensions/browser" && pnpm install --frozen-lockfile && pnpm build)
-
-  local fx
-  if fx="$(firefox_binary)"; then
-    local logf="${TMPDIR:-/tmp}/omni-web-ext.log"
-    log info "browser: launching Firefox with omni installed (temporary)"
-    log step "Detached via web-ext; log: $logf"
-    log step "Close Firefox to remove the extension; re-run to reload."
-    (cd "$ROOT/packages/extensions/browser" && nohup pnpm web-ext run \
-      --source-dir=dist/v2 \
-      --firefox="$fx" \
-      --no-input >"$logf" 2>&1 &)
-    log ok "browser: Firefox launch started"
-  else
-    log warn "Firefox not found. Load manually:"
-    log step "about:debugging -> This Firefox -> Load Temporary Add-on"
-    log step "-> $ROOT/packages/extensions/browser/download/v2/omni.xpi"
-    log step "Chrome/Edge: load unpacked from $ROOT/packages/extensions/browser/dist/v3"
-  fi
-}
-
 install_web() {
   have_pnpm || { log warn "web: skipped (pnpm not found)"; return; }
   log info "web: building static export"
@@ -158,7 +117,6 @@ log info "Building Omni from source ($ROOT)"
 
 if $want_cli;     then install_cli; fi
 if $want_android; then install_android; fi
-if $want_browser; then install_browser; fi
 if $want_web;     then install_web; fi
 
 log ok "Done."

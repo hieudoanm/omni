@@ -7,30 +7,29 @@
 ## Read this first
 
 - **Eight packages, one monorepo** — six native apps, a static web page, and editor extensions under `packages/extensions/`; no shared UI, no Electron. `packages/cli` is the shipped Rust CLI; `packages/cli.go` is the legacy Go implementation kept as the port reference (no longer built by CI or released).
-- `pnpm` + Turborepo for Node workspaces (browser + VS Code extensions, web); Gradle for Android; Xcode for iOS.
+- `pnpm` + Turborepo for Node workspaces (VS Code extension, web); Gradle for Android; Xcode for iOS.
 - Root scripts delegate to per-package Makefiles: `format`, `lint`, `test`, `build`.
-- CI uses per-platform runners: Ubuntu (Android, CLI, Browser). iOS builds locally via `xcodebuild` (not yet in CI).
+- CI uses per-platform runners: Ubuntu (Android, CLI). iOS builds locally via `xcodebuild` (not yet in CI).
 - Rolling `latest` release on every push to `master`.
 
 ## Package Quick Reference
 
-| Package                       | Language   | Build                           | Format                       | Lint                  | Test                          |
-| ----------------------------- | ---------- | ------------------------------- | ---------------------------- | --------------------- | ----------------------------- |
-| `packages/mobile/android`     | Kotlin     | `./gradlew assembleDebug`       | `./gradlew spotlessApply`    | `./gradlew lintDebug` | `./gradlew testDebugUnitTest` |
-| `packages/mobile/ios`         | Swift      | `xcodebuild -scheme Omni build` | `swiftformat Omni OmniTests` | `xcodebuild build`    | `xcodebuild test`             |
-| `packages/cli.go`             | Go         | `go build`                      | `go fmt ./...`               | `go vet ./...`        | `go test ./...`               |
-| `packages/cli`                | Rust       | `cargo build --release`         | `cargo fmt`                  | `cargo clippy`        | `cargo test`                  |
-| `packages/extensions/browser` | TypeScript | `pnpm build`                    | `prettier --write`           | `eslint --fix`        | `vitest`                      |
-| `packages/extensions/vscode`  | TypeScript | `vsce package`                  | `prettier --write`           | —                     | —                             |
-| `packages/web`                | TypeScript | `pnpm build`                    | `prettier --write`           | `eslint`              | —                             |
+| Package                      | Language   | Build                           | Format                       | Lint                  | Test                          |
+| ---------------------------- | ---------- | ------------------------------- | ---------------------------- | --------------------- | ----------------------------- |
+| `packages/mobile/android`    | Kotlin     | `./gradlew assembleDebug`       | `./gradlew spotlessApply`    | `./gradlew lintDebug` | `./gradlew testDebugUnitTest` |
+| `packages/mobile/ios`        | Swift      | `xcodebuild -scheme Omni build` | `swiftformat Omni OmniTests` | `xcodebuild build`    | `xcodebuild test`             |
+| `packages/cli.go`            | Go         | `go build`                      | `go fmt ./...`               | `go vet ./...`        | `go test ./...`               |
+| `packages/cli`               | Rust       | `cargo build --release`         | `cargo fmt`                  | `cargo clippy`        | `cargo test`                  |
+| `packages/extensions/vscode` | TypeScript | `vsce package`                  | `prettier --write`           | —                     | —                             |
+| `packages/web`               | TypeScript | `pnpm build`                    | `prettier --write`           | `eslint`              | —                             |
 
 ## Root Commands
 
 ```bash
-pnpm install          # installs all workspace deps (browser, vscode, web)
+pnpm install          # installs all workspace deps (vscode, web)
 pnpm format           # turbo run format (all packages)
 pnpm lint             # turbo run lint (all packages)
-pnpm typecheck        # turbo run typecheck (browser, web)
+pnpm typecheck        # turbo run typecheck (web)
 pnpm test             # turbo run test (all packages)
 pnpm build            # turbo run build (all packages)
 ```
@@ -84,16 +83,6 @@ pnpm build            # turbo run build (all packages)
 - **Test** — `go test ./...` (479 packages).
 - **Install scripts** — `packages/cli.go/scripts/install.sh` installs release artifacts (asset names unchanged); `scripts/install-local.sh --cli` builds `packages/cli` from source.
 
-### Browser Extension (`packages/extensions/browser`)
-
-- **TypeScript 6.0**, Manifest V3, React 19, Tailwind 4.
-- **Webpack 5** — separate configs for background, content, popup, options.
-- **ESLint** — `@typescript-eslint`, `eslint-plugin-react`, `eslint-plugin-tailwindcss`.
-- **Prettier** — Tailwind plugin for class sorting.
-- **Vitest** — unit tests, jsdom environment.
-- **Structure** — `apps/` (background, content, popup, options), `libs/` (shared), `components/` (React).
-- **Checks** — `pnpm lint` mutates (`--fix`); use `pnpm lint:check` / `pnpm format:check` in CI. `pnpm typecheck` runs `tsc --noEmit`.
-
 ### VS Code Extension (`packages/extensions/vscode`)
 
 - **Nothing-inspired dark theme** — single theme JSON at `themes/nothing.json`, icons in `icons/`.
@@ -116,11 +105,10 @@ pnpm build            # turbo run build (all packages)
   accent `#16dfff`, accent-2 `#8afaff`, accent-dim `#008cff`, text `#ededed`,
   muted `#7d93ad`. Tokens live in `packages/web/src/app/globals.css`.
 - **Typography** — Orbitron for display/title/label roles, DM Mono for body.
-  Fonts are bundled locally (OFL): `packages/extensions/browser/public/fonts/*.woff2`,
-  `packages/mobile/android/app/src/main/res/font/{orbitron,dmmono_*}.ttf`;
+  Fonts are bundled locally (OFL): Android at
+  `packages/mobile/android/app/src/main/res/font/{orbitron,dmmono_*}.ttf`,
   iOS copies at `packages/mobile/ios/Omni/Resources/Fonts/`.
-- **Per package** — browser: `public/popup.css` + `public/index.html` +
-  injected wall styles in `src/lib/block.ts`; Android: `*/ui/theme/{Color,Theme}.kt`
+- **Per package** — Android: `*/ui/theme/{Color,Theme}.kt`
   (identical HUD palette in omni/block/nfc, dark-first with light variant);
   CLI: ANSI-256 approximations in `packages/cli/src/tui/theme.rs` (Go reference: `cli.go/src/libs/theme/theme.go`);
   iOS:
@@ -156,17 +144,15 @@ Rust port (`packages/cli`):
 | ------- | ------------------ | ------------------------------------------------------ |
 | Android | `app-debug.apk`    | `packages/mobile/android/app/build/outputs/apk/debug/` |
 | CLI     | `omni-{os}-{arch}` | `packages/cli/bin/`                                    |
-| Browser | `dist/`            | `packages/extensions/browser/dist/`                    |
 | Web     | GitHub Pages       | `packages/web/out/`                                    |
 
-CLI, Android, and Browser artifacts are uploaded to the `latest` release on master push; Web deploys to GitHub Pages.
+CLI and Android artifacts are uploaded to the `latest` release on master push; Web deploys to GitHub Pages.
 
 ## Gotchas
 
 - **Android** — `ANDROID_HOME` must be set; `local.properties` is gitignored.
 - **iOS** — must run on macOS with Xcode; Core NFC only works on physical devices (simulator builds but cannot scan).
 - **CLI** — Rust cross-compile via `rustup target add` (Makefile handles it); `*-apple-darwin` targets link only on the macOS runner.
-- **Browser** — `pnpm install` only at root; lockfile is the root `pnpm-lock.yaml`.
 - **Turborepo** — `globalEnv` passes `ANDROID_HOME`, `ANDROID_SDK_ROOT`, `JAVA_HOME` to tasks.
 
 ## Useful Docs

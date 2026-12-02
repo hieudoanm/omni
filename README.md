@@ -2,11 +2,11 @@
 
 [![CI](https://github.com/hieudoanm/omni/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/omni/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Topics: `cli`, `rust`, `android`, `ios`, `nfc`, `browser-extension`
+Topics: `cli`, `rust`, `android`, `ios`, `nfc`
 
-**Four native platforms plus extensions and a static web page, one codebase — Android, iOS, CLI, Browser, VS Code, and Web.**
+**Native platforms plus extensions and a static web page, one codebase — Android, iOS, CLI, VS Code, and Web.**
 
-Omni is a personal toolbox that runs everywhere: a focus blocker and NFC toolkit on Android, an NFC toolkit on iOS, a 33-module CLI with an MCP server, a browser extension, a VS Code theme, and a J.A.R.V.I.S.-style web page deployed to GitHub Pages. All six share a single monorepo, a single CI pipeline, and a single rolling `latest` release.
+Omni is a personal toolbox that runs everywhere: a focus blocker and NFC toolkit on Android, an NFC toolkit on iOS, a 33-module CLI with an MCP server, a VS Code theme, and a J.A.R.V.I.S.-style web page deployed to GitHub Pages. All five share a single monorepo, a single CI pipeline, and a single rolling `latest` release.
 
 **Live demo:** <https://hieudoanm.github.io/omni/>
 
@@ -23,7 +23,6 @@ Omni is a personal toolbox that runs everywhere: a focus blocker and NFC toolkit
     - [iOS (`packages/mobile/ios`)](#ios-packagesmobileios)
     - [CLI (`packages/cli`)](#cli-packagescli)
     - [CLI — Go reference (`packages/cli.go`)](#cli--go-reference-packagescligo)
-    - [Browser (`packages/extensions/browser`)](#browser-packagesextensionsbrowser)
     - [Web (`packages/web`)](#web-packagesweb)
   - [Key Benefits](#key-benefits)
   - [Get Started](#get-started)
@@ -40,28 +39,27 @@ Omni is a personal toolbox that runs everywhere: a focus blocker and NFC toolkit
 
 Personal tools are usually scattered across separate repos, each with its own build, release, and CI. You end up maintaining four pipelines, four versioning schemes, and four install paths for tools that conceptually belong together.
 
-Meanwhile, most "cross-platform" approaches mean Electron or a web wrapper — slow, heavy, and non-native. Native tooling per platform (Kotlin/Jetpack Compose, Swift/SwiftUI, Go, TypeScript/Manifest V3) is better for performance, battery, and platform integration, but it fragments the codebase.
+Meanwhile, most "cross-platform" approaches mean Electron or a web wrapper — slow, heavy, and non-native. Native tooling per platform (Kotlin/Jetpack Compose, Swift/SwiftUI, Go) is better for performance, battery, and platform integration, but it fragments the codebase.
 
 ## The Solution
 
 Omni keeps each platform **native** while unifying the rest:
 
-| Platform | Language   | UI Framework        | Package                       |
-| -------- | ---------- | ------------------- | ----------------------------- |
-| Android  | Kotlin     | Jetpack Compose     | `packages/mobile/android`     |
-| iOS      | Swift      | SwiftUI             | `packages/mobile/ios`         |
-| CLI      | Rust       | clap                | `packages/cli`                |
-| CLI (Go) | Go         | Bubble Tea / Cobra  | `packages/cli.go`             |
-| Browser  | TypeScript | Manifest V3 / React | `packages/extensions/browser` |
-| VS Code  | TypeScript | Theme               | `packages/extensions/vscode`  |
-| Web      | TypeScript | Next.js 16 / React  | `packages/web`                |
+| Platform | Language   | UI Framework       | Package                      |
+| -------- | ---------- | ------------------ | ---------------------------- |
+| Android  | Kotlin     | Jetpack Compose    | `packages/mobile/android`    |
+| iOS      | Swift      | SwiftUI            | `packages/mobile/ios`        |
+| CLI      | Rust       | clap               | `packages/cli`               |
+| CLI (Go) | Go         | Bubble Tea / Cobra | `packages/cli.go`            |
+| VS Code  | TypeScript | Theme              | `packages/extensions/vscode` |
+| Web      | TypeScript | Next.js 16 / React | `packages/web`               |
 
 - **Single monorepo** (pnpm + Turborepo) — one `pnpm install`, one `pnpm lint`, one `pnpm test`, one `pnpm build`.
-- **Single CI** (`.github/workflows/ci.yaml`) — per-platform runners (Ubuntu for Android/CLI/Browser), proper toolchains, artifact uploads. iOS builds locally via `xcodebuild` (not yet in CI).
-- **Single rolling release** — every push to `master` force-updates the `latest` GitHub Release with all four platform artifacts.
+- **Single CI** (`.github/workflows/ci.yaml`) — per-platform runners (Ubuntu for Android/CLI), proper toolchains, artifact uploads. iOS builds locally via `xcodebuild` (not yet in CI).
+- **Single rolling release** — every push to `master` force-updates the `latest` GitHub Release with all platform artifacts.
 - **Single install script** — `curl -fsSL https://raw.githubusercontent.com/hieudoanm/omni/master/packages/cli.go/scripts/install.sh | bash` gets the right binary for your OS/arch.
 
-No Electron. No shared UI layer. Just five best-in-class native apps and a static site that happen to live together.
+No Electron. No shared UI layer. Just native apps and a static site that happen to live together.
 
 ## Features
 
@@ -112,13 +110,6 @@ Rust implementation of the Omni CLI, built with Cargo + clap — the shipped `om
 | **MCP**    | `omni mcp serve` — exposes all modules as MCP tools                                              |
 
 **Stack:** Go 1.27, Cobra, Bubble Tea, Zig for cross-compilation, pdfcpu v0.15 (pinned), vendored Gemini API client. 479 test packages.
-
-### Browser (`packages/extensions/browser`)
-
-Manifest V3 extension with React:
-
-- Content script injection, background service worker, popup, options page.
-- TypeScript, ESLint, Webpack 5, React 19, Tailwind CSS 4.
 
 ### Web (`packages/web`)
 
@@ -173,11 +164,6 @@ cd ../cli
 make build        # native binary at bin/omni
 make build-all    # all 4 platforms at bin/omni-{os}-{arch}
 
-# Browser
-cd ../extensions/browser
-pnpm dev          # webpack dev server
-pnpm build        # dist/ for Manifest V3
-
 # VS Code theme
 cd ../vscode
 pnpm package      # vsce package → build/*.vsix
@@ -188,7 +174,7 @@ pnpm package      # vsce package → build/*.vsix
 ```sh
 # From repo root
 pnpm lint         # all workspace packages
-pnpm typecheck    # browser, web
+pnpm typecheck    # web
 pnpm test         # all workspace packages
 pnpm build        # all workspace packages
 ```
@@ -197,13 +183,12 @@ pnpm build        # all workspace packages
 
 `.github/workflows/ci.yaml` runs on every push/PR to `master`:
 
-| Job                | Runner          | Steps                                                                                                                                      |
-| ------------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **android**        | `ubuntu-latest` | JDK 25 + Android SDK → `make lint` → `make test` → `make build` → upload `app-debug.apk`                                                   |
-| **cli**            | `ubuntu-latest` | Go 1.27 + Zig → `make format` → `make lint` → `make test` → `make build` → `make build-all` → upload `omni-*`                              |
-| **browser**        | `ubuntu-latest` | Node 26 + pnpm → `pnpm install` → `pnpm typecheck` → `pnpm lint:check` → `pnpm format:check` → `pnpm test` → `pnpm build` → upload `dist/` |
-| **web**            | `ubuntu-latest` | Node 26 + pnpm → `pnpm install` → `pnpm build` → upload Pages artifact                                                                     |
-| **release-latest** | `ubuntu-latest` | _on push to master_ → downloads all artifacts → force-updates GitHub Release `latest`; web deploys to GitHub Pages                         |
+| Job                | Runner          | Steps                                                                                                              |
+| ------------------ | --------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **android**        | `ubuntu-latest` | JDK 25 + Android SDK → `make lint` → `make test` → `make build` → upload `app-debug.apk`                           |
+| **cli**            | `ubuntu-latest` | Go 1.27 + Zig → `make format` → `make lint` → `make test` → `make build` → `make build-all` → upload `omni-*`      |
+| **web**            | `ubuntu-latest` | Node 26 + pnpm → `pnpm install` → `pnpm build` → upload Pages artifact                                             |
+| **release-latest** | `ubuntu-latest` | _on push to master_ → downloads all artifacts → force-updates GitHub Release `latest`; web deploys to GitHub Pages |
 
 The `latest` release is the **single source of truth** for downloads. The CLI install script, Dockerfile, and docs all reference `https://github.com/hieudoanm/omni/releases/download/latest/...`.
 
@@ -247,10 +232,6 @@ omni/
 │   │   ├── Makefile              # format/lint/test/build/build-all/build-darwin/coverage/tidy/install/clean
 │   │   └── package.json          # @omni/cli.go
 │   ├── extensions/               # Editor extensions
-│   │   ├── browser/              # TypeScript + Manifest V3 + React
-│   │   │   ├── src/              # apps/, libs/, components/ (+ vitest unit tests)
-│   │   │   ├── Makefile          # format/lint/test/build/clean
-│   │   │   └── package.json      # @omni/browser
 │   │   └── vscode/               # Nothing-inspired VS Code theme
 │   │       ├── themes/           # nothing.json
 │   │       └── package.json      # @omni/vscode
@@ -268,7 +249,6 @@ See [AGENTS.md](AGENTS.md) for:
 - Architecture decisions per package
 - Adding a new CLI module
 - Android Compose/Hilt patterns
-- Browser extension structure
 - CI/CD details
 
 ---
