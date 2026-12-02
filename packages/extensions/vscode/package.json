@@ -11,8 +11,12 @@
     "vscode",
     "theme"
   ],
-  "author": "hieudoanm <hieu.doan.professional@gmail.com> (https://hieudoanm.github.io)",
-  "license": "GPL-3.0",
+  "author": {
+    "name": "hieudoanm",
+    "email": "hieu.doan.professional@gmail.com",
+    "url": "https://hieudoanm.github.io"
+  },
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com/hieudoanm/omni.git"
