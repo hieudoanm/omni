@@ -7,7 +7,7 @@ interface PhoneProps {
 
 export const Phone: FC<PhoneProps> = ({ children, className = '' }) => {
   return (
-    <div className={`mockup-phone border-gray-400 ${className}`}>
+    <div className={`mockup-phone border-base-content/30 ${className}`}>
       <div className='mockup-phone-camera' />
       <div className='mockup-phone-display bg-neutral-900 text-white'>{children}</div>
     </div>
