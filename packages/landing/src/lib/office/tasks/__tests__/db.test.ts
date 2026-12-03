@@ -165,7 +165,7 @@ describe('tasks db', () => {
 
   it('returns default settings when none are stored', async () => {
     await expect(db.settings.get()).resolves.toEqual({
-      theme: 'office-light',
+      theme: 'omni-light',
       defaultView: 'kanban',
       notifications: true,
       notificationsReadAt: 0,
@@ -174,13 +174,13 @@ describe('tasks db', () => {
 
   it('persists and reads settings under a fixed id', async () => {
     await db.settings.put({
-      theme: 'office-dark',
+      theme: 'omni-dark',
       defaultView: 'list',
       notifications: true,
       notificationsReadAt: 0,
     });
     await expect(db.settings.get()).resolves.toMatchObject({
-      theme: 'office-dark',
+      theme: 'omni-dark',
       defaultView: 'list',
     });
   });

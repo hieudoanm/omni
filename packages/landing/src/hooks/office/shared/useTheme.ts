@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react';
 
-const THEME_KEY = 'office-theme';
-const THEME_LIGHT = 'office-light';
-const THEME_DARK = 'office-dark';
+const THEME_KEY = 'omni-theme';
+const THEME_LIGHT = 'omni-light';
+const THEME_DARK = 'omni-dark';
 
 export type Theme = 'dark' | 'light';
 

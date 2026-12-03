@@ -5,9 +5,9 @@ import { FC, useEffect, useState } from 'react';
 import { FiMenu, FiMoon, FiSun } from 'react-icons/fi';
 
 const APP_NAME: string = 'Office';
-const THEME_KEY: string = 'office-theme';
-const THEME_DARK: string = 'office-dark';
-const THEME_LIGHT: string = 'office-light';
+const THEME_KEY: string = 'omni-theme';
+const THEME_DARK: string = 'omni-dark';
+const THEME_LIGHT: string = 'omni-light';
 
 const getInitialTheme = (): string => {
   if (typeof window === 'undefined') return THEME_DARK;

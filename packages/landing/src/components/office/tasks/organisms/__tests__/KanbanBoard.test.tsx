@@ -23,7 +23,7 @@ vi.mock('@/lib/office/tasks/db', () => {
           Promise.resolve(
             store === 'settings'
               ? (map.get('settings') ?? {
-                  theme: 'office-light',
+                  theme: 'omni-light',
                   defaultView: 'kanban',
                   notifications: true,
                   notificationsReadAt: 0,
@@ -151,7 +151,7 @@ const seedBoard = () => {
     tasks: [],
     settings: {
       id: 'settings',
-      theme: 'office-light',
+      theme: 'omni-light',
       defaultView: 'kanban',
       notifications: true,
       notificationsReadAt: 0,

@@ -150,7 +150,7 @@ export const db = {
       const s = await (await getDB()).get('settings', 'settings');
       return (
         s ?? {
-          theme: 'office-light',
+          theme: 'omni-light',
           defaultView: 'kanban',
           notifications: true,
           notificationsReadAt: 0,

@@ -222,11 +222,11 @@ describe('Sheet', () => {
   it('toggles the theme', async () => {
     const user = userEvent.setup();
     render(<Sheet />);
-    expect(document.documentElement.dataset.theme).toBe('office-light');
+    expect(document.documentElement.dataset.theme).toBe('omni-light');
     await user.click(screen.getByLabelText('Toggle theme'));
-    expect(document.documentElement.dataset.theme).toBe('office-dark');
+    expect(document.documentElement.dataset.theme).toBe('omni-dark');
     await user.click(screen.getByLabelText('Toggle theme'));
-    expect(document.documentElement.dataset.theme).toBe('office-light');
+    expect(document.documentElement.dataset.theme).toBe('omni-light');
   });
 
   it('exports the active sheet as CSV', () => {

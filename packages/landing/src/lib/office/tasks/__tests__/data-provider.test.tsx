@@ -24,7 +24,7 @@ vi.mock('@/lib/office/tasks/db', () => {
           Promise.resolve(
             store === 'settings'
               ? (map.get('settings') ?? {
-                  theme: 'office-light',
+                  theme: 'omni-light',
                   defaultView: 'kanban',
                   notifications: true,
                   notificationsReadAt: 0,
@@ -269,7 +269,7 @@ const Probe: FC = () => {
       </button>
       <button
         data-testid='update-settings'
-        onClick={() => void updateSettings({ theme: 'office-dark' })}>
+        onClick={() => void updateSettings({ theme: 'omni-dark' })}>
         us
       </button>
       <button data-testid='refresh' onClick={() => void refreshData()}>
@@ -576,7 +576,7 @@ describe('DataProvider', () => {
     await act(async () => {
       fireEvent.click(screen.getByTestId('update-settings'));
     });
-    expect(screen.getByTestId('theme')).toHaveTextContent('office-dark');
+    expect(screen.getByTestId('theme')).toHaveTextContent('omni-dark');
   });
 
   it('refreshData reloads from db', async () => {

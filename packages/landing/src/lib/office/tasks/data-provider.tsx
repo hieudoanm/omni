@@ -75,7 +75,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
   const [activity, setActivity] = useState<Activity[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [settings, setSettings] = useState<TasksSettings>({
-    theme: 'office-light',
+    theme: 'omni-light',
     defaultView: 'kanban',
     notifications: true,
   });
