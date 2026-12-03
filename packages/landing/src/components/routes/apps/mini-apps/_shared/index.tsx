@@ -82,7 +82,7 @@ export const BoredGame = ({
   );
 
   return (
-    <div className='container mx-auto flex h-screen w-full flex-col items-center p-4 md:h-full md:p-8 lg:p-12'>
+    <div className='container mx-auto flex min-h-screen w-full flex-col items-center p-4 md:p-8 lg:p-12'>
       <div
         ref={gameRef}
         className='flex w-full flex-1 flex-col items-center justify-center gap-6 md:gap-8'>
@@ -124,7 +124,7 @@ export const BoredGame = ({
           </div>
         </div>
         <div className='flex-1'>
-          <div className='flex h-full'>
+          <div className='flex'>
             <Reel
               topics={topics}
               spinning={spinning}

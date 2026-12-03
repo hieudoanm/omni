@@ -1,28 +1,12 @@
 'use client';
 
-import { Breadcrumb } from '@/components/organisms/layout/Breadcrumb';
-import { SidebarProvider } from '@/components/organisms/layout/SidebarProvider';
 import { useSWRegister } from '@/hooks/useSWRegister';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { usePathname } from 'next/navigation';
 import { FC, ReactNode, useState } from 'react';
 
-const LayoutContent: FC<{ children: ReactNode }> = ({ children = <></> }) => {
-  const pathname = usePathname();
-
-  if (pathname === '/apps') {
-    return <div className='min-h-screen'>{children}</div>;
-  }
-
-  return (
-    <div className='bg-base-100 text-base-content flex h-screen w-screen overflow-hidden'>
-      <main className='border-base-300 flex h-screen flex-1 flex-col border-r'>
-        <div className='flex-1 overflow-y-auto'>{children}</div>
-        <Breadcrumb />
-      </main>
-    </div>
-  );
-};
+const LayoutContent: FC<{ children: ReactNode }> = ({ children = <></> }) => (
+  <div className='bg-base-100 text-base-content min-h-screen'>{children}</div>
+);
 
 const RootLayoutClient: FC<{ children: ReactNode }> = ({ children }) => {
   const [queryClient] = useState(() => new QueryClient());
@@ -30,9 +14,7 @@ const RootLayoutClient: FC<{ children: ReactNode }> = ({ children }) => {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SidebarProvider>
-        <LayoutContent>{children}</LayoutContent>
-      </SidebarProvider>
+      <LayoutContent>{children}</LayoutContent>
     </QueryClientProvider>
   );
 };

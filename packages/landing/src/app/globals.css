@@ -113,11 +113,6 @@ body {
   display: none;
 }
 
-/* office suite is dark-locked — hide the navbar theme toggle there */
-html.office-lock button:has(.theme-icon-moon) {
-  display: none;
-}
-
 canvas {
   @apply fixed inset-0 block;
 }

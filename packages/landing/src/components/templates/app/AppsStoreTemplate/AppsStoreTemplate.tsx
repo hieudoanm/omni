@@ -99,8 +99,8 @@ export const AppsStoreTemplate: FC<AppsStoreTemplateProps> = ({ title, sections,
   const hasAnyResult = filteredSections.some((s) => s.filtered.length > 0);
 
   return (
-    <div className='flex flex-col overflow-hidden'>
-      <main className='flex flex-col items-center overflow-y-auto px-8 py-12'>
+    <div className='flex flex-col'>
+      <main className='flex flex-col items-center px-8 py-12'>
         <p className='text-base-content/30 mb-2 font-mono text-xs tracking-widest uppercase'>
           {today}
         </p>
