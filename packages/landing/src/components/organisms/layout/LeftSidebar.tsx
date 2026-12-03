@@ -3,16 +3,13 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { type FC } from 'react';
-import { PiGear, PiHouse } from 'react-icons/pi';
+import { PiHouse } from 'react-icons/pi';
 
 const LINKS: {
   href: string;
   label: string;
   icon: FC<{ className?: string; size?: number }>;
-}[] = [
-  { href: '/apps', label: 'Home', icon: PiHouse },
-  { href: '/apps/version', label: 'Version', icon: PiGear },
-];
+}[] = [{ href: '/apps', label: 'Home', icon: PiHouse }];
 
 export const LeftSidebar: FC = () => {
   const pathname = usePathname();

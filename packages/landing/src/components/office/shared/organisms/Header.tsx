@@ -31,7 +31,7 @@ export const Header: FC = () => {
       <div className='flex items-center justify-between'>
         <div>
           <Link
-            href='/apps/office'
+            href='/apps'
             className='text-base-content font-display text-sm font-bold tracking-widest uppercase'>
             {APP_NAME}
           </Link>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const AppsLayout = ({ children }: { children: ReactNode }) => {
   return (
-    <div data-theme='omni-dark' className='font-mono'>
+    <div className='font-mono'>
       <RootLayoutClient>{children}</RootLayoutClient>
     </div>
   );

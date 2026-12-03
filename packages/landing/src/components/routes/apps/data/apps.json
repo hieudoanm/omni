@@ -403,5 +403,92 @@
       }
     ],
     "id": "mini-apps"
+  },
+  {
+    "label": "Office",
+    "items": [
+      {
+        "label": "Calendar",
+        "description": "A calendar productivity app with multiple views",
+        "icon": "PiCalendarBlank",
+        "type": "app",
+        "typeId": "App",
+        "sectionId": "office",
+        "toolId": "calendar"
+      },
+      {
+        "label": "CSV",
+        "description": "A minimal spreadsheet editor for CSV files",
+        "icon": "PiTable",
+        "type": "app",
+        "typeId": "App",
+        "sectionId": "office",
+        "toolId": "csv"
+      },
+      {
+        "label": "Markdown",
+        "description": "A minimal Obsidian-style markdown knowledge base",
+        "icon": "PiMarkdownLogo",
+        "type": "app",
+        "typeId": "App",
+        "sectionId": "office",
+        "toolId": "md"
+      },
+      {
+        "label": "Tasks",
+        "description": "A full kanban board for planning and tracking work",
+        "icon": "PiListChecks",
+        "type": "app",
+        "typeId": "App",
+        "sectionId": "office",
+        "toolId": "tasks"
+      },
+      {
+        "label": "Keynotes",
+        "description": "An offline-first presentation editor for slides and decks",
+        "icon": "PiPresentation",
+        "type": "app",
+        "typeId": "App",
+        "sectionId": "office",
+        "toolId": "keynotes"
+      },
+      {
+        "label": "Lite Calendar",
+        "description": "A lite calendar with essential monthly views",
+        "icon": "PiCalendarBlank",
+        "type": "app",
+        "typeId": "App",
+        "sectionId": "office",
+        "toolId": "lite/calendar"
+      },
+      {
+        "label": "Lite CSV",
+        "description": "A lite spreadsheet editor for CSV files",
+        "icon": "PiTable",
+        "type": "app",
+        "typeId": "App",
+        "sectionId": "office",
+        "toolId": "lite/csv"
+      },
+      {
+        "label": "Lite Markdown",
+        "description": "A lite markdown editor with live preview",
+        "icon": "PiMarkdownLogo",
+        "type": "app",
+        "typeId": "App",
+        "sectionId": "office",
+        "toolId": "lite/md"
+      },
+      {
+        "label": "Lite Tasks",
+        "description": "A lite to-do list for quick task tracking",
+        "icon": "PiListChecks",
+        "type": "app",
+        "typeId": "App",
+        "sectionId": "office",
+        "toolId": "lite/tasks"
+      }
+    ],
+    "id": "office"
   }
 ]
