@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import type { SlideObject } from '@/types/keynotes/deck';
-import { useDeck } from '@/components/office/keynotes/organisms/DeckProvider';
+import { useDeck } from '@/components/routes/apps/office/keynotes/organisms/DeckProvider';
 import { matchShortcut } from '@/lib/office/keynotes/shortcuts';
 
 const isEditableTarget = (el: EventTarget | null): boolean => {

@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { DeckProvider, useDeck } from '@/components/office/keynotes/organisms/DeckProvider';
+import {
+  DeckProvider,
+  useDeck,
+} from '@/components/routes/apps/office/keynotes/organisms/DeckProvider';
 import { useObjectKeyboard } from '@/hooks/office/keynotes/useObjectKeyboard';
 import { newDeck, newSlide, newTextObject } from '@/lib/office/keynotes/deckFactory';
 import { themeById } from '@/data/office/keynotes/themes';

@@ -1,6 +1,6 @@
 [
   {
-    "label": "Bored",
+    "label": "Mini-Apps",
     "items": [
       {
         "label": "Research",
@@ -8,7 +8,7 @@
         "icon": "PiMagnifyingGlass",
         "type": "app",
         "typeId": "App",
-        "sectionId": "bored",
+        "sectionId": "mini-apps",
         "toolId": "research"
       },
       {
@@ -17,7 +17,7 @@
         "icon": "PiNotebook",
         "type": "app",
         "typeId": "App",
-        "sectionId": "bored",
+        "sectionId": "mini-apps",
         "toolId": "develop"
       },
       {
@@ -26,7 +26,7 @@
         "icon": "PiWrench",
         "type": "app",
         "typeId": "App",
-        "sectionId": "bored",
+        "sectionId": "mini-apps",
         "toolId": "build"
       },
       {
@@ -35,7 +35,7 @@
         "icon": "PiRocketLaunch",
         "type": "app",
         "typeId": "App",
-        "sectionId": "bored",
+        "sectionId": "mini-apps",
         "toolId": "ship"
       },
       {
@@ -44,7 +44,7 @@
         "icon": "PiSparkle",
         "type": "app",
         "typeId": "App",
-        "sectionId": "bored",
+        "sectionId": "mini-apps",
         "toolId": "vibe-slot-code"
       },
       {
@@ -53,37 +53,25 @@
         "icon": "PiSmileyMelting",
         "type": "app",
         "typeId": "App",
-        "sectionId": "bored",
+        "sectionId": "mini-apps",
         "toolId": "weird-search"
-      }
-    ],
-    "id": "bored"
-  },
-  {
-    "label": "Calculator",
-    "items": [
+      },
       {
         "label": "Inflation",
         "description": "Calculator",
         "icon": "PiMoney",
         "type": "app",
         "typeId": "App",
-        "sectionId": "calculator",
+        "sectionId": "mini-apps",
         "toolId": "inflation"
-      }
-    ],
-    "id": "calculator"
-  },
-  {
-    "label": "Data - Excel",
-    "items": [
+      },
       {
         "label": "Excel to PDF",
         "description": "Excel → PDF",
         "icon": "PiFileText",
         "type": "app",
         "typeId": "App",
-        "sectionId": "data-excel",
+        "sectionId": "mini-apps",
         "toolId": "excel-to-pdf"
       },
       {
@@ -92,7 +80,7 @@
         "icon": "PiArrowsClockwise",
         "type": "app",
         "typeId": "App",
-        "sectionId": "data-excel",
+        "sectionId": "mini-apps",
         "toolId": "excel-to-xml"
       },
       {
@@ -101,22 +89,16 @@
         "icon": "PiScissors",
         "type": "app",
         "typeId": "App",
-        "sectionId": "data-excel",
+        "sectionId": "mini-apps",
         "toolId": "split-excel"
-      }
-    ],
-    "id": "data-excel"
-  },
-  {
-    "label": "Data - XML",
-    "items": [
+      },
       {
         "label": "JSON to XML",
         "description": "JSON → XML",
         "icon": "PiArrowsClockwise",
         "type": "app",
         "typeId": "App",
-        "sectionId": "data-xml",
+        "sectionId": "mini-apps",
         "toolId": "json-to-xml"
       },
       {
@@ -125,7 +107,7 @@
         "icon": "PiArrowsClockwise",
         "type": "app",
         "typeId": "App",
-        "sectionId": "data-xml",
+        "sectionId": "mini-apps",
         "toolId": "xml-to-excel"
       },
       {
@@ -134,22 +116,16 @@
         "icon": "PiArrowsClockwise",
         "type": "app",
         "typeId": "App",
-        "sectionId": "data-xml",
+        "sectionId": "mini-apps",
         "toolId": "xml-to-json"
-      }
-    ],
-    "id": "data-xml"
-  },
-  {
-    "label": "Developer",
-    "items": [
+      },
       {
         "label": "Diff",
         "description": "Text Comparison",
         "icon": "PiNotePencil",
         "type": "app",
         "typeId": "App",
-        "sectionId": "developer",
+        "sectionId": "mini-apps",
         "toolId": "text-diff"
       },
       {
@@ -158,7 +134,7 @@
         "icon": "PiLink",
         "type": "app",
         "typeId": "App",
-        "sectionId": "developer",
+        "sectionId": "mini-apps",
         "toolId": "proxy"
       },
       {
@@ -167,7 +143,7 @@
         "icon": "PiLink",
         "type": "app",
         "typeId": "App",
-        "sectionId": "developer",
+        "sectionId": "mini-apps",
         "toolId": "text-url-tracer"
       },
       {
@@ -176,22 +152,16 @@
         "icon": "PiKey",
         "type": "app",
         "typeId": "App",
-        "sectionId": "developer",
+        "sectionId": "mini-apps",
         "toolId": "uuid"
-      }
-    ],
-    "id": "developer"
-  },
-  {
-    "label": "Editors",
-    "items": [
+      },
       {
         "label": "JSON Schema",
         "description": "Validator",
         "icon": "PiFileText",
         "type": "app",
         "typeId": "App",
-        "sectionId": "editors",
+        "sectionId": "mini-apps",
         "toolId": "json-schema"
       },
       {
@@ -200,7 +170,7 @@
         "icon": "PiFileText",
         "type": "app",
         "typeId": "App",
-        "sectionId": "editors",
+        "sectionId": "mini-apps",
         "toolId": "manifest"
       },
       {
@@ -209,22 +179,16 @@
         "icon": "PiPresentation",
         "type": "app",
         "typeId": "App",
-        "sectionId": "editors",
+        "sectionId": "mini-apps",
         "toolId": "slides"
-      }
-    ],
-    "id": "editors"
-  },
-  {
-    "label": "Trivia",
-    "items": [
+      },
       {
         "label": "Palindrome",
         "description": "Palindrome",
         "icon": "PiRepeat",
         "type": "app",
         "typeId": "App",
-        "sectionId": "trivia",
+        "sectionId": "mini-apps",
         "toolId": "palindrome"
       },
       {
@@ -233,7 +197,7 @@
         "icon": "PiBook",
         "type": "app",
         "typeId": "App",
-        "sectionId": "trivia",
+        "sectionId": "mini-apps",
         "toolId": "pokedex"
       },
       {
@@ -242,22 +206,16 @@
         "icon": "PiQuestion",
         "type": "app",
         "typeId": "App",
-        "sectionId": "trivia",
+        "sectionId": "mini-apps",
         "toolId": "quizify"
-      }
-    ],
-    "id": "trivia"
-  },
-  {
-    "label": "Utilities",
-    "items": [
+      },
       {
         "label": "Create ZIP",
         "description": "Zip Files",
         "icon": "PiFileText",
         "type": "app",
         "typeId": "App",
-        "sectionId": "utilities",
+        "sectionId": "mini-apps",
         "toolId": "create-zip"
       },
       {
@@ -266,15 +224,9 @@
         "icon": "PiSmiley",
         "type": "app",
         "typeId": "App",
-        "sectionId": "utilities",
+        "sectionId": "mini-apps",
         "toolId": "emojis"
-      }
-    ],
-    "id": "utilities"
-  },
-  {
-    "label": "Mini-Apps",
-    "items": [
+      },
       {
         "label": "Sphere",
         "description": "Interactive particle globe",
