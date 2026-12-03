@@ -1,14 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="#f8fafc"/>
-  <g transform="translate(80 195) scale(0.2857)">
-  <rect width="420" height="420" fill="#6FA8F5" rx="72"/>
-  <g transform="translate(84.00 84.00) scale(0.4922)" fill="#E6E8ED">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#E6E8ED" stroke-opacity=".045"/>
+    </pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B1E26"/>
+      <stop offset="1" stop-color="#14161B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
+    <text x="76" y="75" font-size="17" font-weight="700" letter-spacing="3">OMNI</text>
+    <text x="1204" y="75" text-anchor="end" font-size="12" letter-spacing="2" fill="#7D8492">HIEUDOANM.GITHUB.IO</text>
+  </g>
+  <path d="M76 100H1204" stroke="#E6E8ED" stroke-opacity=".18"/>
+
+  <!-- Logo -->
+  <g transform="translate(75 105) scale(0.95)">
+<g transform="translate(84.00 84.00) scale(0.4922)" fill="#E6E8ED">
     <path d="M78.6 5C69.1-2.4 55.6-1.5 47 7L7 47c-8.5 8.5-9.4 22-2.1 31.6l80 104c4.5 5.9 11.6 9.4 19 9.4l54.1 0 109 109c-14.7 29-10 65.4 14.3 89.6l112 112c12.5 12.5 32.8 12.5 45.3 0l64-64c12.5-12.5 12.5-32.8 0-45.3l-112-112c-24.2-24.2-60.6-29-89.6-14.3l-109-109 0-54.1c0-7.5-3.5-14.5-9.4-19L78.6 5zM19.9 396.1C7.2 408.8 0 426.1 0 444.1C0 481.6 30.4 512 67.9 512c18 0 35.3-7.2 48-19.9L233.7 374.3c-7.8-20.9-9-43.6-3.6-65.1l-61.7-61.7L19.9 396.1zM512 144c0-10.5-1.1-20.7-3.2-30.5c-2.4-11.2-16.1-14.1-24.2-6l-63.9 63.9c-3 3-7.1 4.7-11.3 4.7L352 176c-8.8 0-16-7.2-16-16l0-57.4c0-4.2 1.7-8.3 4.7-11.3l63.9-63.9c8.1-8.1 5.2-21.8-6-24.2C388.7 1.1 378.5 0 368 0C288.5 0 224 64.5 224 144l0 .8 85.3 85.3c36-9.1 75.8 .5 104 28.7L429 274.5c49-23 83-72.8 83-130.5zM56 432a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/>
   </g>
-</g>
-  <text x="240" y="270" font-family="Inter, Helvetica, Arial, sans-serif" font-size="76" font-weight="700" fill="#03303b">omni</text>
-  <text x="242" y="335" font-family="Inter, Helvetica, Arial, sans-serif" font-size="32" fill="#4b5563">One codebase — Android, iOS, CLI, browser, VS Code.</text>
-  <rect x="80" y="410" width="1040" height="2" fill="#e5e7eb"/>
-  <text x="82" y="470" font-family="ui-monospace, Menlo, monospace" font-size="26" fill="#6b7280">rust · android · ios · nfc</text>
-  <text x="82" y="520" font-family="Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#6FA8F5">hieudoanm.github.io/omni/</text>
+  </g>
+
+  <!-- Main -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
+    <text x="490" y="190" font-size="16" letter-spacing="3" fill="#7D8492">MINI-APPS COLLECTION</text>
+    <text x="484" y="280" font-size="76" font-weight="700" letter-spacing="-4">omni</text>
+    <text x="490" y="350" font-size="23" fill="#B0B5C0">One codebase — Android, iOS, CLI, browser, VS</text>
+    <text x="490" y="386" font-size="23" fill="#B0B5C0">Code.</text>
+  </g>
+
+  <!-- Footer -->
+  <path d="M76 570H1204" stroke="#E6E8ED" stroke-opacity=".18"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#7D8492" letter-spacing="1.5">
+    <text x="76" y="598">rust · android · ios · nfc</text>
+    <text x="1204" y="598" text-anchor="end">HIEUDOANM.GITHUB.IO/OMNI/</text>
+  </g>
 </svg>
