@@ -122,11 +122,10 @@ omni/
 ├── turbo.json                    # Turborepo config
 ├── pnpm-workspace.yaml           # packages/**
 ├── package.json                  # Root scripts: format, lint, test, build
+├── crates/
+│   ├── omni-core/                # agent harness, MCP tools, CLI command modules
+│   └── omni-cli/                 # `omni` binary + hieudoanm agent/tools (Rust + clap)
 ├── packages/
-│   ├── cli/                      # Rust + clap
-│   │   ├── src/                  # cli.rs + modules (games, casino, telegram)
-│   │   ├── Makefile              # format/lint/test/build/build-all/install/clean
-│   │   └── package.json          # @omni/cli
 │   └── landing/                  # Next.js 16 mini-apps collection → GitHub Pages
 │       ├── src/app/apps/         # /apps store + (products) mini-app routes
 │       ├── src/components/routes/apps/data/apps.csv  # app/bookmark source of truth
