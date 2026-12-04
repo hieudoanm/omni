@@ -369,15 +369,6 @@
         "toolId": "calendar"
       },
       {
-        "label": "CSV",
-        "description": "A minimal spreadsheet editor for CSV files",
-        "icon": "PiTable",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "office",
-        "toolId": "csv"
-      },
-      {
         "label": "Tasks",
         "description": "A full kanban board for planning and tracking work",
         "icon": "PiListChecks",
@@ -403,15 +394,6 @@
         "typeId": "App",
         "sectionId": "office",
         "toolId": "lite/calendar"
-      },
-      {
-        "label": "Lite CSV",
-        "description": "A lite spreadsheet editor for CSV files",
-        "icon": "PiTable",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "office",
-        "toolId": "lite/csv"
       },
       {
         "label": "Lite Tasks",
