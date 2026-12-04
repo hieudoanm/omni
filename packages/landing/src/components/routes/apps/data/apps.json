@@ -378,15 +378,6 @@
         "toolId": "csv"
       },
       {
-        "label": "Markdown",
-        "description": "A minimal Obsidian-style markdown knowledge base",
-        "icon": "PiMarkdownLogo",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "office",
-        "toolId": "md"
-      },
-      {
         "label": "Tasks",
         "description": "A full kanban board for planning and tracking work",
         "icon": "PiListChecks",
@@ -421,15 +412,6 @@
         "typeId": "App",
         "sectionId": "office",
         "toolId": "lite/csv"
-      },
-      {
-        "label": "Lite Markdown",
-        "description": "A lite markdown editor with live preview",
-        "icon": "PiMarkdownLogo",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "office",
-        "toolId": "lite/md"
       },
       {
         "label": "Lite Tasks",
