@@ -41,8 +41,8 @@ pub fn run(args: &AnnotateArgs) -> Result<()> {
         "Type" => "Annot",
         "Subtype" => "FreeText",
         "Rect" => vec![
-            Object::Real(args.x as f32), Object::Real(args.y as f32),
-            Object::Real((args.x + 200.0) as f32), Object::Real((args.y + 30.0) as f32),
+            Object::Real(args.x), Object::Real(args.y),
+            Object::Real(args.x + 200.0), Object::Real(args.y + 30.0),
         ],
         "Contents" => Object::string_literal(args.text.as_str()),
         "DA" => Object::string_literal(format!("/Helv {} Tf 0 g", args.size).as_str()),

@@ -73,7 +73,7 @@ pub fn page_ids(doc: &Document, spec: &str) -> Result<Vec<ObjectId>> {
 pub fn obj_num(o: &Object) -> Option<f64> {
     match o {
         Object::Integer(i) => Some(*i as f64),
-        Object::Real(f) => Some(*f as f64),
+        Object::Real(f) => Some(*f),
         _ => None,
     }
 }
@@ -97,10 +97,10 @@ pub fn set_page_box(page: &mut lopdf::Dictionary, key: &[u8], b: [f64; 4]) {
     page.set(
         key,
         Object::Array(vec![
-            Object::Real(b[0] as f32),
-            Object::Real(b[1] as f32),
-            Object::Real(b[2] as f32),
-            Object::Real(b[3] as f32),
+            Object::Real(b[0]),
+            Object::Real(b[1]),
+            Object::Real(b[2]),
+            Object::Real(b[3]),
         ]),
     );
 }
