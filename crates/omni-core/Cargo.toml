@@ -16,7 +16,7 @@ futures = "=0.3.34"
 ratatui = "=0.30.2"
 crossterm = "=0.29.0"
 rand = "=0.10.4"
-ureq = { version = "=3.5.2", features = ["json"] }
+ureq = { version = "=3.6.0", features = ["json"] }
 
 # toolbox command modules (src/tools)
 base64 = "=0.23.1"
