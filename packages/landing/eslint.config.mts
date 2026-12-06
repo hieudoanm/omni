@@ -2,18 +2,20 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
 
-const eslintConfig = defineConfig([
+export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
   globalIgnores([
-    // Default ignores of eslint-config-next:
     '.next/**',
+    'node_modules/**',
+    'public/**',
     'out/**',
     'build/**',
+    'coverage/**',
+    'test-results/**',
+    'playwright-report/**',
+    'videos/**',
     'next-env.d.ts',
-    'jest.config.ts',
-    'jest.setup.ts',
   ]),
   {
     // Vendored from hieudoanm.github.io docs app — keep its own lint baseline.
@@ -40,5 +42,3 @@ const eslintConfig = defineConfig([
     },
   },
 ]);
-
-export default eslintConfig;
