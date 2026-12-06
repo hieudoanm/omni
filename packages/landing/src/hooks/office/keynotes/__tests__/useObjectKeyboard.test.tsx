@@ -212,6 +212,11 @@ describe('useObjectKeyboard', () => {
       await waitFor(() => expect(screen.getByTestId('selected')).toHaveTextContent('kb-obj-1'));
       fire('g', { metaKey: true });
       await waitFor(() => expect(screen.getByTestId('selected')).toHaveTextContent(''));
+      await waitFor(() => expect(screen.getByTestId('objects')).toHaveTextContent('4'));
+      fire('a', { metaKey: true });
+      await waitFor(() => expect(screen.getByTestId('selected')).toHaveTextContent('kb-obj-1'));
+      fire('g', { metaKey: true, shiftKey: true });
+      await waitFor(() => expect(screen.getByTestId('objects')).toHaveTextContent('3'));
     });
   });
 
