@@ -33,7 +33,7 @@
     "@codemirror/view": "6.44.2",
     "@e965/xlsx": "0.20.3",
     "@tanstack/react-query": "5.108.6",
-    "chart.js": "4.6.2",
+    "chart.js": "4.6.3",
     "codemirror": "6.0.2",
     "file-saver": "2.0.5",
     "github-markdown-css": "5.9.0",
