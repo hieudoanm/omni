@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { SlideObject } from '@/types/keynotes/deck';
 import { useDeck } from '@/components/routes/apps/office/keynotes/organisms/DeckProvider';
 import { matchShortcut } from '@/lib/office/keynotes/shortcuts';
@@ -22,26 +22,32 @@ const cycleSelection = (ids: string[], active: string[], step: number): string[]
 };
 
 export const useObjectKeyboard = () => {
-  const {
-    activeSlide,
-    selectedObjectIds,
-    setSelection,
-    deleteObject,
-    duplicateSelected,
-    groupSelected,
-    ungroup,
-    updateObject,
-    updateObjects,
-    undo,
-    redo,
-    saveDeck,
-  } = useDeck();
+  const deck = useDeck();
+  // Mirror the latest deck state into a ref so the single window listener
+  // never runs with a stale closure (keydown can fire between a state commit
+  // and this effect re-subscribing).
+  const latest = useRef(deck);
+  latest.current = deck;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (isEditableTarget(e.target)) return;
       const command = matchShortcut(e);
       if (!command) return;
+      const {
+        activeSlide,
+        selectedObjectIds,
+        setSelection,
+        deleteObject,
+        duplicateSelected,
+        groupSelected,
+        ungroup,
+        updateObject,
+        updateObjects,
+        undo,
+        redo,
+        saveDeck,
+      } = latest.current;
 
       switch (command) {
         case 'undo':
@@ -133,18 +139,5 @@ export const useObjectKeyboard = () => {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [
-    activeSlide,
-    selectedObjectIds,
-    setSelection,
-    deleteObject,
-    duplicateSelected,
-    groupSelected,
-    ungroup,
-    updateObject,
-    updateObjects,
-    undo,
-    redo,
-    saveDeck,
-  ]);
+  }, []);
 };
