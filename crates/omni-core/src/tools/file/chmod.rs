@@ -1,6 +1,7 @@
 use super::internal;
 use anyhow::Result;
 use clap::Args;
+#[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 
 #[derive(Args)]
@@ -17,6 +18,17 @@ pub struct ChmodArgs {
 }
 
 pub fn run(args: &ChmodArgs, json: bool) -> Result<()> {
+    #[cfg(unix)]
+    return run_unix(args, json);
+    #[cfg(not(unix))]
+    {
+        let _ = (args, json);
+        anyhow::bail!("chmod is not supported on this platform")
+    }
+}
+
+#[cfg(unix)]
+fn run_unix(args: &ChmodArgs, json: bool) -> Result<()> {
     let mode = internal::parse_mode(&args.mode)?;
 
     if args.recursive {
@@ -40,6 +52,7 @@ pub fn run(args: &ChmodArgs, json: bool) -> Result<()> {
     Ok(())
 }
 
+#[cfg(unix)]
 fn walk(root: &str) -> Vec<std::path::PathBuf> {
     let mut out = Vec::new();
     let mut stack = vec![std::path::PathBuf::from(root)];
