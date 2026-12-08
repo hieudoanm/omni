@@ -73,6 +73,16 @@ jobs:
               os: macos-latest,
               target: aarch64-apple-darwin
             }
+          - {
+              name: windows-amd64,
+              os: windows-latest,
+              target: x86_64-pc-windows-msvc
+            }
+          - {
+              name: windows-arm64,
+              os: windows-11-arm,
+              target: aarch64-pc-windows-msvc
+            }
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -84,13 +94,27 @@ jobs:
         if: matrix.cross
         run: sudo apt-get install -y gcc-aarch64-linux-gnu
       - name: Build CLI ${{ matrix.name }}
+        if: runner.os != 'Windows'
         run: make build-all PLATFORMS="${{ matrix.target }}"
         working-directory: crates/omni-cli
+      # GNU make is not reliably on PATH on Windows runners — replicate the
+      # Makefile's single-target build directly (host == target there).
+      - name: Build CLI ${{ matrix.name }} (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        working-directory: crates/omni-cli
+        run: |
+          t="${{ matrix.target }}"
+          rustup target add "$t"
+          mkdir -p bin
+          OMNI_VERSION="$(date +%Y.%m.%d.%H.%M.%S)-$(git rev-parse --short HEAD)" \
+            cargo build --release --target "$t"
+          cp "../../target/$t/release/omni.exe" "bin/omni-${{ matrix.name }}.exe"
       - name: Upload CLI binary
         uses: actions/upload-artifact@v7.0.2
         with:
           name: cli-omni-${{ matrix.name }}
-          path: crates/omni-cli/bin/omni-${{ matrix.name }}
+          path: crates/omni-cli/bin/omni-${{ matrix.name }}*
           if-no-files-found: error
           retention-days: 7
 
@@ -141,6 +165,8 @@ jobs:
             dist/cli/omni-linux-arm64
             dist/cli/omni-darwin-amd64
             dist/cli/omni-darwin-arm64
+            dist/cli/omni-windows-amd64.exe
+            dist/cli/omni-windows-arm64.exe
           draft: false
           prerelease: false
           make_latest: true

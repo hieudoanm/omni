@@ -54,8 +54,12 @@ esac
 
 case "$OS" in
   linux|darwin) ;;
+  mingw*|msys*|cygwin*|windows*) OS="windows" ;;
   *) err "Unsupported OS: $OS"; exit 1 ;;
 esac
+
+EXT=""
+[ "$OS" = "windows" ] && EXT=".exe"
 
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   sed -n '2,14p' "$0"
@@ -66,15 +70,15 @@ tmp="$(mktemp "${TMPDIR:-/tmp}/omni.XXXXXX")"
 trap 'rm -f "$tmp"' EXIT
 
 log info "Installing Omni CLI from $REPO@$RELEASE ($OS/$ARCH)"
-log info "Downloading omni-$OS-$ARCH"
+log info "Downloading omni-$OS-$ARCH$EXT"
 curl -fsSL --connect-timeout 10 --max-time 300 \
-  "$BASE_URL/omni-$OS-$ARCH" -o "$tmp"
+  "$BASE_URL/omni-$OS-$ARCH$EXT" -o "$tmp"
 chmod +x "$tmp"
 mkdir -p "$INSTALL_DIR"
-mv "$tmp" "$INSTALL_DIR/omni"
+mv "$tmp" "$INSTALL_DIR/omni$EXT"
 trap - EXIT
 
-log ok "CLI installed to $INSTALL_DIR/omni"
+log ok "CLI installed to $INSTALL_DIR/omni$EXT"
 if [[ ":$PATH:" != *":$INSTALL_DIR:"* ]]; then
   log warn "Add it to your PATH: export PATH=\"$INSTALL_DIR:\$PATH\""
 fi
