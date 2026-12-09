@@ -15,7 +15,7 @@ reqwest = { version = "=0.13.5", features = ["json", "rustls", "stream"], defaul
 futures = "=0.3.34"
 ratatui = "=0.30.2"
 crossterm = "=0.29.0"
-rand = "=0.10.4"
+rand = "=0.10.5"
 ureq = { version = "=3.6.0", features = ["json"] }
 
 # toolbox command modules (src/tools)
