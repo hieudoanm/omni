@@ -51,7 +51,7 @@ pkcs1 = "=0.8.0"
 spki = { version = "=0.8.1", features = ["pem"] }
 image = "=0.25.8"
 rxing = "=0.9.4"
-p521 = "=0.14.0"
+p521 = "=0.14.1"
 ecdsa = "=0.17.1"
 elliptic-curve = "=0.14.3"
 imageproc = "=0.27.0"
