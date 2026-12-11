@@ -20,7 +20,7 @@ ureq = { version = "=3.6.0", features = ["json"] }
 
 # toolbox command modules (src/tools)
 base64 = "=0.23.1"
-chrono = { version = "=0.4.45", features = ["clock"] }
+chrono = { version = "=0.4.46", features = ["clock"] }
 dirs = "=7.0.0"
 shakmaty = "=0.30.3"
 serde_yml = "=0.0.13"
