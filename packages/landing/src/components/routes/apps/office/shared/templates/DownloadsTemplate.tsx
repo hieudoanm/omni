@@ -150,7 +150,7 @@ const ModeToggle: FC<ModeToggleProps> = ({ isMinimal, onToggle }) => (
     type='button'
     onClick={onToggle}
     aria-label={`Switch to ${isMinimal ? 'full' : 'minimal'} view`}
-    className='btn btn-outline btn-sm gap-1.5'>
+    className='btn btn-ghost btn-sm gap-1.5'>
     {isMinimal ? <FiLayout className='h-3.5 w-3.5' /> : <FiGrid className='h-3.5 w-3.5' />}
     {isMinimal ? 'Full view' : 'Minimal view'}
   </button>

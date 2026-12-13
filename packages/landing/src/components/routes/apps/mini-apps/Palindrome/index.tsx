@@ -170,7 +170,7 @@ export const Palindrome: FC<{ onClose: () => void }> = ({ onClose }) => {
           <button
             key={item.id}
             onClick={() => moveToDrop(item.id)}
-            className='btn btn-sm btn-outline h-10 w-10 p-0 text-base font-normal'>
+            className='btn btn-sm btn-ghost h-10 w-10 p-0 text-base font-normal'>
             {item.l.toUpperCase()}
           </button>
         ))}

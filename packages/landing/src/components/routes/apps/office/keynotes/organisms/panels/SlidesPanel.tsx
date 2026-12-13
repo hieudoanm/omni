@@ -106,14 +106,14 @@ export const SlidesPanel: FC = () => {
         <button
           type='button'
           onClick={() => setSections((s) => [...s, newSection()])}
-          className='btn btn-outline btn-sm gap-1'
+          className='btn btn-ghost btn-sm gap-1'
           title='New section'>
           <FiFolder />
         </button>
         <button
           type='button'
           onClick={() => setReuseOpen(true)}
-          className='btn btn-outline btn-sm gap-1'
+          className='btn btn-ghost btn-sm gap-1'
           title='Reuse slides from other decks'>
           <FiCopy />
         </button>

@@ -190,7 +190,7 @@ export const AnimationsPanel: FC = () => {
             <button
               type='button'
               onClick={() => setObjectAnimation(first.id, defaultAnimation('entrance'))}
-              className='btn btn-outline btn-sm gap-1'>
+              className='btn btn-ghost btn-sm gap-1'>
               <FiPlus /> Add entrance animation
             </button>
           )}

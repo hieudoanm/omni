@@ -32,9 +32,7 @@ export const UUID: FC<{ onClose: () => void }> = ({ onClose }) => {
   return (
     <>
       <div className='mb-2 flex justify-end'>
-        <button
-          onClick={regenerateAll}
-          className='btn btn-outline btn-xs font-mono tracking-widest'>
+        <button onClick={regenerateAll} className='btn btn-ghost btn-xs font-mono tracking-widest'>
           ↺ All
         </button>
       </div>

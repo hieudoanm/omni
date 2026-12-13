@@ -21,7 +21,7 @@ export const IconButton: FC<
     } text-base-content/80 hover:text-base-content ${
       active ? 'bg-primary/15 text-primary' : ''
     } ${variant === 'primary' ? 'btn-primary' : ''} ${
-      variant === 'danger' ? 'btn-error btn-outline' : ''
+      variant === 'danger' ? 'btn-error btn-ghost' : ''
     } ${className ?? ''}`}
     {...rest}>
     <Icon className={size === 'sm' ? 'size-3.5' : 'size-4.5'} />

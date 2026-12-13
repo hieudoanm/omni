@@ -130,7 +130,7 @@ export const Quizify: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                       {score} / {questions.length}
                     </span>
                   </div>
-                  <button className='btn btn-outline w-full' onClick={() => resetQuiz(questions)}>
+                  <button className='btn btn-ghost w-full' onClick={() => resetQuiz(questions)}>
                     Reset Quiz
                   </button>
                   <div className='text-xs opacity-60'>Keyboard: R Y B G • → Next</div>

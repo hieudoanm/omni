@@ -48,7 +48,7 @@ export const FooterControls: FC = () => {
       <button
         type='button'
         onClick={() => fileRef.current?.click()}
-        className='btn btn-outline btn-xs gap-1'>
+        className='btn btn-ghost btn-xs gap-1'>
         <FiUpload className='size-3.5' /> Upload logo…
       </button>
       <input

@@ -112,7 +112,7 @@ const GradientStopsEditor: FC<{
       ))}
       <button
         type='button'
-        className='btn btn-outline btn-xs w-fit'
+        className='btn btn-ghost btn-xs w-fit'
         onClick={() => onChange([...stops, { color: '#ffffff', offset: 0.5 }])}>
         Add stop
       </button>
@@ -509,7 +509,7 @@ export const FormatPanel: FC = () => {
                 key={p.label}
                 type='button'
                 onClick={() => applyPreset(i)}
-                className='btn btn-outline btn-xs'>
+                className='btn btn-ghost btn-xs'>
                 {p.label}
               </button>
             ))}
@@ -1146,13 +1146,13 @@ export const FormatPanel: FC = () => {
               <button
                 type='button'
                 onClick={() => setDeckSize(1800, 1013)}
-                className='btn btn-outline btn-xs'>
+                className='btn btn-ghost btn-xs'>
                 16:9
               </button>
               <button
                 type='button'
                 onClick={() => setDeckSize(1350, 1013)}
-                className='btn btn-outline btn-xs'>
+                className='btn btn-ghost btn-xs'>
                 4:3
               </button>
             </div>
@@ -1164,7 +1164,7 @@ export const FormatPanel: FC = () => {
                   if (currentDeck.width >= currentDeck.height)
                     setDeckSize(currentDeck.height, currentDeck.width);
                 }}
-                className={`btn btn-outline btn-xs ${currentDeck.width < currentDeck.height ? 'btn-primary' : ''}`}>
+                className={`btn btn-ghost btn-xs ${currentDeck.width < currentDeck.height ? 'btn-primary' : ''}`}>
                 Portrait
               </button>
               <button
@@ -1173,7 +1173,7 @@ export const FormatPanel: FC = () => {
                   if (currentDeck.width < currentDeck.height)
                     setDeckSize(currentDeck.height, currentDeck.width);
                 }}
-                className={`btn btn-outline btn-xs ${currentDeck.width >= currentDeck.height ? 'btn-primary' : ''}`}>
+                className={`btn btn-ghost btn-xs ${currentDeck.width >= currentDeck.height ? 'btn-primary' : ''}`}>
                 Landscape
               </button>
             </div>

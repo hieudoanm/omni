@@ -48,7 +48,7 @@ export const SlideBackgroundPicker: FC<{
                     : { type: 'image', imageUrl: '', opacity: 1 },
               )
             }
-            className={`btn btn-xs flex-1 ${type === t.value ? 'btn-primary' : 'btn-outline'}`}>
+            className={`btn btn-xs flex-1 ${type === t.value ? 'btn-primary' : 'btn-ghost'}`}>
             {t.label}
           </button>
         ))}
@@ -102,7 +102,7 @@ export const SlideBackgroundPicker: FC<{
           <button
             type='button'
             onClick={() => fileRef.current?.click()}
-            className='btn btn-outline btn-xs'>
+            className='btn btn-ghost btn-xs'>
             Upload image…
           </button>
           <input

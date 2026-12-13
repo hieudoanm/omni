@@ -40,7 +40,7 @@ export const JsonToXml: FC<{ onClose: () => void }> = ({ onClose }) => {
             Convert to XML
           </button>
           <button
-            className='btn btn-outline btn-sm'
+            className='btn btn-ghost btn-sm'
             disabled={!output}
             onClick={() =>
               downloadBlob(new Blob([output], { type: 'application/xml' }), 'output.xml')

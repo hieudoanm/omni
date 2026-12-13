@@ -53,7 +53,7 @@ export const DaysCountModal: FC = () => {
                 />
               </div>
               <button
-                className='btn btn-outline btn-sm mb-0.5'
+                className='btn btn-ghost btn-sm mb-0.5'
                 onClick={() => setFromDate(todayString())}>
                 Today
               </button>
@@ -72,7 +72,7 @@ export const DaysCountModal: FC = () => {
                 />
               </div>
               <button
-                className='btn btn-outline btn-sm mb-0.5'
+                className='btn btn-ghost btn-sm mb-0.5'
                 onClick={() => setToDate(todayString())}>
                 Today
               </button>

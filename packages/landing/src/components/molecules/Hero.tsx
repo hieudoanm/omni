@@ -41,7 +41,7 @@ const Hero: FC<HeroProps> = ({ title, description, primary, secondary, stats, ch
         <p className='text-base-content/60 mt-6 max-w-xl text-xl'>{description}</p>
         <div className='mt-8 flex flex-wrap justify-start gap-3'>
           <HeroButton link={primary} className='btn btn-primary btn-lg' />
-          {secondary && <HeroButton link={secondary} className='btn btn-outline btn-lg' />}
+          {secondary && <HeroButton link={secondary} className='btn btn-ghost btn-lg' />}
         </div>
         <dl className='mt-10 grid grid-cols-3 gap-6'>
           {stats.map((stat) => (

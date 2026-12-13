@@ -55,7 +55,7 @@ export const ImportMenu: FC = () => {
 
   return (
     <div className='dropdown dropdown-end'>
-      <button type='button' tabIndex={0} className='btn btn-outline gap-1.5' disabled={busy}>
+      <button type='button' tabIndex={0} className='btn btn-ghost gap-1.5' disabled={busy}>
         {busy ? <FiLoader className='size-4 animate-spin' /> : <FiDownload className='size-4' />}
         Import
       </button>

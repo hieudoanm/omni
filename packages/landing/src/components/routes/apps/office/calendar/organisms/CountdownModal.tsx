@@ -68,7 +68,7 @@ export const CountdownModal: FC = () => {
 
             <button
               onClick={() => setEditing((v) => !v)}
-              className={`btn btn-outline btn-xs mb-2 font-mono tracking-widest ${editing ? 'btn-primary' : ''}`}>
+              className={`btn btn-ghost btn-xs mb-2 font-mono tracking-widest ${editing ? 'btn-primary' : ''}`}>
               {editing ? 'Cancel' : 'Edit'}
             </button>
           </div>

@@ -69,7 +69,7 @@ export const RecordSpin: FC<RecordSpinProps> = ({ captureRef, spin, spinning }) 
       ) : (
         <button
           onClick={() => void startRecording()}
-          className='btn btn-outline btn-sm'
+          className='btn btn-ghost btn-sm'
           title='Record this spin as a video'>
           <PiVideoCamera className='h-4 w-4' /> Record spin
         </button>
@@ -98,7 +98,7 @@ export const RecordSpin: FC<RecordSpinProps> = ({ captureRef, spin, spinning }) 
                 <button onClick={handleDownload} className='btn btn-primary btn-sm'>
                   <PiDownloadSimple className='h-4 w-4' /> Download
                 </button>
-                <button onClick={() => void handleShare()} className='btn btn-outline btn-sm'>
+                <button onClick={() => void handleShare()} className='btn btn-ghost btn-sm'>
                   <PiShareNetwork className='h-4 w-4' /> Share
                 </button>
                 <button onClick={clearRecording} className='btn btn-ghost btn-sm'>

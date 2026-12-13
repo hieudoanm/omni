@@ -2,14 +2,14 @@
 
 @plugin 'daisyui' {
   themes:
-    omni-dark --default,
-    omni-light;
+    omni-light --default,
+    omni-dark;
 }
 
 /* Omni HUD theme — dark navy/cyan baseline for /apps. */
 @plugin 'daisyui/theme' {
   name: 'omni-dark';
-  default: true;
+  default: false;
   prefersdark: true;
   color-scheme: 'dark';
   --color-base-100: oklch(0.14 0 0);
@@ -44,7 +44,7 @@
 
 @plugin 'daisyui/theme' {
   name: 'omni-light';
-  default: false;
+  default: true;
   prefersdark: false;
   color-scheme: 'light';
   --color-base-100: oklch(1 0 0);

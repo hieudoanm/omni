@@ -79,7 +79,7 @@ export const ThemePanel: FC = () => {
                     opacity: 1,
                   });
                 }}
-                className={`btn btn-outline btn-xs ${
+                className={`btn btn-ghost btn-xs ${
                   theme.colors.background === v.background ? 'btn-primary' : ''
                 }`}
                 style={{

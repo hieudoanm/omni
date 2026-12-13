@@ -64,7 +64,7 @@ export const MasterPanel: FC = () => {
       </p>
 
       {master.placeholders.length === 0 && (
-        <button type='button' onClick={seedDefault} className='btn btn-outline btn-xs'>
+        <button type='button' onClick={seedDefault} className='btn btn-ghost btn-xs'>
           Seed default master
         </button>
       )}
@@ -138,7 +138,7 @@ export const MasterPanel: FC = () => {
         </div>
       ))}
 
-      <button type='button' onClick={addPlaceholder} className='btn btn-outline btn-xs gap-1'>
+      <button type='button' onClick={addPlaceholder} className='btn btn-ghost btn-xs gap-1'>
         <FiPlus className='size-3.5' /> Add placeholder
       </button>
 
