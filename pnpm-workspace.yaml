@@ -8,4 +8,4 @@ allowBuilds:
   '@parcel/watcher': true
 
 overrides:
-  'minimatch@^3': '11.0.13'
+  'minimatch@^3': '11.0.18'
