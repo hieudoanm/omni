@@ -281,8 +281,8 @@ importers:
         specifier: 5.9.0
         version: 5.9.0
       html2canvas-pro:
-        specifier: 2.6.6
-        version: 2.6.6
+        specifier: 2.6.8
+        version: 2.6.8
       idb:
         specifier: 8.0.4
         version: 8.0.4
@@ -2306,9 +2306,8 @@ packages:
     resolution: {integrity: sha512-UikN5yr7xsCDAq87Or5or0PAlD3HJJOKVzM05az588WnpDJ4Ux7a2A53Qi6gofGg2/EtvF/H4hCi/TXfCW4Y6w==}
     engines: {node: ^22.13.0 || >=24.0.0}
 
-  html2canvas-pro@2.6.6:
-    resolution: {integrity: sha512-NW1h46+StCYjK/nw0NQknROR6SfYbOUOyK1DYODFeK6lHNZpIZp4bZYuVaBTEmG7nNcM7qmeixV4coFfrBjhMg==}
-    engines: {node: '>=24.0.0'}
+  html2canvas-pro@2.6.8:
+    resolution: {integrity: sha512-C+AXzqY46OP7YmdrMgn0wD7iY3nO1dB0PdAhOsl64taM2uOxJcylC+I6DHyyoACYiW0zgBE0H3U2xnrWJ2FdCA==}
 
   husky@9.1.7:
     resolution: {integrity: sha512-5gs5ytaNjBrh5Ow3zrvdUUY+0VxIuWVL4i9irt6friV+BqdCfmV11CQTWMiBYWHbXhco+J1kHfTOUkePhCDvMA==}
@@ -5562,7 +5561,7 @@ snapshots:
     transitivePeerDependencies:
       - '@noble/hashes'
 
-  html2canvas-pro@2.6.6: {}
+  html2canvas-pro@2.6.8: {}
 
   husky@9.1.7: {}
 
