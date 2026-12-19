@@ -355,56 +355,5 @@
       }
     ],
     "id": "mini-apps"
-  },
-  {
-    "label": "Office",
-    "items": [
-      {
-        "label": "Calendar",
-        "description": "A calendar productivity app with multiple views",
-        "icon": "PiCalendarBlank",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "office",
-        "toolId": "calendar"
-      },
-      {
-        "label": "Tasks",
-        "description": "A full kanban board for planning and tracking work",
-        "icon": "PiListChecks",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "office",
-        "toolId": "tasks"
-      },
-      {
-        "label": "Keynotes",
-        "description": "An offline-first presentation editor for slides and decks",
-        "icon": "PiPresentation",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "office",
-        "toolId": "keynotes"
-      },
-      {
-        "label": "Lite Calendar",
-        "description": "A lite calendar with essential monthly views",
-        "icon": "PiCalendarBlank",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "office",
-        "toolId": "lite/calendar"
-      },
-      {
-        "label": "Lite Tasks",
-        "description": "A lite to-do list for quick task tracking",
-        "icon": "PiListChecks",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "office",
-        "toolId": "lite/tasks"
-      }
-    ],
-    "id": "office"
   }
 ]
