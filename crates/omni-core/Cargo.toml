@@ -1,6 +1,6 @@
 [package]
 name = "omni-core"
-version = "0.1.0"
+version = "0.0.1"
 edition = "2021"
 description = "Omni core library - agent harness, MCP tools, and CLI command modules"
 license = "MIT"
