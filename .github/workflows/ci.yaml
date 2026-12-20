@@ -124,7 +124,6 @@ jobs:
     needs:
       - cli-quality
       - cli-build
-      - landing-build
     if: github.ref == 'refs/heads/master' && github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
