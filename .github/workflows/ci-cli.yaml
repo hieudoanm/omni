@@ -1,0 +1,120 @@
+name: CI / CLI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ci-cli-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cli-quality:
+    name: CLI - Quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2.9.3
+      - name: Rust workspace format check
+        run: cargo fmt --all -- --check
+      - name: Rust workspace lint
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Rust workspace tests
+        run: cargo test --workspace
+
+  # CLI binaries: one leg per release target, built in parallel.
+  # apple-darwin targets can only be linked on macOS; aarch64-linux needs
+  # the gcc cross toolchain (Makefile sets the linker/cc/ar env itself).
+
+  cli-build:
+    name: CLI ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    # Release binaries are only needed for the master-branch release job;
+    # PRs are covered by the `cli-quality` job.
+    if: github.event_name != 'pull_request'
+    needs: cli-quality
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {
+              name: linux-amd64,
+              os: ubuntu-latest,
+              target: x86_64-unknown-linux-gnu
+            }
+          - {
+              name: linux-arm64,
+              os: ubuntu-latest,
+              target: aarch64-unknown-linux-gnu,
+              cross: true
+            }
+          - {
+              name: darwin-amd64,
+              os: macos-latest,
+              target: x86_64-apple-darwin
+            }
+          - {
+              name: darwin-arm64,
+              os: macos-latest,
+              target: aarch64-apple-darwin
+            }
+          - {
+              name: windows-amd64,
+              os: windows-latest,
+              target: x86_64-pc-windows-msvc
+            }
+          - {
+              name: windows-arm64,
+              os: windows-11-arm,
+              target: aarch64-pc-windows-msvc
+            }
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2.9.3
+      - name: Install aarch64 cross toolchain
+        if: matrix.cross
+        run: sudo apt-get install -y gcc-aarch64-linux-gnu
+      - name: Build CLI ${{ matrix.name }}
+        if: runner.os != 'Windows'
+        run: make build-all PLATFORMS="${{ matrix.target }}"
+        working-directory: crates/omni-cli
+      # GNU make is not reliably on PATH on Windows runners — replicate the
+      # Makefile's single-target build directly (host == target there).
+      - name: Build CLI ${{ matrix.name }} (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        working-directory: crates/omni-cli
+        run: |
+          t="${{ matrix.target }}"
+          rustup target add "$t"
+          mkdir -p bin
+          OMNI_VERSION="$(date +%Y.%m.%d.%H.%M.%S)-$(git rev-parse --short HEAD)" \
+            cargo build --release --target "$t"
+          cp "../../target/$t/release/omni.exe" "bin/omni-${{ matrix.name }}.exe"
+      - name: Upload CLI binary
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: cli-omni-${{ matrix.name }}
+          path: crates/omni-cli/bin/omni-${{ matrix.name }}*
+          if-no-files-found: error
+          retention-days: 7
+
+  # Rolling release: on push to master, update the "latest" GitHub Release
