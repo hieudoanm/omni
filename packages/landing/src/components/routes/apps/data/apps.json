@@ -174,15 +174,6 @@
         "toolId": "manifest"
       },
       {
-        "label": "Slides",
-        "description": "Pitch Deck",
-        "icon": "PiPresentation",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "mini-apps",
-        "toolId": "slides"
-      },
-      {
         "label": "Palindrome",
         "description": "Palindrome",
         "icon": "PiRepeat",
@@ -291,15 +282,6 @@
         "toolId": "legislation"
       },
       {
-        "label": "Lorem Ipsum",
-        "description": "Dummy text generator",
-        "icon": "PiFileDoc",
-        "type": "mini-app",
-        "typeId": "Mini App",
-        "sectionId": "mini-apps",
-        "toolId": "lorem-ipsum"
-      },
-      {
         "label": "Regex",
         "description": "Generate and test patterns",
         "icon": "PiCodeSimple",
@@ -307,15 +289,6 @@
         "typeId": "Mini App",
         "sectionId": "mini-apps",
         "toolId": "regex"
-      },
-      {
-        "label": "Screen Recorder",
-        "description": "Record screen and audio",
-        "icon": "PiFilmStrip",
-        "type": "mini-app",
-        "typeId": "Mini App",
-        "sectionId": "mini-apps",
-        "toolId": "screen-recorder"
       },
       {
         "label": "Service Status",
