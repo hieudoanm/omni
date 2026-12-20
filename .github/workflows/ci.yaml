@@ -19,7 +19,6 @@ concurrency:
 jobs:
   release-latest:
     name: Release (latest)
-    needs:
     if: github.ref == 'refs/heads/master' && github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
