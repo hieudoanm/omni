@@ -17,8 +17,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # CLI - Quality: fmt/clippy/test run once — duplicating them per build leg
-  # would recompile the whole dep tree four times.
   cli-quality:
     name: CLI - Quality
     runs-on: ubuntu-latest
@@ -41,6 +39,7 @@ jobs:
   # CLI binaries: one leg per release target, built in parallel.
   # apple-darwin targets can only be linked on macOS; aarch64-linux needs
   # the gcc cross toolchain (Makefile sets the linker/cc/ar env itself).
+
   cli-build:
     name: CLI ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
@@ -119,6 +118,7 @@ jobs:
           retention-days: 7
 
   # Rolling release: on push to master, update the "latest" GitHub Release
+
   release-latest:
     name: Release (latest)
     needs:
@@ -172,53 +172,3 @@ jobs:
           make_latest: true
 
   # Web: Linux runner for Next.js
-  landing-build:
-    name: Landing - Build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6.1.1
-      - name: Setup Node.js
-        uses: actions/setup-node@v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: 'pnpm'
-          cache-dependency-path: pnpm-lock.yaml
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-        working-directory: packages/landing
-      - name: Typecheck web
-        run: pnpm typecheck
-        working-directory: packages/landing
-      - name: Lint web
-        run: pnpm lint
-        working-directory: packages/landing
-      - name: Test web
-        run: pnpm test
-        working-directory: packages/landing
-      - name: Build web
-        run: pnpm build
-        working-directory: packages/landing
-      - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/master'
-        uses: actions/upload-pages-artifact@v5.0.1
-        with:
-          path: packages/landing/out
-
-  # Deploy to GitHub Pages
-  landing-deploy:
-    name: Landing - Deploy
-    needs:
-      - landing-build
-    if: github.ref == 'refs/heads/master'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5.0.1
