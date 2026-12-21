@@ -6,7 +6,7 @@ use std::io::{BufWriter, Write};
 
 pub fn write(g: &Graph, path: &str) -> anyhow::Result<()> {
     let f = FsFile::create(path)?;
-    let mut w = Writer::new_with_indent(BufWriter::new(f), b' ', 2);
+    let mut w = Writer::new_with_indent(BufWriter::new(f), ' ', 2);
 
     w.write_event(Event::Decl(quick_xml::events::BytesDecl::new(
         "1.0",
