@@ -1,0 +1,13 @@
+# omni
+
+> omni is a mini-apps collection: browser mini-apps, an office suite, and a Rust CLI — everyday tools gathered in one local-first collection.
+
+- Site: https://hieudoanm.github.io/omni/
+- Source: https://github.com/hieudoanm/omni
+- License: MIT
+
+## Pages
+
+- [Home](https://hieudoanm.github.io/omni/): App store index.
+- [Apps](https://hieudoanm.github.io/omni/apps): Mini-apps store.
+- [Mini-Apps](https://hieudoanm.github.io/omni/apps/mini-apps): Browser mini-apps index.
