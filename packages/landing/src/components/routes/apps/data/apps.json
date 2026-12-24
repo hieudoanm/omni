@@ -30,15 +30,6 @@
         "toolId": "build"
       },
       {
-        "label": "Ship",
-        "description": "Infographic Publisher",
-        "icon": "PiRocketLaunch",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "mini-apps",
-        "toolId": "ship"
-      },
-      {
         "label": "VibeSlotCode",
         "description": "Stack + Idea Generator",
         "icon": "PiSparkle",
@@ -66,15 +57,6 @@
         "toolId": "inflation"
       },
       {
-        "label": "Split Excel",
-        "description": "Split large files",
-        "icon": "PiScissors",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "mini-apps",
-        "toolId": "split-excel"
-      },
-      {
         "label": "JSON to XML",
         "description": "JSON → XML",
         "icon": "PiArrowsClockwise",
@@ -82,15 +64,6 @@
         "typeId": "App",
         "sectionId": "mini-apps",
         "toolId": "json-to-xml"
-      },
-      {
-        "label": "XML to Excel",
-        "description": "XML → Excel",
-        "icon": "PiArrowsClockwise",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "mini-apps",
-        "toolId": "xml-to-excel"
       },
       {
         "label": "XML to JSON",
@@ -109,15 +82,6 @@
         "typeId": "App",
         "sectionId": "mini-apps",
         "toolId": "text-diff"
-      },
-      {
-        "label": "Proxy",
-        "description": "CORS Proxy",
-        "icon": "PiLink",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "mini-apps",
-        "toolId": "proxy"
       },
       {
         "label": "URL Tracer",
@@ -271,15 +235,6 @@
         "typeId": "Mini App",
         "sectionId": "mini-apps",
         "toolId": "regex"
-      },
-      {
-        "label": "Service Status",
-        "description": "Live status pages",
-        "icon": "PiWaveSine",
-        "type": "mini-app",
-        "typeId": "Mini App",
-        "sectionId": "mini-apps",
-        "toolId": "service-status"
       },
       {
         "label": "Split Bill",
