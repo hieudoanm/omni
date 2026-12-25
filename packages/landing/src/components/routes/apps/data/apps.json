@@ -156,15 +156,6 @@
         "toolId": "awake"
       },
       {
-        "label": "Cron",
-        "description": "Cron expression builder",
-        "icon": "PiTimer",
-        "type": "mini-app",
-        "typeId": "Mini App",
-        "sectionId": "mini-apps",
-        "toolId": "cron"
-      },
-      {
         "label": "Currency Converter",
         "description": "Live rates base VND",
         "icon": "PiCurrencyDollar",
