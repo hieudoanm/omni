@@ -57,24 +57,6 @@
         "toolId": "inflation"
       },
       {
-        "label": "JSON to XML",
-        "description": "JSON → XML",
-        "icon": "PiArrowsClockwise",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "mini-apps",
-        "toolId": "json-to-xml"
-      },
-      {
-        "label": "XML to JSON",
-        "description": "XML → JSON",
-        "icon": "PiArrowsClockwise",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "mini-apps",
-        "toolId": "xml-to-json"
-      },
-      {
         "label": "Diff",
         "description": "Text Comparison",
         "icon": "PiNotePencil",
@@ -100,15 +82,6 @@
         "typeId": "App",
         "sectionId": "mini-apps",
         "toolId": "uuid"
-      },
-      {
-        "label": "JSON Schema",
-        "description": "Validator",
-        "icon": "PiFileText",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "mini-apps",
-        "toolId": "json-schema"
       },
       {
         "label": "Manifest",
