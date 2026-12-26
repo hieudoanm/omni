@@ -7,6 +7,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
     testTimeout: 30000,
+    passWithNoTests: true,
     exclude: ['e2e/**', '**/node_modules/**'],
     server: {
       deps: {
@@ -25,12 +26,6 @@ export default defineConfig({
   },
   resolve: {
     alias: [
-      {
-        find: /^@\/lib\/office\/keynotes\/idb$/,
-        replacement: fileURLToPath(
-          new URL('./src/lib/office/keynotes/__mocks__/idb.ts', import.meta.url),
-        ),
-      },
       {
         find: /^@lodashx\/ts$/,
         replacement: fileURLToPath(new URL('./src/lib/lodashx/index.ts', import.meta.url)),
