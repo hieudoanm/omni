@@ -28,7 +28,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-landing-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-landing-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -55,9 +57,8 @@ jobs:
       - name: Lint web
         run: pnpm lint
         working-directory: packages/landing
-      - name: Test web
-        run: pnpm test
-        working-directory: packages/landing
+      - name: Test landing with coverage
+        run: pnpm --filter @omni/landing test:coverage
       - name: Build web
         run: pnpm build
         working-directory: packages/landing
