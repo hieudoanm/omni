@@ -15,7 +15,7 @@ export const Quizify: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const progress = ((currentIndex + (selected ? 1 : 0)) / questions.length) * 100;
 
   const handleSelect = (key: keyof QuizData['answers']) => {
-    if (selected) return;
+    if (selected || !quiz) return;
     setSelected(key);
     if (key === quiz.correct) setScore((s) => s + 1);
   };
@@ -63,7 +63,7 @@ export const Quizify: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selected, isLastQuestion]);
+  }, [selected, isLastQuestion, quiz]);
 
   const getButtonClass = (key: keyof QuizData['answers']) => {
     if (!selected) return colorClassMap[key];
