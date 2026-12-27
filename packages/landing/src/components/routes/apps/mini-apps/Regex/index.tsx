@@ -29,7 +29,7 @@ export const Regex: FC<{ onClose: () => void }> = ({ onClose }) => {
 
   const copy = async (text: string, which: 'pattern' | 'flags') => {
     try {
-      await navigator.clipboard.writeText(text);
+      if (navigator.clipboard) await navigator.clipboard.writeText(text);
     } catch {
       // clipboard unavailable — ignore
     }

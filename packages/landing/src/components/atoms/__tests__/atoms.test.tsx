@@ -52,18 +52,13 @@ describe('atoms', () => {
   });
 
   it('Dropzone accepts file drops', async () => {
-    const onFiles = vi.fn();
-    try {
-      render(createElement(Dropzone as never, { onFiles }));
-      const input = document.querySelector('input[type="file"]');
-      if (input) {
-        fireEvent.change(input, {
-          target: { files: [new File(['x'], 'f.txt', { type: 'text/plain' })] },
-        });
-      }
-    } catch {
-      // prop shape differs — covered by app-level exercise instead
-    }
-    expect(document.body.innerHTML.length).toBeGreaterThanOrEqual(0);
+    const onFile = vi.fn();
+    render(createElement(Dropzone, { onFile }));
+    const input = document.querySelector('input[type="file"]');
+    expect(input).toBeTruthy();
+    fireEvent.change(input!, {
+      target: { files: [new File(['x'], 'f.txt', { type: 'text/plain' })] },
+    });
+    expect(onFile).toHaveBeenCalledTimes(1);
   });
 });

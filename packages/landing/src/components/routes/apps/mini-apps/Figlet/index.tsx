@@ -13,7 +13,7 @@ export const Figlet: FC<{ onClose: () => void }> = ({ onClose }) => {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(output);
+      if (navigator.clipboard) await navigator.clipboard.writeText(output);
     } catch {
       // clipboard unavailable — ignore
     }

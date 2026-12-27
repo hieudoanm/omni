@@ -16,7 +16,7 @@ export const Emojis: FC<{ onClose: () => void }> = ({ onClose }) => {
 
   const handleCopy = async (value: string, key: string) => {
     try {
-      await navigator.clipboard.writeText(value);
+      if (navigator.clipboard) await navigator.clipboard.writeText(value);
       setCopied(key);
       setTimeout(() => setCopied(null), 1200);
     } catch {

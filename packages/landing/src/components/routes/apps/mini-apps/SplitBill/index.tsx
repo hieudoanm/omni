@@ -71,7 +71,7 @@ export const SplitBill: FC<{ onClose: () => void }> = ({ onClose }) => {
       currency,
     );
     try {
-      await navigator.clipboard.writeText(text);
+      if (navigator.clipboard) await navigator.clipboard.writeText(text);
     } catch {
       // clipboard unavailable — ignore
     }

@@ -24,7 +24,7 @@ export const UUID: FC<{ onClose: () => void }> = ({ onClose }) => {
   const regenerateAll = () => setUuids({ v1: v1(), v4: v4(), v7: v7() });
 
   const copy = (value: string, key: string) => {
-    navigator.clipboard.writeText(value);
+    if (navigator.clipboard) navigator.clipboard.writeText(value);
     setCopied(key);
     setTimeout(() => setCopied(null), 1500);
   };

@@ -17,6 +17,7 @@ export const Manifest: FC<{ onClose: () => void }> = ({ onClose }) => {
   const setManifest = (value: string) => setManifests((prev) => ({ ...prev, [type]: value }));
 
   const copy = async () => {
+    if (!navigator.clipboard) return;
     await navigator.clipboard.writeText(manifest);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
