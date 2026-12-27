@@ -16,7 +16,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "e2e:screenshots": "node e2e/screenshots.mjs"
+    "e2e:screenshots": "node e2e/screenshots.mjs",
+    "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
     "@codemirror/commands": "6.11.2",
@@ -67,6 +68,7 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@types/three": "0.188.0",
+    "@vitest/coverage-v8": "5.1.2",
     "daisyui": "5.8.3",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
