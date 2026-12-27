@@ -16,6 +16,7 @@ if (typeof URL.createObjectURL !== 'function' || true) {
   URL.revokeObjectURL = () => {};
 }
 
+import { createElement } from 'react';
 import { exercise } from '@/test-utils/exercise';
 import { Awake } from '../Awake';
 import { Build } from '../Build';
@@ -48,7 +49,7 @@ describe('mini-apps exercise', () => {
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises Build', async () => {
-    await exercise(<Build onClose={() => {}} />, 2);
+    await exercise(createElement(Build as never, { onClose: () => {} }), 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises CreateZip', async () => {
@@ -60,7 +61,7 @@ describe('mini-apps exercise', () => {
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises Develop', async () => {
-    await exercise(<Develop onClose={() => {}} />, 2);
+    await exercise(createElement(Develop as never, { onClose: () => {} }), 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises Emojis', async () => {
@@ -104,7 +105,7 @@ describe('mini-apps exercise', () => {
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises Research', async () => {
-    await exercise(<Research onClose={() => {}} />, 2);
+    await exercise(createElement(Research as never, { onClose: () => {} }), 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises Sphere', async () => {
@@ -132,11 +133,11 @@ describe('mini-apps exercise', () => {
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises VibeSlotCode', async () => {
-    await exercise(<VibeSlotCode onClose={() => {}} />, 2);
+    await exercise(createElement(VibeSlotCode as never, { onClose: () => {} }), 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises WeirdSearch', async () => {
-    await exercise(<WeirdSearch onClose={() => {}} />, 2);
+    await exercise(createElement(WeirdSearch as never, { onClose: () => {} }), 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
 });

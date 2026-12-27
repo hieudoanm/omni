@@ -11,9 +11,9 @@ const categories = [
   { value: 'veg', label: 'Vegetables', emoji: '🥕' },
 ];
 const items = [
-  { value: 'apple', label: 'Apple', category: 'fruit' },
-  { value: 'banana', label: 'Banana', category: 'fruit' },
-  { value: 'carrot', label: 'Carrot', category: 'veg' },
+  { emoji: 'apple', value: 'apple', label: 'Apple', category: 'fruit' },
+  { emoji: 'banana', value: 'banana', label: 'Banana', category: 'fruit' },
+  { emoji: 'carrot', value: 'carrot', label: 'Carrot', category: 'veg' },
 ];
 
 describe('ItemSelect', () => {

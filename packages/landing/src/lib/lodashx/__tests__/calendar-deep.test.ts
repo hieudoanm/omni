@@ -31,9 +31,12 @@ describe('LunarCalendar', () => {
   const lunar = new LunarCalendar();
 
   it('converts solar dates to lunar', () => {
-    const result = lunar.solar2lunar(2024, 2, 10) as never as { leapMonth: number };
+    const result = lunar.solar2lunar(2024, 2, 10) as unknown as {
+      leapMonth: number;
+      lYear: number;
+    };
     expect(result).not.toBe(-1);
-    expect((result as { lYear: number }).lYear).toBeGreaterThan(1900);
+    expect(result.lYear).toBeGreaterThan(1900);
   });
 
   it('rejects out-of-range years', () => {

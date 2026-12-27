@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { createElement } from 'react';
 import { PiStar } from 'react-icons/pi';
 import { BlogDate } from '../BlogDate';
 import { Dropzone } from '../Dropzone';
@@ -52,9 +53,8 @@ describe('atoms', () => {
 
   it('Dropzone accepts file drops', async () => {
     const onFiles = vi.fn();
-    const props = { onFiles } as never;
     try {
-      render(<Dropzone {...props} />);
+      render(createElement(Dropzone as never, { onFiles }));
       const input = document.querySelector('input[type="file"]');
       if (input) {
         fireEvent.change(input, {

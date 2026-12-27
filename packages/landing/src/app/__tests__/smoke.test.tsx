@@ -9,10 +9,7 @@ vi.mock('next/navigation', () => ({
   useParams: () => ({}),
 }));
 
-async function renderPage(
-  page: (props: never) => unknown,
-  props: Record<string, unknown>,
-): Promise<string> {
+async function renderPage(page: unknown, props: Record<string, unknown>): Promise<string> {
   const result = await (page as (p: unknown) => unknown)(props);
   return renderToStaticMarkup(result as ReactElement);
 }
