@@ -93,15 +93,6 @@
         "toolId": "epoch"
       },
       {
-        "label": "Figlet",
-        "description": "Text to ASCII art",
-        "icon": "PiTextAa",
-        "type": "mini-app",
-        "typeId": "Mini App",
-        "sectionId": "mini-apps",
-        "toolId": "figlet"
-      },
-      {
         "label": "Regex",
         "description": "Generate and test patterns",
         "icon": "PiCodeSimple",

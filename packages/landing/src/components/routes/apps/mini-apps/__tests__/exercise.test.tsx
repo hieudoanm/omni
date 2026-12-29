@@ -21,7 +21,6 @@ import { exercise } from '@/test-utils/exercise';
 import { Awake } from '../Awake';
 import { CreateZip } from '../CreateZip';
 import { Epoch } from '../Epoch';
-import { Figlet } from '../Figlet';
 import { Manifest } from '../Manifest';
 import { Pokedex } from '../Pokedex';
 import { Quizify } from '../Quizify';
@@ -42,10 +41,6 @@ describe('mini-apps exercise', () => {
   }, 90000);
   it('exercises Epoch', async () => {
     await exercise(<Epoch onClose={() => {}} />, 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
-  it('exercises Figlet', async () => {
-    await exercise(<Figlet onClose={() => {}} />, 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises Manifest', async () => {
