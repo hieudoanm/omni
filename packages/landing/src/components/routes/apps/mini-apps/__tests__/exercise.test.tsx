@@ -22,7 +22,6 @@ import { Awake } from '../Awake';
 import { Build } from '../Build';
 import { CreateZip } from '../CreateZip';
 import { Develop } from '../Develop';
-import { Emojis } from '../Emojis';
 import { Epoch } from '../Epoch';
 import { Figlet } from '../Figlet';
 import { Manifest } from '../Manifest';
@@ -33,7 +32,6 @@ import { Regex } from '../Regex';
 import { Research } from '../Research';
 import { Sphere } from '../Sphere';
 import { TextDiff } from '../TextDiff';
-import { TextUrlTracer } from '../TextUrlTracer';
 import { UUID } from '../UUID';
 import { VibeSlotCode } from '../VibeSlotCode';
 import { WeirdSearch } from '../WeirdSearch';
@@ -53,10 +51,6 @@ describe('mini-apps exercise', () => {
   }, 90000);
   it('exercises Develop', async () => {
     await exercise(createElement(Develop as never, { onClose: () => {} }), 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
-  it('exercises Emojis', async () => {
-    await exercise(<Emojis onClose={() => {}} />, 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises Epoch', async () => {
@@ -97,10 +91,6 @@ describe('mini-apps exercise', () => {
   }, 90000);
   it('exercises TextDiff', async () => {
     await exercise(<TextDiff onClose={() => {}} />, 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
-  it('exercises TextUrlTracer', async () => {
-    await exercise(<TextUrlTracer onClose={() => {}} />, 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises UUID', async () => {

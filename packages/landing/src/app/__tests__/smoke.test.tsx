@@ -50,15 +50,6 @@ describe('apps/(products)/mini-apps/develop page', () => {
   });
 });
 
-describe('apps/(products)/mini-apps/emojis page', () => {
-  it('renders without crashing', async () => {
-    const mod = await import('../apps/(products)/mini-apps/emojis/page');
-    const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
-    const html = await renderPage(mod.default, props as never);
-    expect(html.length).toBeGreaterThan(0);
-  });
-});
-
 describe('apps/(products)/mini-apps/epoch page', () => {
   it('renders without crashing', async () => {
     const mod = await import('../apps/(products)/mini-apps/epoch/page');
@@ -152,15 +143,6 @@ describe('apps/(products)/mini-apps/sphere page', () => {
 describe('apps/(products)/mini-apps/text-diff page', () => {
   it('renders without crashing', async () => {
     const mod = await import('../apps/(products)/mini-apps/text-diff/page');
-    const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
-    const html = await renderPage(mod.default, props as never);
-    expect(html.length).toBeGreaterThan(0);
-  });
-});
-
-describe('apps/(products)/mini-apps/text-url-tracer page', () => {
-  it('renders without crashing', async () => {
-    const mod = await import('../apps/(products)/mini-apps/text-url-tracer/page');
     const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
     const html = await renderPage(mod.default, props as never);
     expect(html.length).toBeGreaterThan(0);
