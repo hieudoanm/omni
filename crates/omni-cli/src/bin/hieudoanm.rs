@@ -7,6 +7,8 @@
 //! Env: LLM_BASE_URL (default https://api.openai.com/v1), LLM_API_KEY,
 //! LLM_MODEL (default gpt-4o-mini).
 
+mod figlet;
+
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
 use omni_core::agent::Agent;
@@ -265,6 +267,7 @@ fn expand_tilde(path: &str) -> String {
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    eprintln!("{}", figlet::self_banner());
     let mut cli = Cli::parse();
     apply_profile(&mut cli)?;
     // Merge persisted "always allow" grants.
