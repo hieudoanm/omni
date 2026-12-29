@@ -1,11 +1,11 @@
-# Apps / Editors / Manifest
+# Mini-Apps / Manifest
 
 ## Build & Test
 
 ```bash
 pnpm dev          # Start Next.js dev server
-pnpm test         # Run all Jest tests
-pnpm tsc --noEmit # TypeScript type check
+pnpm test         # Run all Vitest tests
+pnpm typecheck    # TypeScript type check
 pnpm lint         # ESLint
 ```
 
@@ -41,13 +41,13 @@ editable in a textarea with line numbers and a live line/byte count.
 ## Routes
 
 ```tsx
-// src/app/(products)/apps/editors/page.tsx          — category listing
-// src/app/(products)/apps/editors/manifest/page.tsx — tool
+// src/app/apps/(products)/mini-apps/page.tsx   — category listing
+// src/app/apps/(products)/mini-apps/manifest/page.tsx — tool
 ```
 
 ## Registration
 
-- `data/apps.csv` → `Editors` section, `toolId: 'manifest'`
+- `data/apps.csv` → `Mini-Apps` section, `toolId: 'manifest'`
 
 ## Coding Rules
 
@@ -59,6 +59,6 @@ editable in a textarea with line numbers and a live line/byte count.
 6. Each tool component receives `onClose: () => void` prop
 7. Keep files under 200 lines, functions under 30 lines
 8. Pure logic in `utils.ts` — never mix UI and business logic
-9. Test behaviour, not implementation — Jest + Testing Library
+9. Test behaviour, not implementation — Vitest + Testing Library
 10. `APP_SECTIONS` consumes `data/apps.json` — never hardcode app sections in
     components

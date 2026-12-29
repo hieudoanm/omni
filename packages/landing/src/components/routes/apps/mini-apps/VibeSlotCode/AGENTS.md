@@ -28,17 +28,17 @@
   Categories match stacks: web, mobile, desktop, game, cli, data-science.
   Index-based pairing in `constants.ts` means reel 5 always comes from the same
   category as reels 1–4.
-- `data/stacks.json` — generated from `stacks.csv` via `convert-csv-to-json.ts`.
+- `data/stacks.json` — generated from `stacks.csv` via `convert-csv-to-json.mts`.
 - `data/projects.json` — generated from `projects.csv` via
-  `convert-projects-to-json.ts`.
+  `convert-projects-to-json.mts`.
 - `constants.ts` merges both JSON files so `CATEGORIES` has 5 reels (4 tech + 1
   flattened project reel with 60 options).
 
-Run from the Next.js root (`packages/app/hybrid/hieudoanm`):
+Run from `packages/landing`:
 
 ```bash
-npx tsx src/components/routes/apps/mini-apps/VibeSlotCode/data/scripts/convert-csv-to-json.ts
-npx tsx src/components/routes/apps/mini-apps/VibeSlotCode/data/scripts/convert-projects-to-json.ts
+node src/components/routes/apps/mini-apps/VibeSlotCode/data/scripts/convert-csv-to-json.mts
+node src/components/routes/apps/mini-apps/VibeSlotCode/data/scripts/convert-projects-to-json.mts
 ```
 
 ---
@@ -181,5 +181,5 @@ Each index position (0–9) across reels 1–4 forms a coherent stack.
 1. Edit `data/stacks.csv` for tech items or `data/projects.csv` for project
    items. Keep each type exactly 10 items.
 2. Regenerate both JSON files by running the two convert scripts from the
-   Next.js root.
-3. Verify with `pnpm tsc --noEmit`.
+   `packages/landing` root.
+3. Verify with `pnpm typecheck`.

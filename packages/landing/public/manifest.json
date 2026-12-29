@@ -1,12 +1,12 @@
 {
   "name": "Omni Apps",
   "short_name": "Omni Apps",
-  "description": "Developer tools, calculators, clocks and utilities.",
+  "description": "A focused collection of browser mini-apps and a Rust CLI toolbox.",
   "start_url": "/apps/",
   "scope": "/apps/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#ff0030",
+  "background_color": "#141414",
+  "theme_color": "#141414",
   "orientation": "any",
   "lang": "en",
   "dir": "ltr",
@@ -19,7 +19,7 @@
     {
       "name": "Open Omni Apps",
       "short_name": "Omni Apps",
-      "description": "Developer tools and utilities",
+      "description": "Open the browser mini-apps store",
       "url": "/apps/",
       "icons": [
         {

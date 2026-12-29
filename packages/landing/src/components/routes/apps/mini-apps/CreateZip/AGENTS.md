@@ -1,11 +1,11 @@
-# Apps / Utilities / CreateZip
+# Mini-Apps / CreateZip
 
 ## Build & Test
 
 ```bash
 pnpm dev          # Start Next.js dev server
-pnpm test         # Run all Jest tests
-pnpm tsc --noEmit # TypeScript type check
+pnpm test         # Run all Vitest tests
+pnpm typecheck    # TypeScript type check
 pnpm lint         # ESLint
 ```
 
@@ -37,13 +37,13 @@ hand-rolled ZIP writer (no external library). Files are stored uncompressed
 ## Routes
 
 ```tsx
-// src/app/(products)/apps/utilities/page.tsx          — category listing
-// src/app/(products)/apps/utilities/create-zip/page.tsx — tool
+// src/app/apps/(products)/mini-apps/page.tsx   — category listing
+// src/app/apps/(products)/mini-apps/create-zip/page.tsx — tool
 ```
 
 ## Registration
 
-- `data/apps.csv` → `Utilities` section, `toolId: 'create-zip'`
+- `data/apps.csv` → `Mini-Apps` section, `toolId: 'create-zip'`
 
 ## Coding Rules
 
@@ -55,6 +55,6 @@ hand-rolled ZIP writer (no external library). Files are stored uncompressed
 6. Each tool component receives `onClose: () => void` prop
 7. Keep files under 200 lines, functions under 30 lines
 8. Pure logic in `utils.ts` — never mix UI and business logic
-9. Test behaviour, not implementation — Jest + Testing Library
+9. Test behaviour, not implementation — Vitest + Testing Library
 10. `APP_SECTIONS` consumes `data/apps.json` — never hardcode app sections in
     components

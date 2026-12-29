@@ -6,11 +6,18 @@
 
 ## Overview
 
-- **Omni is a mini-apps collection** — `packages/landing` serves 50+ browser mini-apps (an `/apps` store backed by `apps.csv`, plus dependency-free static apps in `public/mini-apps/`); `crates/omni-core` is the shared Rust library (agent harness + `omni` command modules) and `crates/omni-cli` ships the `omni`, `hieudoanm`, and `hieudoanm-tools` binaries. Android, iOS, the Go CLI, the browser extension, the VS Code theme, and `docs/` were removed — see git history (`acf8a84`, `114a910`, `5d4dbec`).
+- **Omni is a mini-apps collection** — `packages/landing` serves nine browser
+  mini-apps through an `/apps` store backed by `apps.csv`; `crates/omni-core` is
+  the shared Rust library (agent harness + `omni` command modules) and
+  `crates/omni-cli` ships the `omni`, `hieudoanm`, and `hieudoanm-tools`
+  binaries. Android, iOS, the Go CLI, the browser extension, the VS Code theme,
+  and `docs/` were removed — see git history (`acf8a84`, `114a910`, `5d4dbec`).
 - `pnpm` + Turborepo for Node workspaces (web).
-- Root scripts delegate to per-package Makefiles: `format`, `lint`, `test`, `build`.
-- CI builds the CLI on an ubuntu/macos matrix and cross-compiles release binaries.
-- Rolling `latest` release on every push to `master`.
+- Root `pnpm` scripts run workspace tasks through Turborepo; the root Makefile
+  wraps Cargo and landing build entry points.
+- `ci-cli` validates the Rust workspace and builds release binaries on master;
+  `ci-landing` validates and deploys the static web export.
+- Rolling `latest` CLI release is refreshed by the manual `ci-release` workflow.
 
 ## Packages
 
@@ -18,7 +25,7 @@
 | ------------------ | ---------- | -------------------------- | ------------------ | -------------- | ------------ |
 | `crates/omni-core` | Rust       | `cargo build -p omni-core` | `cargo fmt --all`  | `cargo clippy` | `cargo test` |
 | `crates/omni-cli`  | Rust       | `cargo build -p omni-cli`  | `cargo fmt --all`  | `cargo clippy` | `cargo test` |
-| `packages/landing` | TypeScript | `pnpm build`               | `prettier --write` | `eslint`       | —            |
+| `packages/landing` | TypeScript | `pnpm build`               | `prettier --write` | `eslint`       | `pnpm test`  |
 
 ## Commands
 
@@ -39,32 +46,40 @@ pnpm build            # turbo run build (all packages)
 ## Conventions
 
 Per-package conventions live in each package's `AGENTS.md`
-(`crates/omni-cli/AGENTS.md`, `packages/landing/AGENTS.md`). Cross-cutting rules below.
+(`crates/omni-cli/AGENTS.md`, `packages/landing/AGENTS.md`). Cross-cutting rules
+below.
 
 ## Design Baseline
 
-`packages/landing` is the UI baseline for every package — a dark sci-fi HUD theme.
+`packages/landing` uses a neutral grayscale light/dark theme rather than a
+separate accent palette.
 
-- **Palette** — bg `#020813`, surface `#0a1424` / `#0f1e33`, border `#14304a`,
-  accent `#16dfff`, accent-2 `#8afaff`, accent-dim `#008cff`, text `#ededed`,
-  muted `#7d93ad`. Tokens live in `packages/landing/src/app/globals.css`.
-- **Typography** — Orbitron for display/title/label roles, DM Mono for body.
-  The landing site bundles its own fonts; the CLI approximates the palette in
-  ANSI-256 via `crates/omni-cli/src/tui/theme.rs`.
+- **Palette** — DaisyUI `omni-light` and `omni-dark` themes; tokens live in
+  `packages/landing/src/app/globals.css` and are mostly grayscale `oklch`
+  values.
+- **Typography** — Inter for the landing UI and system monospace inside `/apps`.
+  CLI casino screens use their own ANSI palette in
+  `crates/omni-core/src/tui/theme.rs`.
 
 ## Rules
 
-- **Root Makefile** — cargo/pnpm entry points live in `make` targets; per-package Makefiles (`crates/omni-cli/Makefile`) own package-specific builds.
+- **Root Makefile** — cargo/pnpm entry points live in `make` targets;
+  per-package Makefiles (`crates/omni-cli/Makefile`) own package-specific
+  builds.
 - **No shared UI code** — each package owns its view layer.
-- **Rolling `latest` only** — no version tags; CI force-updates `latest` release.
+- **Rolling `latest` only** — no version tags; `ci-release` force-updates the
+  `latest` release when dispatched.
 - **Keep diffs minimal** — don't reformat unrelated files.
-- **Build outputs gitignored** — `build/`, `bin/`, `coverage/`, `dist/`, `.next/`, `out/`.
+- **Build outputs gitignored** — `build/`, `bin/`, `coverage/`, `dist/`,
+  `.next/`, `out/`.
 
 ## Adding a CLI module
 
-1. Create `src/<module>.rs` (or `src/<module>/` for modules with children) with a `clap::Args` struct + `run()`.
+1. Create `src/<module>.rs` (or `src/<module>/` for modules with children) with
+   a `clap::Args` struct + `run()`.
 2. Register the variant in `src/cli.rs` `Command` enum + `dispatch()`.
-3. Add `#[cfg(test)]` tests; run `cargo fmt`, `cargo clippy --all-targets -- -D warnings`, `cargo test`.
+3. Add `#[cfg(test)]` tests; run `cargo fmt`,
+   `cargo clippy --all-targets -- -D warnings`, `cargo test`.
 
 ## CI artifacts
 
@@ -73,15 +88,21 @@ Per-package conventions live in each package's `AGENTS.md`
 | CLI     | `omni-{os}-{arch}` | `crates/omni-cli/bin/`  |
 | Web     | GitHub Pages       | `packages/landing/out/` |
 
-CLI artifacts are uploaded to the `latest` release on master push; Web deploys to GitHub Pages.
+CLI binaries are uploaded as workflow artifacts on master pushes and copied into
+the `latest` release when `ci-release` is dispatched; Web deploys to GitHub
+Pages.
 
 ## Gotchas
 
-- **CLI** — Rust cross-compile via `rustup target add` (Makefile handles it); `*-apple-darwin` targets link only on the macOS runner.
+- **CLI** — Rust cross-compile via `rustup target add` (Makefile handles it);
+  `*-apple-darwin` targets link only on the macOS runner.
 
 ## Docs
 
-- `.github/workflows/ci.yaml` — Full CI definition
+- `.github/workflows/ci-landing.yaml` — web validation, build, and Pages
+  deployment
+- `.github/workflows/ci-cli.yaml` — Rust validation and CLI binary artifacts
+- `.github/workflows/ci-release.yaml` — manual rolling-release refresh
 - Per-package docs live in each package's `AGENTS.md`/`README.md`.
 
 ## Validation

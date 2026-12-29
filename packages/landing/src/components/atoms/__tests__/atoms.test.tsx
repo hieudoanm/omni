@@ -2,10 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { PiStar } from 'react-icons/pi';
-import { BlogDate } from '../BlogDate';
 import { Dropzone } from '../Dropzone';
 import { GlyphLoading } from '../GlyphLoading';
-import { TagBadge } from '../TagBadge';
 import { ToolCard } from '../ToolCard';
 
 vi.mock('next/navigation', () => ({
@@ -16,16 +14,6 @@ vi.mock('next/navigation', () => ({
 }));
 
 describe('atoms', () => {
-  it('BlogDate formats dates', () => {
-    render(<BlogDate date={'2024-05-01' as never} />);
-    expect(document.body.textContent?.length).toBeGreaterThan(0);
-  });
-
-  it('TagBadge renders a tag', () => {
-    render(<TagBadge tag={'react' as never} />);
-    expect(document.body.textContent).toContain('react');
-  });
-
   it('GlyphLoading renders spinner', () => {
     render(<GlyphLoading />);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);

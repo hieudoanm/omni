@@ -21,7 +21,6 @@ import { exercise } from '@/test-utils/exercise';
 import { Awake } from '../Awake';
 import { CreateZip } from '../CreateZip';
 import { Manifest } from '../Manifest';
-import { Pokedex } from '../Pokedex';
 import { Quizify } from '../Quizify';
 import { Regex } from '../Regex';
 import { Sphere } from '../Sphere';
@@ -40,10 +39,6 @@ describe('mini-apps exercise', () => {
   }, 90000);
   it('exercises Manifest', async () => {
     await exercise(<Manifest onClose={() => {}} />, 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
-  it('exercises Pokedex', async () => {
-    await exercise(<Pokedex onClose={() => {}} />, 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises Quizify', async () => {

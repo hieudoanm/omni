@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('omni-theme');if(!t){t='omni-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 const DESCRIPTION =
-  'omni is a mini-apps collection: browser mini-apps, an office suite, and a Rust CLI — everyday tools gathered in one local-first collection.';
+  'omni is a collection of nine browser mini-apps and a Rust CLI toolbox — local-first, open source, and free of accounts.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/omni/'),
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     'mini apps',
-    'office suite',
-    'productivity tools',
+    'browser tools',
+    'developer utilities',
     'local-first',
     'Rust CLI',
     'open source',
@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     images: ['/og.png'],
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
+  manifest: '/manifest.json',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -65,11 +66,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
       <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       <Navbar name='omni' logoSrc={LOGO} links={NAV_LINKS} githubUrl={GITHUB} />
       {children}
-      <Footer
-        name='omni'
-        tagline='Mini-apps, office suite and CLI · local-first · MIT'
-        githubUrl={GITHUB}
-      />
+      <Footer name='omni' tagline='Mini-apps and CLI · local-first · MIT' githubUrl={GITHUB} />
     </body>
   </html>
 );

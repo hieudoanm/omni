@@ -4,7 +4,8 @@ import type { ReactNode } from 'react';
 
 export const metadata: Metadata = {
   title: 'Omni Apps',
-  description: 'Developer tools, calculators, clocks and utilities.',
+  description:
+    'A focused collection of browser mini-apps for text, data, files, patterns and small utilities.',
 };
 
 const AppsLayout = ({ children }: { children: ReactNode }) => {

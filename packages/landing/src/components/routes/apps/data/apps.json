@@ -6,8 +6,6 @@
         "label": "VibeSlotCode",
         "description": "Stack + Idea Generator",
         "icon": "PiSparkle",
-        "type": "app",
-        "typeId": "App",
         "sectionId": "mini-apps",
         "toolId": "vibe-slot-code"
       },
@@ -15,8 +13,6 @@
         "label": "Diff",
         "description": "Text Comparison",
         "icon": "PiNotePencil",
-        "type": "app",
-        "typeId": "App",
         "sectionId": "mini-apps",
         "toolId": "text-diff"
       },
@@ -24,8 +20,6 @@
         "label": "UUID",
         "description": "Generator",
         "icon": "PiKey",
-        "type": "app",
-        "typeId": "App",
         "sectionId": "mini-apps",
         "toolId": "uuid"
       },
@@ -33,26 +27,13 @@
         "label": "Manifest",
         "description": "JSON Editor",
         "icon": "PiFileText",
-        "type": "app",
-        "typeId": "App",
         "sectionId": "mini-apps",
         "toolId": "manifest"
-      },
-      {
-        "label": "Pokedex",
-        "description": "Pokemon",
-        "icon": "PiBook",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "mini-apps",
-        "toolId": "pokedex"
       },
       {
         "label": "Quizify",
         "description": "Quiz",
         "icon": "PiQuestion",
-        "type": "app",
-        "typeId": "App",
         "sectionId": "mini-apps",
         "toolId": "quizify"
       },
@@ -60,8 +41,6 @@
         "label": "Create ZIP",
         "description": "Zip Files",
         "icon": "PiFileText",
-        "type": "app",
-        "typeId": "App",
         "sectionId": "mini-apps",
         "toolId": "create-zip"
       },
@@ -69,8 +48,6 @@
         "label": "Sphere",
         "description": "Interactive particle globe",
         "icon": "PiGlobe",
-        "type": "mini-app",
-        "typeId": "Mini App",
         "sectionId": "mini-apps",
         "toolId": "sphere"
       },
@@ -78,8 +55,6 @@
         "label": "Awake",
         "description": "Keep the screen awake",
         "icon": "PiMoon",
-        "type": "mini-app",
-        "typeId": "Mini App",
         "sectionId": "mini-apps",
         "toolId": "awake"
       },
@@ -87,8 +62,6 @@
         "label": "Regex",
         "description": "Generate and test patterns",
         "icon": "PiCodeSimple",
-        "type": "mini-app",
-        "typeId": "Mini App",
         "sectionId": "mini-apps",
         "toolId": "regex"
       }

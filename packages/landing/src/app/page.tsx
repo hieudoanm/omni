@@ -6,7 +6,7 @@ import Hero from '@/components/molecules/Hero';
 import CTA from '@/components/molecules/CTA';
 import {
   PiGridNine,
-  PiBriefcase,
+  PiGlobe,
   PiTerminal,
   PiHardDrives,
   PiShieldCheck,
@@ -22,18 +22,18 @@ const GITHUB = 'https://github.com/hieudoanm/omni';
 const FEATURES: Feature[] = [
   {
     icon: PiGridNine,
-    title: 'An app store of mini-apps',
-    body: 'Dozens of browser mini-apps — tools, games and utilities — browsable in one store and opening instantly, no install required.',
+    title: 'A focused app store',
+    body: 'Nine browser mini-apps live in one store — small tools that open instantly and solve one job well.',
   },
   {
-    icon: PiBriefcase,
-    title: 'A full office suite',
-    body: 'Docs, sheets, slides and more in the browser — the same collection philosophy applied to real work, right inside /apps/office.',
+    icon: PiGlobe,
+    title: 'Browser-native tools',
+    body: 'Compare text, generate UUIDs, edit manifests, create ZIP files, test regex patterns and more — all client-side.',
   },
   {
     icon: PiTerminal,
-    title: 'A Rust CLI',
-    body: 'The omni binary ships the same ideas to your terminal — agent harness and everyday command modules in one fast executable.',
+    title: 'A Rust CLI toolbox',
+    body: 'The omni binary brings casino games, terminal mini-games and Telegram bot utilities to your shell.',
   },
   {
     icon: PiHardDrives,
@@ -43,12 +43,12 @@ const FEATURES: Feature[] = [
   {
     icon: PiShieldCheck,
     title: 'Open source, MIT licensed',
-    body: 'Every app, the office suite and the CLI are in the open. Read the code, file issues, send pull requests.',
+    body: 'Every mini-app and the CLI are in the open. Read the code, file issues, send pull requests.',
   },
   {
     icon: PiInfinity,
-    title: 'One codebase, many surfaces',
-    body: 'Web apps, static mini-apps and native shells share one monorepo — change it once and every surface stays in sync.',
+    title: 'One monorepo, two surfaces',
+    body: 'The web collection and Rust CLI share one codebase, one CI pipeline and one rolling release cadence.',
   },
 ];
 
@@ -58,27 +58,27 @@ const LandingPage = (): JSX.Element => (
       <Hero
         title={
           <>
-            Everyday tools, <span className='text-primary'>gathered in one place</span>
+            Small tools, <span className='text-primary'>gathered in one place</span>
           </>
         }
         description={
           <>
-            omni is a mini-apps collection: browser mini-apps, an office suite, and a Rust CLI — all
-            local-first, all open source, zero accounts.
+            omni is a collection of nine focused browser mini-apps and a Rust CLI toolbox —
+            local-first, open source, and free of accounts.
           </>
         }
         primary={{ label: 'Browse apps', href: '/apps/' }}
         secondary={{ label: 'View on GitHub', href: GITHUB, external: true }}
         stats={[
-          { value: '39+', label: 'apps & bookmarks' },
-          { value: '3', label: 'surfaces: web, office, CLI' },
+          { value: '9', label: 'browser mini-apps' },
+          { value: '2', label: 'surfaces: web + CLI' },
           { value: '0', label: 'accounts needed' },
         ]}
       />
 
       <Features
-        title='One collection, every tool.'
-        description='Apps, office and CLI — the same local-first philosophy across every surface.'
+        title='Small tools, no friction.'
+        description='Every mini-app runs in your browser; the CLI brings the same spirit to terminal games and utilities.'
         features={FEATURES}
       />
 
@@ -94,12 +94,12 @@ const LandingPage = (): JSX.Element => (
             {[
               {
                 title: 'Apps',
-                body: 'The mini-app store — every tool one click away in the browser.',
+                body: 'Nine focused mini-apps — every browser tool one click away.',
                 href: '/apps/',
               },
               {
                 title: 'CLI',
-                body: 'The omni binary — agent harness and command modules in Rust.',
+                body: 'Casino games, terminal mini-games and Telegram bot utilities in Rust.',
                 href: `${GITHUB}/tree/master/crates`,
                 external: true,
               },

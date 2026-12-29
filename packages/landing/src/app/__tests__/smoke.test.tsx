@@ -50,15 +50,6 @@ describe('apps/(products)/mini-apps page', () => {
   });
 });
 
-describe('apps/(products)/mini-apps/pokedex page', () => {
-  it('renders without crashing', async () => {
-    const mod = await import('../apps/(products)/mini-apps/pokedex/page');
-    const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
-    const html = await renderPage(mod.default, props as never);
-    expect(html.length).toBeGreaterThan(0);
-  });
-});
-
 describe('apps/(products)/mini-apps/quizify page', () => {
   it('renders without crashing', async () => {
     const mod = await import('../apps/(products)/mini-apps/quizify/page');

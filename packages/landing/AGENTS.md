@@ -1,35 +1,37 @@
 # @omni/landing
 
-Next.js 16 mini-apps collection in the Omni monorepo with static export
-enabled. The site is an app store (`/apps`) plus mini-app routes: React apps
-under `src/app/apps/(products)/<category>/<tool>/` and dependency-free static
-HTML/CSS/JS apps under `public/mini-apps/<name>/` served at `/mini-apps/`.
+Next.js 16 browser mini-apps collection in the Omni monorepo with static export
+enabled. The site is a landing page (`/`) plus a mini-app store
+(`/apps`). All current mini-apps are React routes under
+`src/app/apps/(products)/mini-apps/<tool>/` with implementations in
+`src/components/routes/apps/mini-apps/`.
 
 ## Commands
 
 ```bash
-pnpm dev      # Start dev server with Turbopack
-pnpm build    # Build for production (static export to out/)
-pnpm start    # Start production server
-pnpm lint     # Run ESLint
-pnpm typecheck # Run TypeScript type checking
+pnpm dev           # Start dev server with Turbopack
+pnpm build         # Build for production (static export to out/)
+pnpm lint          # Run ESLint
+pnpm typecheck     # next typegen && tsc --noEmit
+pnpm test          # Run Vitest
+pnpm test:coverage # Run Vitest with coverage thresholds
 ```
 
 ## Structure
 
 - `src/app/` - App Router pages and special files
-  - `page.tsx` - home / app-store index
-  - `apps/` - `/apps` store + `(products)` mini-app categories
-- `public/` - Static assets
-  - `data/` - Word lists for J.A.R.V.I.S. speech recognition
-  - `mini-apps/` - dependency-free static mini-apps (plain HTML/CSS/JS, no build step); registered as bookmark rows in `src/components/routes/apps/data/apps.csv` — see `src/components/routes/apps/AGENTS.md` for the data workflow
+  - `page.tsx` - project landing page
+  - `apps/` - `/apps` store + `(products)/mini-apps` routes
+- `src/components/routes/apps/data/` - CSV source of truth, generated JSON, and icon mapping for the app store
+- `public/` - static assets, icons, manifest, service worker, and Open Graph image
 - `next.config.ts` - Next.js config with `output: "export"` and Turbopack settings
 
 ## Conventions
 
 - Output mode: Static export (`output: "export"`)
-- Uses Tailwind CSS v4
+- Uses Tailwind CSS v4 + DaisyUI v5
 - TypeScript strict mode
+- Tests use Vitest + Testing Library
 - Turbopack enabled for dev and build
 
 <!-- BEGIN:nextjs-agent-rules -->
@@ -44,8 +46,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Validation
 
-`pnpm typecheck` + `pnpm lint` + `pnpm build` (static export must produce
-`out/`).
+`pnpm typecheck` + `pnpm lint` + `pnpm test:coverage` + `pnpm build` (static
+export must produce `out/`). Coverage thresholds are enforced in
+`vitest.config.ts`.
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 

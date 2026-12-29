@@ -6,7 +6,7 @@
     omni-dark;
 }
 
-/* Omni HUD theme — dark navy/cyan baseline for /apps. */
+/* Omni theme — neutral grayscale baseline shared by the landing and /apps. */
 @plugin 'daisyui/theme' {
   name: 'omni-dark';
   default: false;

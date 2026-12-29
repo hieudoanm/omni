@@ -5,6 +5,6 @@ import { getHomeSections } from '@/components/routes/apps/data/apps';
 
 const sections = getHomeSections();
 
-const StartPage = () => <AppsStoreTemplate title='Start Page' sections={sections} />;
+const AppsPage = () => <AppsStoreTemplate title='Apps' sections={sections} />;
 
-export default StartPage;
+export default AppsPage;

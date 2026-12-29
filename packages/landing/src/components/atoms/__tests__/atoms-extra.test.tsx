@@ -1,34 +1,6 @@
 import { fireEvent, render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { BlogDate } from '../BlogDate';
 import { Dropzone } from '../Dropzone';
-
-describe('BlogDate', () => {
-  it('formats short, long and relative dates', () => {
-    const { container, rerender } = render(<BlogDate date='2024-03-15' />);
-    expect(container.textContent).toContain('2024');
-    rerender(<BlogDate date='2024-03-15' format='long' />);
-    expect(container.textContent).toContain('March');
-    const today = new Date().toISOString();
-    rerender(<BlogDate date={today} format='relative' />);
-    expect(container.textContent).toBe('Today');
-  });
-
-  it('covers every relative bucket', () => {
-    const offsets: Array<[number, RegExp]> = [
-      [1, /Yesterday/],
-      [3, /days ago/],
-      [10, /weeks? ago/],
-      [60, /months? ago/],
-      [500, /years? ago/],
-    ];
-    for (const [days, pattern] of offsets) {
-      const date = new Date(Date.now() - days * 86400000).toISOString();
-      const { container } = render(<BlogDate date={date} format='relative' />);
-      expect(container.textContent).toMatch(pattern);
-    }
-  });
-});
 
 describe('Dropzone', () => {
   it('handles file selection and drops', () => {
