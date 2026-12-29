@@ -2,7 +2,6 @@ section,sectionId,label,description,icon,toolId,href,badge
 Mini-Apps,mini-apps,VibeSlotCode,Stack + Idea Generator,PiSparkle,vibe-slot-code,,
 Mini-Apps,mini-apps,Diff,Text Comparison,PiNotePencil,text-diff,,
 Mini-Apps,mini-apps,UUID,Generator,PiKey,uuid,,
-Mini-Apps,mini-apps,Manifest,JSON Editor,PiFileText,manifest,,
 Mini-Apps,mini-apps,Quizify,Quiz,PiQuestion,quizify,,
 Mini-Apps,mini-apps,Create ZIP,Zip Files,PiFileText,create-zip,,
 Mini-Apps,mini-apps,Sphere,Interactive particle globe,PiGlobe,sphere,,

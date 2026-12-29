@@ -28,7 +28,7 @@ const FEATURES: Feature[] = [
   {
     icon: PiGlobe,
     title: 'Browser-native tools',
-    body: 'Compare text, generate UUIDs, edit manifests, create ZIP files, test regex patterns and more — all client-side.',
+    body: 'Compare text, generate UUIDs, create ZIP files, test regex patterns and more — all client-side.',
   },
   {
     icon: PiTerminal,

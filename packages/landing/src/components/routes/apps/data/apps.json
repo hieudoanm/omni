@@ -24,13 +24,6 @@
         "toolId": "uuid"
       },
       {
-        "label": "Manifest",
-        "description": "JSON Editor",
-        "icon": "PiFileText",
-        "sectionId": "mini-apps",
-        "toolId": "manifest"
-      },
-      {
         "label": "Quizify",
         "description": "Quiz",
         "icon": "PiQuestion",
