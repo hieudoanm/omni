@@ -2,4 +2,4 @@
 # Install the agent harness binaries (`hieudoanm`, `hieudoanm-tools`) via cargo.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-cargo install --path crates/omni-cli --locked --bin hieudoanm --bin hieudoanm-tools
+cargo install --path crates/open-harness-cli --locked --bin hieudoanm --bin hieudoanm-tools

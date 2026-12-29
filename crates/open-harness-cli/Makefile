@@ -1,13 +1,13 @@
 CARGO       ?= cargo
 BIN_DIR     ?= bin
-BIN_NAME    ?= omni
+BIN_NAME    ?= harness
 BINARY      ?= $(BIN_DIR)/$(BIN_NAME)
-# Workspace root target dir (crates/omni-cli -> ../..)
+# Workspace root target dir (crates/open-harness-cli -> ../..)
 TARGET_DIR  := $(abspath $(CURDIR)/../..)/target
 VERSION     := $(shell date +%Y.%m.%d.%H.%M.%S)
 COMMIT      := $(shell git rev-parse --short HEAD 2>/dev/null || echo "unknown")
 FULL_VERSION := $(VERSION)-$(COMMIT)
-OMNI_VERSION ?= $(FULL_VERSION)
+OPEN_HARNESS_VERSION ?= $(FULL_VERSION)
 
 # Rust target triples for the release platforms (linux/amd64 linux/arm64 darwin/amd64 darwin/arm64)
 PLATFORMS   := x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu x86_64-apple-darwin aarch64-apple-darwin
@@ -16,7 +16,7 @@ HOST_TARGET := $(shell rustc -vV | sed -n 's/^host: //p')
 .PHONY: help all format lint test build build-all build-darwin coverage clean install
 
 help:
-	@echo "omni — personal CLI toolbox (Rust port)"
+	@echo "harness — open.harness CLI toolbox (Rust)"
 	@echo ""
 	@echo "Targets:"
 	@echo "  all        format + lint + test + build"
@@ -43,7 +43,7 @@ test:
 
 build:
 	@mkdir -p $(BIN_DIR)
-	OMNI_VERSION=$(OMNI_VERSION) $(CARGO) build --release
+	OPEN_HARNESS_VERSION=$(OPEN_HARNESS_VERSION) $(CARGO) build --release
 	@cp $(TARGET_DIR)/release/$(BIN_NAME) $(BINARY)
 	@echo "built $(BINARY) (version $(FULL_VERSION))"
 
@@ -66,7 +66,7 @@ build-all:
 			*) name=$$t ;; \
 		esac; \
 		printf "  %s... " $$t; \
-		OMNI_VERSION=$(OMNI_VERSION) $(CARGO) build --release --target $$t && \
+		OPEN_HARNESS_VERSION=$(OPEN_HARNESS_VERSION) $(CARGO) build --release --target $$t && \
 		cp $(TARGET_DIR)/$$t/release/$(BIN_NAME) $(BIN_DIR)/$(BIN_NAME)-$$name && echo "ok" || echo "FAILED"; \
 	done
 	@echo "Binaries in $(BIN_DIR)/:"
@@ -75,9 +75,9 @@ build-all:
 build-darwin:
 	@mkdir -p $(BIN_DIR)
 	rustup target add x86_64-apple-darwin aarch64-apple-darwin >/dev/null 2>&1 || true
-	OMNI_VERSION=$(OMNI_VERSION) $(CARGO) build --release --target x86_64-apple-darwin
+	OPEN_HARNESS_VERSION=$(OPEN_HARNESS_VERSION) $(CARGO) build --release --target x86_64-apple-darwin
 	@cp $(TARGET_DIR)/x86_64-apple-darwin/release/$(BIN_NAME) $(BIN_DIR)/$(BIN_NAME)-darwin-amd64
-	OMNI_VERSION=$(OMNI_VERSION) $(CARGO) build --release --target aarch64-apple-darwin
+	OPEN_HARNESS_VERSION=$(OPEN_HARNESS_VERSION) $(CARGO) build --release --target aarch64-apple-darwin
 	@cp $(TARGET_DIR)/aarch64-apple-darwin/release/$(BIN_NAME) $(BIN_DIR)/$(BIN_NAME)-darwin-arm64
 	@echo "built darwin binaries"
 
@@ -87,11 +87,11 @@ coverage:
 
 install:
 	@mkdir -p $(HOME)/bin
-	OMNI_VERSION=$(OMNI_VERSION) $(CARGO) build --release
+	OPEN_HARNESS_VERSION=$(OPEN_HARNESS_VERSION) $(CARGO) build --release
 	@cp $(TARGET_DIR)/release/$(BIN_NAME) $(HOME)/bin/$(BIN_NAME)
 	@chmod +x $(HOME)/bin/$(BIN_NAME)
 	@echo "Installed to $(HOME)/bin/$(BIN_NAME)"
 
 clean:
 	@rm -rf $(BIN_DIR)
-	$(CARGO) clean -p omni-cli -p omni-core
+	$(CARGO) clean -p open-harness-cli -p open-harness-core

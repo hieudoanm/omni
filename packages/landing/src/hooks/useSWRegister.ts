@@ -23,7 +23,7 @@ export const useSWRegister = (): void => {
       });
     } else {
       navigator.serviceWorker
-        .register('/sw.js')
+        .register(process.env.NODE_ENV === 'production' ? '/open.harness/sw.js' : '/sw.js')
         .then((reg) => {
           console.log('[SW] registered', reg.scope);
         })

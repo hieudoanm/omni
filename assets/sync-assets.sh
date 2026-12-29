@@ -2,7 +2,7 @@
 # Sync canonical branding SVGs into packages/landing/public/.
 #
 #   assets/branding/svg/logo.svg -> public/logo.svg
-#   assets/branding/svg/og.svg   -> public/og.png (1200x630)
+#   assets/branding/svg/og.svg   -> public/og.svg + public/og.png (1200x630)
 #   public/logo.svg              -> public/favicon.ico (16/32/48/256)
 #
 # Requires rsvg-convert (librsvg); ImageMagick (magick) for favicon.ico.
@@ -33,6 +33,8 @@ if [ -f "$BRANDING_SVG/logo.svg" ]; then
 fi
 
 if [ -f "$BRANDING_SVG/og.svg" ]; then
+  cp "$BRANDING_SVG/og.svg" "$PUBLIC_DIR/og.svg"
+  echo "copied $BRANDING_SVG/og.svg -> $PUBLIC_DIR/og.svg"
   rsvg-convert -w 1200 -h 630 -o "$PUBLIC_DIR/og.png" "$BRANDING_SVG/og.svg"
   echo "rendered $BRANDING_SVG/og.svg -> $PUBLIC_DIR/og.png"
 fi

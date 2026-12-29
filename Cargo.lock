@@ -3311,20 +3311,32 @@ dependencies = [
 ]
 
 [[package]]
-name = "omni-cli"
+name = "once_cell"
+version = "1.21.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+
+[[package]]
+name = "once_cell_polyfill"
+version = "1.70.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
+
+[[package]]
+name = "open-harness-cli"
 version = "0.0.1"
 dependencies = [
  "anyhow",
  "chrono",
  "clap",
- "omni-core",
+ "open-harness-core",
  "rustyline",
  "serde_json",
  "tokio",
 ]
 
 [[package]]
-name = "omni-core"
+name = "open-harness-core"
 version = "0.0.1"
 dependencies = [
  "aes-gcm",
@@ -3383,18 +3395,6 @@ dependencies = [
  "uuid",
  "zip",
 ]
-
-[[package]]
-name = "once_cell"
-version = "1.21.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
-
-[[package]]
-name = "once_cell_polyfill"
-version = "1.70.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
 name = "openssl-probe"

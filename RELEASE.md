@@ -1,72 +1,74 @@
-# Omni — latest build
+# open.harness — latest build
 
-Omni is a mini-apps collection plus a Rust CLI toolbox — the web apps deploy
-to GitHub Pages and the CLI ships as platform binaries from this release.
+open.harness is a mini-apps collection plus a Rust CLI toolbox — the web apps
+deploy to GitHub Pages and the CLI ships as platform binaries from this release.
 
-The landing site serves 50+ browser mini-apps (an `/apps` store backed by
-`apps.csv`, plus dependency-free static apps in `public/mini-apps/`). The Rust
-CLI (`crates/omni-cli`) ships the `omni`, `hieudoanm`, and `hieudoanm-tools`
-binaries, backed by `crates/omni-core` — a shared Rust library (agent harness
-plus `omni` command modules).
+The landing site serves six browser mini-apps through an `/apps` store backed by
+`apps.csv`. The Rust CLI (`crates/open-harness-cli`) ships the main `harness`
+binary, backed by `crates/open-harness-core` — a shared Rust library that also
+contains the agent harness and MCP toolbox used by the `hieudoanm` and
+`hieudoanm-tools` binaries.
 
 ## Download
 
 ### CLI binaries
 
-| Platform      | Asset                    |
-| ------------- | ------------------------ |
-| Linux amd64   | `omni-linux-amd64`       |
-| Linux arm64   | `omni-linux-arm64`       |
-| macOS amd64   | `omni-darwin-amd64`      |
-| macOS arm64   | `omni-darwin-arm64`      |
-| Windows amd64 | `omni-windows-amd64.exe` |
-| Windows arm64 | `omni-windows-arm64.exe` |
+| Platform      | Asset                       |
+| ------------- | --------------------------- |
+| Linux amd64   | `harness-linux-amd64`       |
+| Linux arm64   | `harness-linux-arm64`       |
+| macOS amd64   | `harness-darwin-amd64`      |
+| macOS arm64   | `harness-darwin-arm64`      |
+| Windows amd64 | `harness-windows-amd64.exe` |
+| Windows arm64 | `harness-windows-arm64.exe` |
 
-Or install everything at once:
+Or install the CLI for the current machine:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/omni/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/open.harness/master/scripts/install.sh | bash
 ```
 
 ### Web
 
-<https://hieudoanm.github.io/omni/> — static export of `packages/landing`.
+<https://hieudoanm.github.io/open.harness/> — static export of
+`packages/landing`.
 
 ## Quick start
 
 ```sh
 # CLI
-omni --help
-omni modules list
+harness --help
+harness casino --help
+harness games --help
 
 # Web
-open https://hieudoanm.github.io/omni/apps
+open https://hieudoanm.github.io/open.harness/apps
 ```
 
 ## Build from source
 
 ```bash
-git clone https://github.com/hieudoanm/omni
-cd omni
+git clone https://github.com/hieudoanm/open.harness
+cd open.harness
 pnpm install
-make cli          # release omni binary -> crates/omni-cli/bin/omni
+make cli          # release harness binary -> crates/open-harness-cli/bin/harness
 make landing      # static export -> packages/landing/out/
 ```
 
 Or per-package:
 
 ```bash
-cargo build -p omni-cli
-cargo build -p omni-core
-pnpm --filter @omni/landing build
+cargo build -p open-harness-cli
+cargo build -p open-harness-core
+pnpm --filter @open-harness/landing build
 ```
 
 ## Documentation
 
-- [README](https://github.com/hieudoanm/omni#readme)
-- [CLI package](https://github.com/hieudoanm/omni/tree/master/crates/omni-cli)
-- [Landing package](https://github.com/hieudoanm/omni/tree/master/packages/landing)
-- [Core library](https://github.com/hieudoanm/omni/tree/master/crates/omni-core)
+- [README](https://github.com/hieudoanm/open.harness#readme)
+- [CLI package](https://github.com/hieudoanm/open.harness/tree/master/crates/open-harness-cli)
+- [Landing package](https://github.com/hieudoanm/open.harness/tree/master/packages/landing)
+- [Core library](https://github.com/hieudoanm/open.harness/tree/master/crates/open-harness-core)
 
 ## Contributing
 

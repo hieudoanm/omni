@@ -210,7 +210,7 @@ importers:
         specifier: 2.11.18
         version: 2.11.18
 
-  crates/omni-cli: {}
+  crates/open-harness-cli: {}
 
   packages/landing:
     dependencies:

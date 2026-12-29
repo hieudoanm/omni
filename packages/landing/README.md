@@ -1,6 +1,6 @@
-# @omni/landing
+# @open-harness/landing
 
-Browser mini-apps collection for [Omni](https://github.com/hieudoanm/omni),
+Browser mini-apps collection for [open.harness](https://github.com/hieudoanm/open.harness),
 deployed to GitHub Pages as a static export.
 
 The site currently has two user-facing surfaces:
@@ -25,5 +25,5 @@ pnpm test:coverage  # vitest with coverage thresholds
 pnpm e2e:screenshots # refresh screenshots/ from the static export
 ```
 
-Deployed at <https://hieudoanm.github.io/omni/> (`basePath: /omni` in
+Deployed at <https://hieudoanm.github.io/open.harness/> (`basePath: /open.harness` in
 production).

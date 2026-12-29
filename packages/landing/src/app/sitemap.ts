@@ -4,7 +4,7 @@ import path from 'node:path';
 
 export const dynamic = 'force-static';
 
-const SITE_URL = 'https://hieudoanm.github.io/omni';
+const SITE_URL = 'https://hieudoanm.github.io/open.harness';
 
 const MINI_APPS_DIR = path.join(process.cwd(), 'src/app/apps/(products)/mini-apps');
 

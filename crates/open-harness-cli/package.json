@@ -1,10 +1,10 @@
 {
-  "name": "@omni/cli",
+  "name": "@open-harness/cli",
   "version": "0.0.1",
   "private": true,
-  "description": "Omni CLI - a personal CLI toolbox",
+  "description": "open.harness CLI - a personal CLI toolbox",
   "bin": {
-    "omni": "bin/omni"
+    "harness": "bin/harness"
   },
   "scripts": {
     "format": "make format",

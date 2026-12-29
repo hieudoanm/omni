@@ -11,12 +11,12 @@ fn run(cmd: &str, args: &[&str]) -> Option<String> {
 }
 
 fn main() {
-    if let Ok(v) = std::env::var("OMNI_VERSION") {
-        println!("cargo:rustc-env=OMNI_VERSION={v}");
+    if let Ok(v) = std::env::var("OPEN_HARNESS_VERSION") {
+        println!("cargo:rustc-env=OPEN_HARNESS_VERSION={v}");
     } else {
         let date = run("date", &["+%Y.%m.%d.%H.%M.%S"]).unwrap_or_else(|| "dev".into());
         let sha = run("git", &["rev-parse", "--short", "HEAD"]).unwrap_or_else(|| "unknown".into());
-        println!("cargo:rustc-env=OMNI_VERSION={date}-{sha}");
+        println!("cargo:rustc-env=OPEN_HARNESS_VERSION={date}-{sha}");
     }
-    println!("cargo:rerun-if-env-changed=OMNI_VERSION");
+    println!("cargo:rerun-if-env-changed=OPEN_HARNESS_VERSION");
 }

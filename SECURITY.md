@@ -2,7 +2,8 @@
 
 ## Supported versions
 
-The `master` branch and the rolling `latest` GitHub Release are supported. Security fixes are applied to the default branch first.
+The `master` branch and the rolling `latest` GitHub Release are supported.
+Security fixes are applied to the default branch first.
 
 ## Reporting a vulnerability
 
@@ -17,7 +18,7 @@ any relevant logs with secrets and personal data removed.
 
 ## Security posture
 
-Omni is a collection of local-first mini-apps:
+open.harness is a collection of local-first mini-apps:
 
 - all processing happens client-side — no data leaves the browser;
 - no accounts, analytics or telemetry;

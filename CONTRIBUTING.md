@@ -1,30 +1,32 @@
-# Contributing to omni
+# Contributing to open.harness
 
-Thanks for contributing to Omni, a mini-apps collection: a Next.js mini-apps
-site plus a Rust CLI — one monorepo, one CI pipeline, one rolling `latest`
-release.
+Thanks for contributing to open.harness, a mini-apps collection: a Next.js
+mini-apps site plus a Rust CLI — one monorepo, one CI pipeline, one rolling
+`latest` release.
 
 ## Read this first
 
-[AGENTS.md](AGENTS.md) is the technical reference: per-package conventions,
-root commands, CI artifacts, and gotchas. This file only covers the
-contribution workflow.
+[AGENTS.md](AGENTS.md) is the technical reference: per-package conventions, root
+commands, CI artifacts, and gotchas. This file only covers the contribution
+workflow.
 
 ## Repository layout
 
-- `crates/omni-core` — shared Rust library (agent harness, toolbox tools, `omni` command modules); `crates/omni-cli` — thin binaries (`omni`, `hieudoanm`, `hieudoanm-tools`).
-- `packages/landing` — Next.js mini-apps site (`/apps` store + `public/mini-apps/` static apps).
+- `crates/open-harness-core` — shared Rust library (agent harness, toolbox
+  tools, `harness` command modules); `crates/open-harness-cli` — thin binaries
+  (`harness`, `hieudoanm`, `hieudoanm-tools`).
+- `packages/landing` — Next.js mini-apps site (`/apps` store).
 
 ## Setup
 
 ```bash
-git clone https://github.com/hieudoanm/omni.git
-cd omni
+git clone https://github.com/hieudoanm/open.harness.git
+cd open.harness
 pnpm install
 ```
 
-Platform builds use per-package Makefiles (cargo for the Rust CLI). See the
-root commands in AGENTS.md.
+Platform builds use per-package Makefiles (cargo for the Rust CLI). See the root
+commands in AGENTS.md.
 
 ## Checks
 
@@ -41,8 +43,9 @@ Gradle/Swift/Go directly from the root.
 ## Conventions
 
 - Each platform owns its view layer — no shared UI code, no Electron.
-- The Rust CLI must stay a complete port of the Go reference: same commands,
-  same `--json` flag, same history format.
+- The Rust CLI keeps the command surface documented in
+  `crates/open-harness-cli`: same commands, same `--json` flag, same history
+  format.
 - Releases are rolling `latest` only — no version tags.
 - Keep diffs minimal; don't reformat unrelated files.
 

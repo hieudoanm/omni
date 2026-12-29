@@ -14,16 +14,16 @@ import {
 } from 'react-icons/pi';
 
 export const metadata: Metadata = {
-  title: { absolute: 'omni — a mini-apps collection' },
+  title: { absolute: 'open.harness — a mini-apps collection' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/omni';
+const GITHUB = 'https://github.com/hieudoanm/open.harness';
 
 const FEATURES: Feature[] = [
   {
     icon: PiGridNine,
     title: 'A focused app store',
-    body: 'Nine browser mini-apps live in one store — small tools that open instantly and solve one job well.',
+    body: 'Six browser mini-apps live in one store — small tools that open instantly and solve one job well.',
   },
   {
     icon: PiGlobe,
@@ -33,7 +33,7 @@ const FEATURES: Feature[] = [
   {
     icon: PiTerminal,
     title: 'A Rust CLI toolbox',
-    body: 'The omni binary brings casino games, terminal mini-games and Telegram bot utilities to your shell.',
+    body: 'The harness binary brings casino games, terminal mini-games and Telegram bot utilities to your shell.',
   },
   {
     icon: PiHardDrives,
@@ -63,7 +63,7 @@ const LandingPage = (): JSX.Element => (
         }
         description={
           <>
-            omni is a collection of six focused browser mini-apps and a Rust CLI toolbox —
+            open.harness is a collection of six focused browser mini-apps and a Rust CLI toolbox —
             local-first, open source, and free of accounts.
           </>
         }
@@ -94,7 +94,7 @@ const LandingPage = (): JSX.Element => (
             {[
               {
                 title: 'Apps',
-                body: 'Nine focused mini-apps — every browser tool one click away.',
+                body: 'Six focused mini-apps — every browser tool one click away.',
                 href: '/apps/',
               },
               {

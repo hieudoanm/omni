@@ -1,14 +1,14 @@
 {
-  "name": "@omni/workspace",
+  "name": "@open-harness/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "Omni Workspace",
+  "description": "open.harness Workspace",
   "main": "index.js",
   "exports": {
     ".": "./index.js"
   },
   "keywords": [
-    "omni"
+    "open-harness"
   ],
   "license": "MIT",
   "author": {

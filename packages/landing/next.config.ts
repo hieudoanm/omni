@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   },
   /* config options here */
   output: 'export',
-  basePath: NODE_ENV === 'production' ? '/omni' : '',
+  basePath: NODE_ENV === 'production' ? '/open.harness' : '',
   trailingSlash: false,
 };
 

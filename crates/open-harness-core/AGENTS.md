@@ -1,10 +1,11 @@
-# AGENTS.md — crates/omni-core (`omni-core`)
+# AGENTS.md — crates/open-harness-core (`open-harness-core`)
 
-Shared library for the Omni CLI binaries: the agent harness (MCP client +
-LLM agent loop), the `src/tools/` toolbox served by `hieudoanm-tools`, and
-the `omni` command modules (`casino`, `games`, `telegram`, `cli`, `version`).
+Shared library for the open.harness CLI binaries: the agent harness (MCP
+client + LLM agent loop), the `src/tools/` toolbox served by `hieudoanm-tools`,
+and the `harness` command modules (`casino`, `games`, `telegram`, `cli`,
+`version`).
 
-Binaries live in `crates/omni-cli` (`omni`, `hieudoanm`,
+Binaries live in `crates/open-harness-cli` (`harness`, `hieudoanm`,
 `hieudoanm-tools`) and are thin dispatchers over this crate.
 
 ## Modules
@@ -12,15 +13,15 @@ Binaries live in `crates/omni-cli` (`omni`, `hieudoanm`,
 - Agent harness: `agent`, `config`, `eval`, `llm`, `mcp`, `permissions`,
   `serve`, `agent_tui` (ratatui chat UI for `hieudoanm tui`)
 - Toolbox: `tools/` — MCP tool definitions + implementations
-- Omni CLI: `cli` (clap root + dispatch), `casino`, `games`, `telegram`,
+- harness CLI: `cli` (clap root + dispatch), `casino`, `games`, `telegram`,
   `requests`, `tui` (casino theme), `version`
 
 ## Commands
 
 ```bash
-cargo build -p omni-core
-cargo test -p omni-core
-cargo clippy -p omni-core --all-targets -- -D warnings
+cargo build -p open-harness-core
+cargo test -p open-harness-core
+cargo clippy -p open-harness-core --all-targets -- -D warnings
 ```
 
 ## Conventions
@@ -33,4 +34,4 @@ cargo clippy -p omni-core --all-targets -- -D warnings
 
 ## Validation
 
-`cargo test -p omni-core` + workspace clippy/fmt clean.
+`cargo test -p open-harness-core` + workspace clippy/fmt clean.

@@ -1,4 +1,4 @@
-# omni — mini-apps collection (Rust CLI + Next.js landing)
+# open.harness — mini-apps collection (Rust CLI + Next.js landing)
 # Common tasks: make help
 
 CARGO ?= cargo
@@ -18,11 +18,11 @@ build: ## Debug build (workspace)
 release: ## Release build (workspace)
 	$(CARGO) build --workspace --release
 
-cli: ## Release build of the omni CLI -> crates/omni-cli/bin/omni
-	$(MAKE) -C crates/omni-cli build
+cli: ## Release build of the harness CLI -> crates/open-harness-cli/bin/harness
+	$(MAKE) -C crates/open-harness-cli build
 
-cli-all: ## Cross-compile CLI for all release platforms -> crates/omni-cli/bin/
-	$(MAKE) -C crates/omni-cli build-all
+cli-all: ## Cross-compile CLI for all release platforms -> crates/open-harness-cli/bin/
+	$(MAKE) -C crates/open-harness-cli build-all
 
 test: ## Run workspace tests
 	$(CARGO) test --workspace
@@ -45,8 +45,8 @@ landing: ## Build the landing site (Next.js static export) -> packages/landing/o
 dev: ## Landing dev server via turbo
 	pnpm dev
 
-install: cli ## Build and install omni to ~/.local/bin (see crates/omni-cli Makefile)
-	$(MAKE) -C crates/omni-cli install
+install: cli ## Build and install harness to ~/.local/bin (see crates/open-harness-cli Makefile)
+	$(MAKE) -C crates/open-harness-cli install
 
 clean: ## Remove build artifacts
 	$(CARGO) clean

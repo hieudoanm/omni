@@ -1,29 +1,29 @@
 {
-  "name": "Omni Apps",
-  "short_name": "Omni Apps",
+  "name": "open.harness Apps",
+  "short_name": "open.harness",
   "description": "A focused collection of browser mini-apps and a Rust CLI toolbox.",
-  "start_url": "/apps/",
-  "scope": "/apps/",
+  "start_url": "./apps/",
+  "scope": "./apps/",
   "display": "standalone",
   "background_color": "#141414",
   "theme_color": "#141414",
   "orientation": "any",
   "lang": "en",
   "dir": "ltr",
-  "id": "/apps/",
+  "id": "./apps/",
   "categories": ["utilities"],
   "iarc_rating_id": "",
   "prefer_related_applications": false,
   "related_applications": [],
   "shortcuts": [
     {
-      "name": "Open Omni Apps",
-      "short_name": "Omni Apps",
+      "name": "Open apps",
+      "short_name": "open.harness",
       "description": "Open the browser mini-apps store",
-      "url": "/apps/",
+      "url": "./apps/",
       "icons": [
         {
-          "src": "/icons/icon-192x192.png",
+          "src": "./icons/icon-192x192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -32,31 +32,31 @@
   ],
   "icons": [
     {
-      "src": "/icons/icon.svg",
+      "src": "./icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-192x192.png",
+      "src": "./icons/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-192x192.png",
+      "src": "./icons/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icons/icon-512x512.png",
+      "src": "./icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512x512.png",
+      "src": "./icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

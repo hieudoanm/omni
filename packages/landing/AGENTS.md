@@ -1,6 +1,6 @@
-# @omni/landing
+# @open-harness/landing
 
-Next.js 16 browser mini-apps collection in the Omni monorepo with static export
+Next.js 16 browser mini-apps collection in the open.harness monorepo with static export
 enabled. The site is a landing page (`/`) plus a mini-app store
 (`/apps`). All current mini-apps are React routes under
 `src/app/apps/(products)/mini-apps/<tool>/` with implementations in

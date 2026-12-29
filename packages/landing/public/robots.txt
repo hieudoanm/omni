@@ -30,4 +30,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://hieudoanm.github.io/omni/sitemap.xml
+Sitemap: https://hieudoanm.github.io/open.harness/sitemap.xml

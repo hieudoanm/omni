@@ -56,7 +56,7 @@ describe('useSWRegister', () => {
 
     renderHook(() => useSWRegister());
 
-    await waitFor(() => expect(register).toHaveBeenCalledWith('/sw.js'));
+    await waitFor(() => expect(register).toHaveBeenCalledWith('/open.harness/sw.js'));
     await waitFor(() => expect(logSpy).toHaveBeenCalledWith('[SW] registered', '/apps/'));
   });
 

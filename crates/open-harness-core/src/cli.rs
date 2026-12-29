@@ -7,10 +7,10 @@ use crate::version;
 
 #[derive(Parser)]
 #[command(
-    name = "omni",
+    name = "harness",
     about = "Hieu Doan's personal CLI toolbox",
     long_about = "A collection of CLI utilities covering casino and terminal games, and Telegram bot tools.",
-    after_long_help = "Examples:\n  omni casino blackjack\n  omni telegram bot get-me\n  omni version"
+    after_long_help = "Examples:\n  harness casino blackjack\n  harness telegram bot get-me\n  harness version"
 )]
 pub struct Cli {
     #[command(subcommand)]

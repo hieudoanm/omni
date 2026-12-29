@@ -1,6 +1,6 @@
 use serde::Serialize;
 
-pub const VERSION: &str = env!("OMNI_VERSION");
+pub const VERSION: &str = env!("OPEN_HARNESS_VERSION");
 
 #[derive(clap::Args)]
 pub struct Args {

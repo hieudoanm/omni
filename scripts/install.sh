@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 #
-# Install Omni from the rolling "latest" GitHub release.
+# Install open.harness from the rolling "latest" GitHub release.
 #
 # Downloads the prebuilt CLI binary for this machine:
-#   - CLI binary -> $INSTALL_DIR/omni   (linux/darwin, amd64/arm64)
+#   - CLI binary -> $INSTALL_DIR/harness   (linux/darwin, amd64/arm64)
 #
 # Usage:
 #   ./scripts/install.sh
@@ -12,7 +12,7 @@
 
 set -euo pipefail
 
-REPO="${REPO:-hieudoanm/omni}"
+REPO="${REPO:-hieudoanm/open.harness}"
 RELEASE="${RELEASE:-latest}"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/bin}"
 BASE_URL="https://github.com/$REPO/releases/download/$RELEASE"
@@ -66,21 +66,21 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   exit 0
 fi
 
-tmp="$(mktemp "${TMPDIR:-/tmp}/omni.XXXXXX")"
+tmp="$(mktemp "${TMPDIR:-/tmp}/harness.XXXXXX")"
 trap 'rm -f "$tmp"' EXIT
 
-log info "Installing Omni CLI from $REPO@$RELEASE ($OS/$ARCH)"
-log info "Downloading omni-$OS-$ARCH$EXT"
+log info "Installing harness CLI from $REPO@$RELEASE ($OS/$ARCH)"
+log info "Downloading harness-$OS-$ARCH$EXT"
 curl -fsSL --connect-timeout 10 --max-time 300 \
-  "$BASE_URL/omni-$OS-$ARCH$EXT" -o "$tmp"
+  "$BASE_URL/harness-$OS-$ARCH$EXT" -o "$tmp"
 chmod +x "$tmp"
 mkdir -p "$INSTALL_DIR"
-mv "$tmp" "$INSTALL_DIR/omni$EXT"
+mv "$tmp" "$INSTALL_DIR/harness$EXT"
 trap - EXIT
 
-log ok "CLI installed to $INSTALL_DIR/omni$EXT"
+log ok "CLI installed to $INSTALL_DIR/harness$EXT"
 if [[ ":$PATH:" != *":$INSTALL_DIR:"* ]]; then
   log warn "Add it to your PATH: export PATH=\"$INSTALL_DIR:\$PATH\""
 fi
-log step "Try: omni version"
+log step "Try: harness version"
 log ok "Done."

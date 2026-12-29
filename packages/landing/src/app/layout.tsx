@@ -7,16 +7,18 @@ import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('omni-theme');if(!t){t='omni-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('open-harness-theme');if(!t){t='open-harness-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+
+const BASE_PATH = process.env.NODE_ENV === 'production' ? '/open.harness' : '';
 
 const DESCRIPTION =
-  'omni is a collection of six browser mini-apps and a Rust CLI toolbox — local-first, open source, and free of accounts.';
+  'open.harness is a collection of six browser mini-apps and a Rust CLI toolbox — local-first, open source, and free of accounts.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hieudoanm.github.io/omni/'),
+  metadataBase: new URL('https://hieudoanm.github.io/open.harness/'),
   title: {
-    default: 'omni — a mini-apps collection',
-    template: '%s — omni',
+    default: 'open.harness — a mini-apps collection',
+    template: '%s — open.harness',
   },
   description: DESCRIPTION,
   keywords: [
@@ -30,25 +32,25 @@ export const metadata: Metadata = {
   authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm' }],
   category: 'software',
   openGraph: {
-    siteName: 'omni',
+    siteName: 'open.harness',
     type: 'website',
-    title: 'omni — a mini-apps collection',
+    title: 'open.harness — a mini-apps collection',
     description: DESCRIPTION,
-    url: 'https://hieudoanm.github.io/omni/',
+    url: 'https://hieudoanm.github.io/open.harness/',
     images: ['/og.png'],
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
-  manifest: '/manifest.json',
+  manifest: `${BASE_PATH}/manifest.json`,
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: `${BASE_PATH}/favicon.ico`, sizes: 'any' },
+      { url: `${BASE_PATH}/favicon.svg`, type: 'image/svg+xml' },
     ],
   },
 };
 
-const LOGO = process.env.NODE_ENV === 'production' ? '/omni/logo.svg' : '/logo.svg';
-const GITHUB = 'https://github.com/hieudoanm/omni';
+const LOGO = `${BASE_PATH}/logo.svg`;
+const GITHUB = 'https://github.com/hieudoanm/open.harness';
 
 const NAV_LINKS = [{ label: 'Apps', href: '/apps/' }];
 
@@ -59,14 +61,18 @@ interface RootLayoutProps {
 const RootLayout: FC<RootLayoutProps> = ({ children }) => (
   <html
     lang='en'
-    data-theme='omni-dark'
+    data-theme='open-harness-dark'
     suppressHydrationWarning
     className={`h-full antialiased ${inter.className} ${inter.variable}`}>
     <body className='bg-base-100 text-base-content m-0 min-h-full leading-relaxed'>
       <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      <Navbar name='omni' logoSrc={LOGO} links={NAV_LINKS} githubUrl={GITHUB} />
+      <Navbar name='open.harness' logoSrc={LOGO} links={NAV_LINKS} githubUrl={GITHUB} />
       {children}
-      <Footer name='omni' tagline='Mini-apps and CLI · local-first · MIT' githubUrl={GITHUB} />
+      <Footer
+        name='open.harness'
+        tagline='Mini-apps and CLI · local-first · MIT'
+        githubUrl={GITHUB}
+      />
     </body>
   </html>
 );

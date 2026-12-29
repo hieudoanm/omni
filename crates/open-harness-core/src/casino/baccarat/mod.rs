@@ -25,7 +25,7 @@ pub fn run(args: &BaccaratArgs, json: bool) -> Result<()> {
         Some(BaccaratCommand::Strategy(a)) => strategy::run(a, json),
         None => {
             println!("Baccarat subcommands: play a game, or analyze betting strategy.\n");
-            println!("Usage:\n  omni casino baccarat [command]\n");
+            println!("Usage:\n  harness casino baccarat [command]\n");
             println!("Available Commands:");
             println!("  play      Play a game of Baccarat");
             println!("  strategy  Baccarat strategy analysis and statistics");

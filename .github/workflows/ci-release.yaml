@@ -47,11 +47,11 @@ jobs:
           fi
           gh api "repos/${{ github.repository }}/actions/runs/${run_id}/artifacts?per_page=100" \
             --jq '.artifacts[].name' | while read -r name; do
-              case "$name" in cli-omni-*) gh run download "${run_id}" --name "$name" --dir dist || echo "::warning::Failed to download artifact ${name} (expired?)" ;; esac
+              case "$name" in cli-harness-*) gh run download "${run_id}" --name "$name" --dir dist || echo "::warning::Failed to download artifact ${name} (expired?)" ;; esac
             done
       - name: List artifacts to verify
         run: |
-          echo "=== CLI ===" && ls -la dist/cli/
+          echo "=== CLI ===" && ls -la dist/
       - name: Delete existing "latest" release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -62,15 +62,15 @@ jobs:
         uses: softprops/action-gh-release@v3.1.1
         with:
           tag_name: ${{ inputs.tag }}
-          name: 'Omni (${{ inputs.tag }})'
+          name: 'open.harness (${{ inputs.tag }})'
           body: ${{ steps.readme.outputs.body }}
           files: |
-            dist/cli/omni-linux-amd64
-            dist/cli/omni-linux-arm64
-            dist/cli/omni-darwin-amd64
-            dist/cli/omni-darwin-arm64
-            dist/cli/omni-windows-amd64.exe
-            dist/cli/omni-windows-arm64.exe
+            dist/harness-linux-amd64
+            dist/harness-linux-arm64
+            dist/harness-darwin-amd64
+            dist/harness-darwin-arm64
+            dist/harness-windows-amd64.exe
+            dist/harness-windows-arm64.exe
           draft: false
           prerelease: false
           make_latest: true

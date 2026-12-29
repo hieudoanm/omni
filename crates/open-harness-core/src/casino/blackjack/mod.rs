@@ -28,7 +28,7 @@ pub fn run(args: &BlackjackArgs, json: bool) -> Result<()> {
         Some(BlackjackCommand::Play(a)) => play::run(a, json),
         None => {
             println!("Blackjack games\n");
-            println!("Usage:\n  omni casino blackjack [command]\n");
+            println!("Usage:\n  harness casino blackjack [command]\n");
             println!("Available Commands:");
             println!("  cheatsheet  Display basic blackjack strategy");
             println!("  count       Practice Hi-Lo card counting");

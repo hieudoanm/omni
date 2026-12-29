@@ -25,7 +25,7 @@ pub fn run(args: &PokerArgs, json: bool) -> Result<()> {
         Some(PokerCommand::Play(a)) => play::run(a, json),
         None => {
             println!("Poker: odds calculator and Texas Hold'em\n");
-            println!("Usage:\n  omni casino poker [command]\n");
+            println!("Usage:\n  harness casino poker [command]\n");
             println!("Available Commands:");
             println!("  odds  Calculate Texas Hold'em poker odds");
             println!("  play  Play heads-up Texas Hold'em against an AI opponent");

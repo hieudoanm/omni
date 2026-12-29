@@ -111,24 +111,24 @@ jobs:
       - name: Build CLI ${{ matrix.name }}
         if: runner.os != 'Windows'
         run: make build-all PLATFORMS="${{ matrix.target }}"
-        working-directory: crates/omni-cli
+        working-directory: crates/open-harness-cli
       # GNU make is not reliably on PATH on Windows runners — replicate the
       # Makefile's single-target build directly (host == target there).
       - name: Build CLI ${{ matrix.name }} (Windows)
         if: runner.os == 'Windows'
         shell: bash
-        working-directory: crates/omni-cli
+        working-directory: crates/open-harness-cli
         run: |
           t="${{ matrix.target }}"
           mkdir -p bin
-          OMNI_VERSION="$(date +%Y.%m.%d.%H.%M.%S)-$(git rev-parse --short HEAD)" \
+          OPEN_HARNESS_VERSION="$(date +%Y.%m.%d.%H.%M.%S)-$(git rev-parse --short HEAD)" \
             cargo build --release --target "$t"
-          cp "../../target/$t/release/omni.exe" "bin/omni-${{ matrix.name }}.exe"
+          cp "../../target/$t/release/harness.exe" "bin/harness-${{ matrix.name }}.exe"
       - name: Upload CLI binary
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: cli-omni-${{ matrix.name }}
-          path: crates/omni-cli/bin/omni-${{ matrix.name }}*
+          name: cli-harness-${{ matrix.name }}
+          path: crates/open-harness-cli/bin/harness-${{ matrix.name }}*
           if-no-files-found: error
           retention-days: 7
 

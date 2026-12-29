@@ -1,4 +1,4 @@
-use omni_core::tools::mcp as tool_mcp;
+use open_harness_core::tools::mcp as tool_mcp;
 use serde_json::{Value, json};
 use std::io::{BufRead, BufReader, Write};
 use std::path::Path;
@@ -265,7 +265,7 @@ fn run_toolbox(argv: &[String]) -> ! {
     let start = std::time::Instant::now();
     let mut full = vec!["tools".to_string()];
     full.extend(argv.iter().skip(2).cloned());
-    let matches = match omni_core::tools::cli::command().try_get_matches_from(&full) {
+    let matches = match open_harness_core::tools::cli::command().try_get_matches_from(&full) {
         Ok(m) => m,
         Err(e) => e.exit(),
     };
@@ -273,10 +273,10 @@ fn run_toolbox(argv: &[String]) -> ! {
     let cwd = std::env::current_dir()
         .map(|d| d.display().to_string())
         .unwrap_or_default();
-    let result = omni_core::tools::cli::dispatch(&matches);
+    let result = open_harness_core::tools::cli::dispatch(&matches);
     if should_track(&path) {
         let mcp_mode = std::env::var("TOOLS_MCP_SOURCE").as_deref() == Ok("mcp");
-        let mut entry = omni_core::tools::history::Entry {
+        let mut entry = open_harness_core::tools::history::Entry {
             timestamp: chrono::Utc::now().to_rfc3339(),
             source: if mcp_mode { "mcp" } else { "cli" }.into(),
             command: if mcp_mode {
@@ -291,7 +291,7 @@ fn run_toolbox(argv: &[String]) -> ! {
         if let Err(ref e) = result {
             entry.error = format!("{e:#}");
         }
-        let _ = omni_core::tools::history::append(entry);
+        let _ = open_harness_core::tools::history::append(entry);
     }
     if let Err(e) = result {
         eprintln!("Error: {e:#}");
@@ -332,7 +332,7 @@ fn handle(msg: &Value) -> Option<Value> {
 }
 
 fn main() {
-    eprintln!("{}", omni_cli::figlet::self_banner());
+    eprintln!("{}", open_harness_cli::figlet::self_banner());
     let argv: Vec<String> = std::env::args().collect();
     if argv.get(1).map(String::as_str) == Some("__tool") {
         run_toolbox(&argv);

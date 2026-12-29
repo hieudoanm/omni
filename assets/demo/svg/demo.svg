@@ -5,48 +5,44 @@
   <circle cx="56" cy="40" r="8" fill="#ff5f57"/>
   <circle cx="84" cy="40" r="8" fill="#febc2e"/>
   <circle cx="112" cy="40" r="8" fill="#28c840"/>
-  <text x="640" y="47" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#8a8a8a">omni — zsh</text>
-  <g opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="0.80s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="126"><tspan fill="#ff8a5c">$</tspan> <tspan fill="#e5e5e5">omni --version</tspan></text>
+  <text x="640" y="47" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#8a8a8a">harness — zsh</text>
+  <g font-family="'JetBrains Mono', 'Fira Code', 'SF Mono', Menlo, Consolas, monospace" font-size="19">
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="0.70s" dur="0.2s" fill="freeze"/>
+      <text x="44" y="112"><tspan fill="#ff8a5c">$</tspan> <tspan fill="#e5e5e5">harness --help</tspan></text>
+    </g>
+    <g opacity="0" fill="#9ca3af">
+      <animate attributeName="opacity" from="0" to="1" begin="1.20s" dur="0.2s" fill="freeze"/>
+      <text x="44" y="144">Usage: harness &lt;COMMAND&gt;</text>
+      <text x="44" y="176">Commands:</text>
+      <text x="44" y="206">  casino    Casino games: blackjack, poker odds, and more</text>
+      <text x="44" y="236">  games     Play games in the terminal</text>
+      <text x="44" y="266">  telegram  Telegram bot and message tools</text>
+      <text x="44" y="296">  version   Print the application version</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="2.40s" dur="0.2s" fill="freeze"/>
+      <text x="44" y="344"><tspan fill="#ff8a5c">$</tspan> <tspan fill="#e5e5e5">harness version</tspan></text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="2.90s" dur="0.2s" fill="freeze"/>
+      <text x="44" y="376" fill="#9ca3af">Version: 2026.01.15.09.30.00-abc1234</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="3.70s" dur="0.2s" fill="freeze"/>
+      <text x="44" y="424"><tspan fill="#ff8a5c">$</tspan> <tspan fill="#e5e5e5">harness casino blackjack</tspan></text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" from="0" to="1" begin="4.20s" dur="0.2s" fill="freeze"/>
+      <text x="44" y="456" fill="#c9a06a">Blackjack games</text>
+      <text x="44" y="486" fill="#9ca3af">Usage:</text>
+      <text x="44" y="516" fill="#9ca3af">  harness casino blackjack [command]</text>
+      <text x="44" y="546" fill="#9ca3af">Available Commands:</text>
+      <text x="44" y="576" fill="#7dd3a8">  cheatsheet  Display basic blackjack strategy</text>
+      <text x="44" y="606" fill="#7dd3a8">  count       Practice Hi-Lo card counting</text>
+    </g>
   </g>
-  <g opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="1.35s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="158" fill="#9ca3af">omni 2025.01.15.09.30.00-abc1234</text>
-  </g>
-  <g opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="1.90s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="190"><tspan fill="#ff8a5c">$</tspan> <tspan fill="#e5e5e5">omni calc eval "2 + 2 * 10"</tspan></text>
-  </g>
-  <g opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="2.45s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="222" fill="#7dd3a8">22</text>
-  </g>
-  <g opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="3.00s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="254"><tspan fill="#ff8a5c">$</tspan> <tspan fill="#e5e5e5">omni colors hex "#ff5f57"</tspan></text>
-  </g>
-  <g opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="3.55s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="286" fill="#9ca3af">rgb(255, 95, 87) · hsl(4, 100%, 67%)</text>
-  </g>
-  <g opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="4.10s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="318"><tspan fill="#ff8a5c">$</tspan> <tspan fill="#e5e5e5">omni time now</tspan></text>
-  </g>
-  <g opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="4.65s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="350" fill="#c9a06a">2025-01-15 09:30:00 UTC</text>
-  </g>
-  <g opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="5.20s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="382"><tspan fill="#ff8a5c">$</tspan> <tspan fill="#e5e5e5">omni mcp serve</tspan></text>
-  </g>
-  <g opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="5.75s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="414" fill="#9ca3af">MCP server on stdio — 33 modules</text>
-  </g>
-  <rect x="428" y="395" width="12" height="24" rx="2" fill="#e5e5e5">
-    <animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;1" dur="1.1s" begin="6.60s" repeatCount="indefinite"/>
+  <rect x="470" y="586" width="12" height="24" rx="2" fill="#e5e5e5">
+    <animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;1" dur="1.1s" begin="5.20s" repeatCount="indefinite"/>
   </rect>
 </svg>

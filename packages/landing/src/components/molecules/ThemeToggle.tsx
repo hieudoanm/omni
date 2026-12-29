@@ -3,9 +3,9 @@
 import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
-export const THEME_STORAGE_KEY = 'omni-theme';
-export const LIGHT_THEME = 'omni-light';
-export const DARK_THEME = 'omni-dark';
+export const THEME_STORAGE_KEY = 'open-harness-theme';
+export const LIGHT_THEME = 'open-harness-light';
+export const DARK_THEME = 'open-harness-dark';
 
 const toggleTheme = () => {
   const root = document.documentElement;

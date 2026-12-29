@@ -1,4 +1,4 @@
-//! FIGlet-style ASCII-art renderer — vendored port of the Omni landing
+//! FIGlet-style ASCII-art renderer — vendored port of the open.harness landing
 //! `mini-apps/Figlet` implementation (fonts.ts + utils.ts). No external
 //! dependencies; glyph tables are compiled in.
 //!

@@ -1,8 +1,8 @@
 [package]
-name = "omni-core"
+name = "open-harness-core"
 version = "0.0.1"
 edition = "2021"
-description = "Omni core library - agent harness, MCP tools, and CLI command modules"
+description = "open.harness core library - agent harness, MCP tools, and CLI command modules"
 license = "MIT"
 
 [dependencies]

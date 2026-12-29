@@ -39,7 +39,7 @@ pub fn run(args: &SlotsArgs, json: bool) -> Result<()> {
         Some(SlotsCommand::Play(a)) => run_play(a, json),
         None => {
             println!("Slot machine games\n");
-            println!("Usage:\n  omni casino slots [command]\n");
+            println!("Usage:\n  harness casino slots [command]\n");
             println!("Available Commands:");
             println!("  play  Play a slot machine");
             Ok(())

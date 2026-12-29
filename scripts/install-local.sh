@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 #
-# Build Omni from source and install it locally.
+# Build open.harness from source and install it locally.
 #
 # What gets built/installed depends on the toolchains available:
-#   - CLI -> make build in crates/omni-cli (Rust), binary -> $INSTALL_DIR/omni
+#   - CLI -> make build in crates/open-harness-cli (Rust), binary -> $INSTALL_DIR/harness
 #   - Web -> pnpm build in packages/landing, prints the static export path
 #
 # Usage:
@@ -66,11 +66,11 @@ fi
 install_cli() {
   have_cargo || { log warn "cli: skipped (cargo not found)"; return; }
   log info "cli: building"
-  make -C "$ROOT/crates/omni-cli" build
+  make -C "$ROOT/crates/open-harness-cli" build
   mkdir -p "$INSTALL_DIR"
-  cp "$ROOT/crates/omni-cli/bin/omni" "$INSTALL_DIR/omni"
-  chmod +x "$INSTALL_DIR/omni"
-  log ok "CLI installed to $INSTALL_DIR/omni"
+  cp "$ROOT/crates/open-harness-cli/bin/harness" "$INSTALL_DIR/harness"
+  chmod +x "$INSTALL_DIR/harness"
+  log ok "CLI installed to $INSTALL_DIR/harness"
   if [[ ":$PATH:" != *":$INSTALL_DIR:"* ]]; then
     log warn "Add it to your PATH: export PATH=\"$INSTALL_DIR:\$PATH\""
   fi
@@ -83,7 +83,7 @@ install_web() {
   log ok "Static export at $ROOT/packages/landing/out"
 }
 
-log info "Building Omni from source ($ROOT)"
+log info "Building open.harness from source ($ROOT)"
 
 if $want_cli; then install_cli; fi
 if $want_web; then install_web; fi

@@ -1,16 +1,16 @@
-# omni
+# open.harness
 
-> omni is a collection of six browser mini-apps and a Rust CLI toolbox — local-first, open source, and free of accounts.
+> open.harness is a collection of six browser mini-apps and a Rust CLI toolbox — local-first, open source, and free of accounts.
 
-- Site: https://hieudoanm.github.io/omni/
-- Source: https://github.com/hieudoanm/omni
+- Site: https://hieudoanm.github.io/open.harness/
+- Source: https://github.com/hieudoanm/open.harness
 - License: MIT
 
 ## Pages
 
-- [Home](https://hieudoanm.github.io/omni/): Project overview and links to both surfaces.
-- [Apps](https://hieudoanm.github.io/omni/apps): Browser mini-apps store.
-- [Mini-Apps](https://hieudoanm.github.io/omni/apps/mini-apps): Category index for the six current mini-apps.
+- [Home](https://hieudoanm.github.io/open.harness/): Project overview and links to both surfaces.
+- [Apps](https://hieudoanm.github.io/open.harness/apps): Browser mini-apps store.
+- [Mini-Apps](https://hieudoanm.github.io/open.harness/apps/mini-apps): Category index for the six current mini-apps.
 
 ## Current mini-apps
 
@@ -23,4 +23,4 @@
 
 ## CLI
 
-The Rust `omni` binary provides casino games, terminal mini-games, and Telegram bot utilities. Prebuilt binaries are published through the repository's rolling `latest` release.
+The Rust `harness` binary provides casino games, terminal mini-games, and Telegram bot utilities. Prebuilt binaries are published through the repository's rolling `latest` release.

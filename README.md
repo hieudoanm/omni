@@ -1,29 +1,29 @@
-# omni
+# open.harness
 
-[![CI / Landing](https://github.com/hieudoanm/omni/actions/workflows/ci-landing.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/omni/actions/workflows/ci-landing.yaml?branch=master)
-[![CI / CLI](https://github.com/hieudoanm/omni/actions/workflows/ci-cli.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/omni/actions/workflows/ci-cli.yaml?branch=master)
+[![CI / Landing](https://github.com/hieudoanm/open.harness/actions/workflows/ci-landing.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.harness/actions/workflows/ci-landing.yaml?branch=master)
+[![CI / CLI](https://github.com/hieudoanm/open.harness/actions/workflows/ci-cli.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.harness/actions/workflows/ci-cli.yaml?branch=master)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Topics: `mini-apps`, `web`, `cli`, `rust`
 
 **A collection of mini web apps plus a Rust CLI toolbox — one codebase.**
 
-Omni is a mini-apps collection: six focused browser mini-apps browsable from the
-`/apps` store and deployed to GitHub Pages. Alongside it sits a Rust CLI
-(`omni`) with casino games, terminal mini-games, and Telegram bot tools. Both
-live in a single monorepo with path-scoped CI workflows and a rolling `latest`
-CLI release.
+open.harness is a mini-apps collection: six focused browser mini-apps browsable
+from the `/apps` store and deployed to GitHub Pages. Alongside it sits the Rust
+`harness` CLI with casino games, terminal mini-games, and Telegram bot tools.
+Both live in a single monorepo with path-scoped CI workflows and a rolling
+`latest` CLI release.
 
-**Live demo:** <https://hieudoanm.github.io/omni/>
+**Live demo:** <https://hieudoanm.github.io/open.harness/>
 
-![omni demo](assets/demo/gif/demo.gif)
+![open.harness demo](assets/demo/gif/demo.gif)
 
 ## Table of Contents
 
-- [omni](#omni)
+- [open.harness](#openharness)
   - [Table of Contents](#table-of-contents)
   - [Features](#features)
-    - [CLI (`crates/omni-cli`)](#cli-cratesomni-cli)
+    - [CLI (`crates/open-harness-cli`)](#cli-cratesopen-harness-cli)
     - [Web (`packages/landing`)](#web-packageslanding)
   - [Get Started](#get-started)
     - [Prerequisites](#prerequisites)
@@ -37,13 +37,13 @@ CLI release.
 
 ## Features
 
-### CLI (`crates/omni-cli` + `crates/omni-core`)
+### CLI (`crates/open-harness-cli` + `crates/open-harness-core`)
 
-Rust implementation of the Omni CLI, built with Cargo + clap — the shipped
-`omni` binary (release artifacts and CI build from `crates/omni-cli`). All
-implementation lives in the `omni-core` library crate, which also backs the
-`hieudoanm` agent harness and `hieudoanm-tools` MCP server binaries (install via
-`scripts/install-harness.sh`).
+Rust implementation of the open.harness CLI, built with Cargo + clap — the
+shipped `harness` binary (release artifacts and CI build from
+`crates/open-harness-cli`). All implementation lives in the `open-harness-core`
+library crate, which also backs the `hieudoanm` agent harness and
+`hieudoanm-tools` MCP server binaries.
 
 Commands: `casino` (blackjack, poker, baccarat, slots, coin, dice, roulette —
 play commands are ratatui TUIs), `games` (anagram, reaction, recall, typerace,
@@ -70,27 +70,26 @@ Mini-apps collection deployed to GitHub Pages:
 
 ### Prerequisites
 
-| Tool    | Version                                      |
-| ------- | -------------------------------------------- |
-| Node.js | 26 (see `.node-version` / `.nvmrc`)          |
-| pnpm    | 12                                           |
-| Rust    | stable                                       |
-| Zig     | for CLI cross-compilation (`make build-all`) |
+| Tool    | Version                             |
+| ------- | ----------------------------------- |
+| Node.js | 26 (see `.node-version` / `.nvmrc`) |
+| pnpm    | 12                                  |
+| Rust    | stable                              |
 
 ### Run locally
 
 ```sh
 # Clone
-git clone https://github.com/hieudoanm/omni.git
-cd omni
+git clone https://github.com/hieudoanm/open.harness.git
+cd open.harness
 
 # Install Node deps (web)
 pnpm install
 
 # CLI
-cd crates/omni-cli
-make build        # native binary at bin/omni
-make build-all    # all 4 platforms at bin/omni-{os}-{arch}
+cd crates/open-harness-cli
+make build        # native binary at bin/harness
+make build-all    # linux/darwin platforms at bin/harness-{os}-{arch}
 ```
 
 ### Quick test matrix
@@ -103,7 +102,7 @@ pnpm test         # all workspace packages
 pnpm build        # all workspace packages
 
 # CLI (Rust)
-cd crates/omni-cli && make all   # format + lint + test + build
+cd crates/open-harness-cli && make all   # format + lint + test + build
 ```
 
 ## CI Pipeline
@@ -123,31 +122,31 @@ use `scripts/release.sh` (or the workflow dispatch UI) to refresh it.
 
 ```sh
 # One-liner (auto-detects OS/arch, installs to ~/.local/bin)
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/omni/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/open.harness/master/scripts/install.sh | bash
 
 # Or build from source:
 ./scripts/install-local.sh          # CLI (+ web build if pnpm is present)
 
 # Or download manually from the latest release:
-# https://github.com/hieudoanm/omni/releases/tag/latest
+# https://github.com/hieudoanm/open.harness/releases/tag/latest
 ```
 
 ## Project Structure
 
 ```text
-omni/
+open.harness/
 ├── .github/workflows/            # Landing, CLI, and release workflows
 ├── turbo.json                    # Turborepo config
 ├── pnpm-workspace.yaml           # packages/**
 ├── package.json                  # Root scripts: format, lint, test, build
 ├── crates/
-│   ├── omni-core/                # agent harness, MCP tools, CLI command modules
-│   └── omni-cli/                 # `omni` binary + hieudoanm agent/tools (Rust + clap)
+│   ├── open-harness-core/        # agent harness, MCP tools, CLI command modules
+│   └── open-harness-cli/         # `harness` binary + hieudoanm agent/tools (Rust + clap)
 ├── packages/
 │   └── landing/                  # Next.js 16 mini-apps collection → GitHub Pages
 │       ├── src/app/apps/         # /apps store + (products)/mini-apps routes
 │       ├── src/components/routes/apps/data/apps.csv  # app-store source of truth
-│       └── package.json          # @omni/landing
+│       └── package.json          # @open-harness/landing
 ├── scripts/
 │   ├── install.sh                # Install CLI from the latest release
 │   └── install-local.sh          # Build from source and install locally

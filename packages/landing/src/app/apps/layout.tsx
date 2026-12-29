@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 export const metadata: Metadata = {
-  title: 'Omni Apps',
+  title: 'open.harness Apps',
   description:
     'A focused collection of browser mini-apps for text, data, files, patterns and small utilities.',
 };

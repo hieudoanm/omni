@@ -2,13 +2,13 @@
 
 @plugin 'daisyui' {
   themes:
-    omni-light --default,
-    omni-dark;
+    open-harness-light --default,
+    open-harness-dark;
 }
 
-/* Omni theme — neutral grayscale baseline shared by the landing and /apps. */
+/* open.harness theme — neutral grayscale baseline shared by the landing and /apps. */
 @plugin 'daisyui/theme' {
-  name: 'omni-dark';
+  name: 'open-harness-dark';
   default: false;
   prefersdark: true;
   color-scheme: 'dark';
@@ -43,7 +43,7 @@
 }
 
 @plugin 'daisyui/theme' {
-  name: 'omni-light';
+  name: 'open-harness-light';
   default: true;
   prefersdark: false;
   color-scheme: 'light';
@@ -91,8 +91,8 @@ body {
 /* Soften outline-button borders — DaisyUI defaults to full base-content. */
 
 /* theme toggle icons: moon shows in light mode, sun in dark mode */
-[data-theme='omni-dark'] .theme-icon-moon,
-[data-theme='omni-light'] .theme-icon-sun {
+[data-theme='open-harness-dark'] .theme-icon-moon,
+[data-theme='open-harness-light'] .theme-icon-sun {
   display: none;
 }
 

@@ -49,7 +49,7 @@ pub fn run(args: &CasinoArgs) -> Result<()> {
         Some(CasinoCommand::Roulette(a)) => roulette::run(a, json),
         None => {
             println!("Casino games: blackjack, poker odds, and more\n");
-            println!("Usage:\n  omni casino [command]\n");
+            println!("Usage:\n  harness casino [command]\n");
             println!("Available Commands:");
             println!("  baccarat   Baccarat games");
             println!("  blackjack  Blackjack games");

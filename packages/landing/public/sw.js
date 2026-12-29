@@ -1,5 +1,5 @@
-const CACHE_NAME = 'omni-apps-v1';
-const STATIC_ASSETS = ['/apps/'];
+const CACHE_NAME = 'open-harness-apps-v1';
+const STATIC_ASSETS = ['./apps/'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)));

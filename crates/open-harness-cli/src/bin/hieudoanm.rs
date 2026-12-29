@@ -9,10 +9,10 @@
 
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
-use omni_core::agent::Agent;
-use omni_core::agent_tui as tui;
-use omni_core::permissions::{AskMode, Permissions};
-use omni_core::{config, eval, llm, mcp, serve};
+use open_harness_core::agent::Agent;
+use open_harness_core::agent_tui as tui;
+use open_harness_core::permissions::{AskMode, Permissions};
+use open_harness_core::{config, eval, llm, mcp, serve};
 use std::io::Write;
 use std::path::PathBuf;
 
@@ -265,7 +265,7 @@ fn expand_tilde(path: &str) -> String {
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    eprintln!("{}", omni_cli::figlet::self_banner());
+    eprintln!("{}", open_harness_cli::figlet::self_banner());
     let mut cli = Cli::parse();
     apply_profile(&mut cli)?;
     // Merge persisted "always allow" grants.
