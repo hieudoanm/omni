@@ -3,33 +3,6 @@
     "label": "Mini-Apps",
     "items": [
       {
-        "label": "Research",
-        "description": "Knowledge Explorer",
-        "icon": "PiMagnifyingGlass",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "mini-apps",
-        "toolId": "research"
-      },
-      {
-        "label": "Develop",
-        "description": "Skill Builder",
-        "icon": "PiNotebook",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "mini-apps",
-        "toolId": "develop"
-      },
-      {
-        "label": "Build",
-        "description": "Product Creator",
-        "icon": "PiWrench",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "mini-apps",
-        "toolId": "build"
-      },
-      {
         "label": "VibeSlotCode",
         "description": "Stack + Idea Generator",
         "icon": "PiSparkle",
@@ -37,15 +10,6 @@
         "typeId": "App",
         "sectionId": "mini-apps",
         "toolId": "vibe-slot-code"
-      },
-      {
-        "label": "WeirdSearch",
-        "description": "Weird Query Roller",
-        "icon": "PiSmileyMelting",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "mini-apps",
-        "toolId": "weird-search"
       },
       {
         "label": "Diff",

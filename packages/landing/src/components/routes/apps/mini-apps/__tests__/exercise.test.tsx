@@ -19,37 +19,25 @@ if (typeof URL.createObjectURL !== 'function' || true) {
 import { createElement } from 'react';
 import { exercise } from '@/test-utils/exercise';
 import { Awake } from '../Awake';
-import { Build } from '../Build';
 import { CreateZip } from '../CreateZip';
-import { Develop } from '../Develop';
 import { Epoch } from '../Epoch';
 import { Figlet } from '../Figlet';
 import { Manifest } from '../Manifest';
 import { Pokedex } from '../Pokedex';
 import { Quizify } from '../Quizify';
 import { Regex } from '../Regex';
-import { Research } from '../Research';
 import { Sphere } from '../Sphere';
 import { TextDiff } from '../TextDiff';
 import { UUID } from '../UUID';
 import { VibeSlotCode } from '../VibeSlotCode';
-import { WeirdSearch } from '../WeirdSearch';
 
 describe('mini-apps exercise', () => {
   it('exercises Awake', async () => {
     await exercise(<Awake onClose={() => {}} />, 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
-  it('exercises Build', async () => {
-    await exercise(createElement(Build as never, { onClose: () => {} }), 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
   it('exercises CreateZip', async () => {
     await exercise(<CreateZip onClose={() => {}} />, 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
-  it('exercises Develop', async () => {
-    await exercise(createElement(Develop as never, { onClose: () => {} }), 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises Epoch', async () => {
@@ -76,10 +64,6 @@ describe('mini-apps exercise', () => {
     await exercise(<Regex onClose={() => {}} />, 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
-  it('exercises Research', async () => {
-    await exercise(createElement(Research as never, { onClose: () => {} }), 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
   it('exercises Sphere', async () => {
     await exercise(<Sphere onClose={() => {}} />, 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
@@ -94,10 +78,6 @@ describe('mini-apps exercise', () => {
   }, 90000);
   it('exercises VibeSlotCode', async () => {
     await exercise(createElement(VibeSlotCode as never, { onClose: () => {} }), 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
-  it('exercises WeirdSearch', async () => {
-    await exercise(createElement(WeirdSearch as never, { onClose: () => {} }), 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
 });

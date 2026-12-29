@@ -23,27 +23,9 @@ describe('apps/(products)/mini-apps/awake page', () => {
   });
 });
 
-describe('apps/(products)/mini-apps/build page', () => {
-  it('renders without crashing', async () => {
-    const mod = await import('../apps/(products)/mini-apps/build/page');
-    const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
-    const html = await renderPage(mod.default, props as never);
-    expect(html.length).toBeGreaterThan(0);
-  });
-});
-
 describe('apps/(products)/mini-apps/create-zip page', () => {
   it('renders without crashing', async () => {
     const mod = await import('../apps/(products)/mini-apps/create-zip/page');
-    const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
-    const html = await renderPage(mod.default, props as never);
-    expect(html.length).toBeGreaterThan(0);
-  });
-});
-
-describe('apps/(products)/mini-apps/develop page', () => {
-  it('renders without crashing', async () => {
-    const mod = await import('../apps/(products)/mini-apps/develop/page');
     const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
     const html = await renderPage(mod.default, props as never);
     expect(html.length).toBeGreaterThan(0);
@@ -113,15 +95,6 @@ describe('apps/(products)/mini-apps/regex page', () => {
   });
 });
 
-describe('apps/(products)/mini-apps/research page', () => {
-  it('renders without crashing', async () => {
-    const mod = await import('../apps/(products)/mini-apps/research/page');
-    const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
-    const html = await renderPage(mod.default, props as never);
-    expect(html.length).toBeGreaterThan(0);
-  });
-});
-
 describe('apps/(products)/mini-apps/sphere page', () => {
   it('renders without crashing', async () => {
     const mod = await import('../apps/(products)/mini-apps/sphere/page');
@@ -152,15 +125,6 @@ describe('apps/(products)/mini-apps/uuid page', () => {
 describe('apps/(products)/mini-apps/vibe-slot-code page', () => {
   it('renders without crashing', async () => {
     const mod = await import('../apps/(products)/mini-apps/vibe-slot-code/page');
-    const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
-    const html = await renderPage(mod.default, props as never);
-    expect(html.length).toBeGreaterThan(0);
-  });
-});
-
-describe('apps/(products)/mini-apps/weird-search page', () => {
-  it('renders without crashing', async () => {
-    const mod = await import('../apps/(products)/mini-apps/weird-search/page');
     const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
     const html = await renderPage(mod.default, props as never);
     expect(html.length).toBeGreaterThan(0);
