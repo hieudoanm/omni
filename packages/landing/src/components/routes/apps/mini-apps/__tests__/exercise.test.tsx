@@ -25,7 +25,6 @@ import { Develop } from '../Develop';
 import { Epoch } from '../Epoch';
 import { Figlet } from '../Figlet';
 import { Manifest } from '../Manifest';
-import { Palindrome } from '../Palindrome';
 import { Pokedex } from '../Pokedex';
 import { Quizify } from '../Quizify';
 import { Regex } from '../Regex';
@@ -63,10 +62,6 @@ describe('mini-apps exercise', () => {
   }, 90000);
   it('exercises Manifest', async () => {
     await exercise(<Manifest onClose={() => {}} />, 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
-  it('exercises Palindrome', async () => {
-    await exercise(<Palindrome onClose={() => {}} />, 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises Pokedex', async () => {

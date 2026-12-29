@@ -75,15 +75,6 @@
         "toolId": "manifest"
       },
       {
-        "label": "Palindrome",
-        "description": "Palindrome",
-        "icon": "PiRepeat",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "mini-apps",
-        "toolId": "palindrome"
-      },
-      {
         "label": "Pokedex",
         "description": "Pokemon",
         "icon": "PiBook",
