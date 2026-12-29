@@ -1,5 +1,3 @@
-mod figlet;
-
 use omni_core::tools::mcp as tool_mcp;
 use serde_json::{Value, json};
 use std::io::{BufRead, BufReader, Write};
@@ -334,7 +332,7 @@ fn handle(msg: &Value) -> Option<Value> {
 }
 
 fn main() {
-    eprintln!("{}", figlet::self_banner());
+    eprintln!("{}", omni_cli::figlet::self_banner());
     let argv: Vec<String> = std::env::args().collect();
     if argv.get(1).map(String::as_str) == Some("__tool") {
         run_toolbox(&argv);

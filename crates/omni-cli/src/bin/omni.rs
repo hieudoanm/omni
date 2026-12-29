@@ -1,7 +1,5 @@
-mod figlet;
-
 fn main() {
-    eprintln!("{}", figlet::self_banner());
+    eprintln!("{}", omni_cli::figlet::self_banner());
     let matches = match omni_core::cli::command().try_get_matches() {
         Ok(m) => m,
         Err(e) => e.exit(),
