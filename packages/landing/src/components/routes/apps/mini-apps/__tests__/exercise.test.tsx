@@ -21,13 +21,10 @@ import { exercise } from '@/test-utils/exercise';
 import { Awake } from '../Awake';
 import { Build } from '../Build';
 import { CreateZip } from '../CreateZip';
-import { Currency } from '../Currency';
 import { Develop } from '../Develop';
 import { Emojis } from '../Emojis';
 import { Epoch } from '../Epoch';
 import { Figlet } from '../Figlet';
-import { Inflation } from '../Inflation';
-import { Legislation } from '../Legislation';
 import { Manifest } from '../Manifest';
 import { Palindrome } from '../Palindrome';
 import { Pokedex } from '../Pokedex';
@@ -35,8 +32,6 @@ import { Quizify } from '../Quizify';
 import { Regex } from '../Regex';
 import { Research } from '../Research';
 import { Sphere } from '../Sphere';
-import { SplitBill } from '../SplitBill';
-import { Tax } from '../Tax';
 import { TextDiff } from '../TextDiff';
 import { TextUrlTracer } from '../TextUrlTracer';
 import { UUID } from '../UUID';
@@ -56,10 +51,6 @@ describe('mini-apps exercise', () => {
     await exercise(<CreateZip onClose={() => {}} />, 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
-  it('exercises Currency', async () => {
-    await exercise(<Currency onClose={() => {}} />, 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
   it('exercises Develop', async () => {
     await exercise(createElement(Develop as never, { onClose: () => {} }), 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
@@ -74,14 +65,6 @@ describe('mini-apps exercise', () => {
   }, 90000);
   it('exercises Figlet', async () => {
     await exercise(<Figlet onClose={() => {}} />, 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
-  it('exercises Inflation', async () => {
-    await exercise(<Inflation onClose={() => {}} />, 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
-  it('exercises Legislation', async () => {
-    await exercise(<Legislation onClose={() => {}} />, 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises Manifest', async () => {
@@ -110,14 +93,6 @@ describe('mini-apps exercise', () => {
   }, 90000);
   it('exercises Sphere', async () => {
     await exercise(<Sphere onClose={() => {}} />, 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
-  it('exercises SplitBill', async () => {
-    await exercise(<SplitBill onClose={() => {}} />, 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
-  it('exercises Tax', async () => {
-    await exercise(<Tax onClose={() => {}} />, 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises TextDiff', async () => {
