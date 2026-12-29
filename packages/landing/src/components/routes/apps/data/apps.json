@@ -45,13 +45,6 @@
         "toolId": "sphere"
       },
       {
-        "label": "Awake",
-        "description": "Keep the screen awake",
-        "icon": "PiMoon",
-        "sectionId": "mini-apps",
-        "toolId": "awake"
-      },
-      {
         "label": "Regex",
         "description": "Generate and test patterns",
         "icon": "PiCodeSimple",

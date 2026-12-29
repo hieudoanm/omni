@@ -14,15 +14,6 @@ async function renderPage(page: unknown, props: Record<string, unknown>): Promis
   return renderToStaticMarkup(result as ReactElement);
 }
 
-describe('apps/(products)/mini-apps/awake page', () => {
-  it('renders without crashing', async () => {
-    const mod = await import('../apps/(products)/mini-apps/awake/page');
-    const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
-    const html = await renderPage(mod.default, props as never);
-    expect(html.length).toBeGreaterThan(0);
-  });
-});
-
 describe('apps/(products)/mini-apps/create-zip page', () => {
   it('renders without crashing', async () => {
     const mod = await import('../apps/(products)/mini-apps/create-zip/page');
