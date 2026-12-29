@@ -8,8 +8,8 @@ Topics: `mini-apps`, `web`, `cli`, `rust`
 
 **A collection of mini web apps plus a Rust CLI toolbox — one codebase.**
 
-Omni is a mini-apps collection: nine focused browser mini-apps browsable from
-the `/apps` store and deployed to GitHub Pages. Alongside it sits a Rust CLI
+Omni is a mini-apps collection: six focused browser mini-apps browsable from the
+`/apps` store and deployed to GitHub Pages. Alongside it sits a Rust CLI
 (`omni`) with casino games, terminal mini-games, and Telegram bot tools. Both
 live in a single monorepo with path-scoped CI workflows and a rolling `latest`
 CLI release.
@@ -57,10 +57,9 @@ serde/serde_json, Makefile targets
 
 Mini-apps collection deployed to GitHub Pages:
 
-- **App store** — `/apps` browses nine current mini-apps (text diff, UUID
-  generation, manifest editing, regex testing, ZIP creation, quizzes, a
-  wake-lock utility, a particle globe, and a project-idea generator), driven by
-  `src/components/routes/apps/data/apps.csv`.
+- **App store** — `/apps` browses six current mini-apps (text diff, UUID
+  generation, regex testing, ZIP creation, quizzes, and a particle globe),
+  driven by `src/components/routes/apps/data/apps.csv`.
 - **Mini-app routes** — React implementations live in
   `src/components/routes/apps/mini-apps/` and are served at
   `/apps/mini-apps/<tool>/`.

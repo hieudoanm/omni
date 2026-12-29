@@ -6,7 +6,7 @@ deployed to GitHub Pages as a static export.
 The site currently has two user-facing surfaces:
 
 - `/` — project landing page linking to the web and CLI surfaces.
-- `/apps` — mini-app store for the nine current React mini-apps.
+- `/apps` — mini-app store for the six current React mini-apps.
 
 Mini-app routes live at `/apps/mini-apps/<tool>/`; their implementations live in
 `src/components/routes/apps/mini-apps/` and are registered in

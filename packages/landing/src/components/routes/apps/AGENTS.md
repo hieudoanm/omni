@@ -1,7 +1,7 @@
 # Apps
 
 `/apps` is the browser mini-app store. It currently contains a single
-`Mini-Apps` section with nine React tools, each routed as
+`Mini-Apps` section with six React tools, each routed as
 `/apps/mini-apps/<tool>`.
 
 ## Data Workflow
@@ -14,7 +14,7 @@ node src/components/routes/apps/data/scripts/convert-csv-to-json.mts
 ```
 
 - Never edit `data/apps.json` by hand — it is generated from the CSV.
-- `data/apps.ts` maps icon name strings (for example `PiSparkle`) to
+- `data/apps.ts` maps icon name strings (for example `PiGlobe`) to
   `react-icons/pi` components and exports `APP_SECTIONS`, `getAppSections()`,
   and `getHomeSections()`.
 - Add apps to the CSV only; run the script to regenerate.
@@ -82,8 +82,7 @@ src/components/routes/apps/
 3. State management: `useState`/`useReducer` for local, React Context for shared
 4. TailwindCSS v4 + DaisyUI v5 — no CSS modules, no styled-components
 5. Icons: `react-icons/pi` (Phosphor)
-6. Most tools receive an `onClose: () => void` prop for their back/close action;
-   `VibeSlotCode` is currently the exception
+6. Tools receive an `onClose: () => void` prop for their back/close action
 7. Keep files under 200 lines, functions under 30 lines
 8. Pure logic in `utils.ts` — never mix UI and business logic
 9. Test behaviour, not implementation — Vitest + Testing Library

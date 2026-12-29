@@ -77,15 +77,6 @@ describe('apps/(products)/mini-apps/uuid page', () => {
   });
 });
 
-describe('apps/(products)/mini-apps/vibe-slot-code page', () => {
-  it('renders without crashing', async () => {
-    const mod = await import('../apps/(products)/mini-apps/vibe-slot-code/page');
-    const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
-    const html = await renderPage(mod.default, props as never);
-    expect(html.length).toBeGreaterThan(0);
-  });
-});
-
 describe('apps page', () => {
   it('renders without crashing', async () => {
     const mod = await import('../apps/page');

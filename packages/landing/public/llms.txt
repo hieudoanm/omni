@@ -1,6 +1,6 @@
 # omni
 
-> omni is a collection of nine browser mini-apps and a Rust CLI toolbox — local-first, open source, and free of accounts.
+> omni is a collection of six browser mini-apps and a Rust CLI toolbox — local-first, open source, and free of accounts.
 
 - Site: https://hieudoanm.github.io/omni/
 - Source: https://github.com/hieudoanm/omni
@@ -10,18 +10,15 @@
 
 - [Home](https://hieudoanm.github.io/omni/): Project overview and links to both surfaces.
 - [Apps](https://hieudoanm.github.io/omni/apps): Browser mini-apps store.
-- [Mini-Apps](https://hieudoanm.github.io/omni/apps/mini-apps): Category index for the nine current mini-apps.
+- [Mini-Apps](https://hieudoanm.github.io/omni/apps/mini-apps): Category index for the six current mini-apps.
 
 ## Current mini-apps
 
-- VibeSlotCode — stack and project-idea generator
 - Diff — text comparison
 - UUID — UUID v1/v4/v7 generator
-- Manifest — PWA and browser-extension manifest editor
 - Quizify — CSV-driven quiz player
 - Create ZIP — browser-side ZIP archive creator
 - Sphere — interactive particle globe
-- Awake — screen wake-lock utility
 - Regex — regex generator and tester
 
 ## CLI

@@ -1,5 +1,4 @@
 section,sectionId,label,description,icon,toolId,href,badge
-Mini-Apps,mini-apps,VibeSlotCode,Stack + Idea Generator,PiSparkle,vibe-slot-code,,
 Mini-Apps,mini-apps,Diff,Text Comparison,PiNotePencil,text-diff,,
 Mini-Apps,mini-apps,UUID,Generator,PiKey,uuid,,
 Mini-Apps,mini-apps,Quizify,Quiz,PiQuestion,quizify,,

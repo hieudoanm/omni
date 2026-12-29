@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('omni-theme');if(!t){t='omni-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 const DESCRIPTION =
-  'omni is a collection of nine browser mini-apps and a Rust CLI toolbox — local-first, open source, and free of accounts.';
+  'omni is a collection of six browser mini-apps and a Rust CLI toolbox — local-first, open source, and free of accounts.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/omni/'),

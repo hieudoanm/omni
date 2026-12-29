@@ -16,7 +16,6 @@ if (typeof URL.createObjectURL !== 'function' || true) {
   URL.revokeObjectURL = () => {};
 }
 
-import { createElement } from 'react';
 import { exercise } from '@/test-utils/exercise';
 import { CreateZip } from '../CreateZip';
 import { Quizify } from '../Quizify';
@@ -24,7 +23,6 @@ import { Regex } from '../Regex';
 import { Sphere } from '../Sphere';
 import { TextDiff } from '../TextDiff';
 import { UUID } from '../UUID';
-import { VibeSlotCode } from '../VibeSlotCode';
 
 describe('mini-apps exercise', () => {
   it('exercises CreateZip', async () => {
@@ -49,10 +47,6 @@ describe('mini-apps exercise', () => {
   }, 90000);
   it('exercises UUID', async () => {
     await exercise(<UUID onClose={() => {}} />, 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
-  it('exercises VibeSlotCode', async () => {
-    await exercise(createElement(VibeSlotCode as never, { onClose: () => {} }), 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
 });

@@ -8,7 +8,6 @@ import {
   PiMoon,
   PiNotePencil,
   PiQuestion,
-  PiSparkle,
 } from 'react-icons/pi';
 import appsJson from './apps.json';
 
@@ -55,7 +54,6 @@ const ICON_BY_NAME: Record<string, IconType> = {
   PiMoon,
   PiNotePencil,
   PiQuestion,
-  PiSparkle,
 };
 
 const resolveIcon = (name: string): IconType => {

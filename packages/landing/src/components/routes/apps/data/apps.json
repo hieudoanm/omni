@@ -3,13 +3,6 @@
     "label": "Mini-Apps",
     "items": [
       {
-        "label": "VibeSlotCode",
-        "description": "Stack + Idea Generator",
-        "icon": "PiSparkle",
-        "sectionId": "mini-apps",
-        "toolId": "vibe-slot-code"
-      },
-      {
         "label": "Diff",
         "description": "Text Comparison",
         "icon": "PiNotePencil",

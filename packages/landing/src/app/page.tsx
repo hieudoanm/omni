@@ -63,14 +63,14 @@ const LandingPage = (): JSX.Element => (
         }
         description={
           <>
-            omni is a collection of nine focused browser mini-apps and a Rust CLI toolbox —
+            omni is a collection of six focused browser mini-apps and a Rust CLI toolbox —
             local-first, open source, and free of accounts.
           </>
         }
         primary={{ label: 'Browse apps', href: '/apps/' }}
         secondary={{ label: 'View on GitHub', href: GITHUB, external: true }}
         stats={[
-          { value: '9', label: 'browser mini-apps' },
+          { value: '6', label: 'browser mini-apps' },
           { value: '2', label: 'surfaces: web + CLI' },
           { value: '0', label: 'accounts needed' },
         ]}

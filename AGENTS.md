@@ -6,7 +6,7 @@
 
 ## Overview
 
-- **Omni is a mini-apps collection** — `packages/landing` serves nine browser
+- **Omni is a mini-apps collection** — `packages/landing` serves six browser
   mini-apps through an `/apps` store backed by `apps.csv`; `crates/omni-core` is
   the shared Rust library (agent harness + `omni` command modules) and
   `crates/omni-cli` ships the `omni`, `hieudoanm`, and `hieudoanm-tools`
