@@ -48,15 +48,6 @@
         "toolId": "weird-search"
       },
       {
-        "label": "Inflation",
-        "description": "Calculator",
-        "icon": "PiMoney",
-        "type": "app",
-        "typeId": "App",
-        "sectionId": "mini-apps",
-        "toolId": "inflation"
-      },
-      {
         "label": "Diff",
         "description": "Text Comparison",
         "icon": "PiNotePencil",
@@ -156,15 +147,6 @@
         "toolId": "awake"
       },
       {
-        "label": "Currency Converter",
-        "description": "Live rates base VND",
-        "icon": "PiCurrencyDollar",
-        "type": "mini-app",
-        "typeId": "Mini App",
-        "sectionId": "mini-apps",
-        "toolId": "currency"
-      },
-      {
         "label": "Epoch Convert",
         "description": "Unix timestamp to date",
         "icon": "PiArrowsClockwise",
@@ -183,15 +165,6 @@
         "toolId": "figlet"
       },
       {
-        "label": "Legislation",
-        "description": "Parliament hemicycle",
-        "icon": "PiBookOpen",
-        "type": "mini-app",
-        "typeId": "Mini App",
-        "sectionId": "mini-apps",
-        "toolId": "legislation"
-      },
-      {
         "label": "Regex",
         "description": "Generate and test patterns",
         "icon": "PiCodeSimple",
@@ -199,24 +172,6 @@
         "typeId": "Mini App",
         "sectionId": "mini-apps",
         "toolId": "regex"
-      },
-      {
-        "label": "Split Bill",
-        "description": "Split with tip and tax",
-        "icon": "PiReceipt",
-        "type": "mini-app",
-        "typeId": "Mini App",
-        "sectionId": "mini-apps",
-        "toolId": "split-bill"
-      },
-      {
-        "label": "Tax",
-        "description": "Income tax estimator",
-        "icon": "PiMoney",
-        "type": "mini-app",
-        "typeId": "Mini App",
-        "sectionId": "mini-apps",
-        "toolId": "tax"
       }
     ],
     "id": "mini-apps"
