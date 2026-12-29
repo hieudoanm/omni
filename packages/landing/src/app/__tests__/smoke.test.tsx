@@ -41,15 +41,6 @@ describe('apps/(products)/mini-apps/create-zip page', () => {
   });
 });
 
-describe('apps/(products)/mini-apps/currency page', () => {
-  it('renders without crashing', async () => {
-    const mod = await import('../apps/(products)/mini-apps/currency/page');
-    const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
-    const html = await renderPage(mod.default, props as never);
-    expect(html.length).toBeGreaterThan(0);
-  });
-});
-
 describe('apps/(products)/mini-apps/develop page', () => {
   it('renders without crashing', async () => {
     const mod = await import('../apps/(products)/mini-apps/develop/page');
@@ -80,24 +71,6 @@ describe('apps/(products)/mini-apps/epoch page', () => {
 describe('apps/(products)/mini-apps/figlet page', () => {
   it('renders without crashing', async () => {
     const mod = await import('../apps/(products)/mini-apps/figlet/page');
-    const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
-    const html = await renderPage(mod.default, props as never);
-    expect(html.length).toBeGreaterThan(0);
-  });
-});
-
-describe('apps/(products)/mini-apps/inflation page', () => {
-  it('renders without crashing', async () => {
-    const mod = await import('../apps/(products)/mini-apps/inflation/page');
-    const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
-    const html = await renderPage(mod.default, props as never);
-    expect(html.length).toBeGreaterThan(0);
-  });
-});
-
-describe('apps/(products)/mini-apps/legislation page', () => {
-  it('renders without crashing', async () => {
-    const mod = await import('../apps/(products)/mini-apps/legislation/page');
     const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
     const html = await renderPage(mod.default, props as never);
     expect(html.length).toBeGreaterThan(0);
@@ -170,24 +143,6 @@ describe('apps/(products)/mini-apps/research page', () => {
 describe('apps/(products)/mini-apps/sphere page', () => {
   it('renders without crashing', async () => {
     const mod = await import('../apps/(products)/mini-apps/sphere/page');
-    const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
-    const html = await renderPage(mod.default, props as never);
-    expect(html.length).toBeGreaterThan(0);
-  });
-});
-
-describe('apps/(products)/mini-apps/split-bill page', () => {
-  it('renders without crashing', async () => {
-    const mod = await import('../apps/(products)/mini-apps/split-bill/page');
-    const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
-    const html = await renderPage(mod.default, props as never);
-    expect(html.length).toBeGreaterThan(0);
-  });
-});
-
-describe('apps/(products)/mini-apps/tax page', () => {
-  it('renders without crashing', async () => {
-    const mod = await import('../apps/(products)/mini-apps/tax/page');
     const props = { params: Promise.resolve({}), searchParams: Promise.resolve({}) };
     const html = await renderPage(mod.default, props as never);
     expect(html.length).toBeGreaterThan(0);
