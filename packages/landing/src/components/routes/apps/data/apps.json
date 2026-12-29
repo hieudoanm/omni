@@ -84,15 +84,6 @@
         "toolId": "awake"
       },
       {
-        "label": "Epoch Convert",
-        "description": "Unix timestamp to date",
-        "icon": "PiArrowsClockwise",
-        "type": "mini-app",
-        "typeId": "Mini App",
-        "sectionId": "mini-apps",
-        "toolId": "epoch"
-      },
-      {
         "label": "Regex",
         "description": "Generate and test patterns",
         "icon": "PiCodeSimple",

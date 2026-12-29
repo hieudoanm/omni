@@ -20,7 +20,6 @@ import { createElement } from 'react';
 import { exercise } from '@/test-utils/exercise';
 import { Awake } from '../Awake';
 import { CreateZip } from '../CreateZip';
-import { Epoch } from '../Epoch';
 import { Manifest } from '../Manifest';
 import { Pokedex } from '../Pokedex';
 import { Quizify } from '../Quizify';
@@ -37,10 +36,6 @@ describe('mini-apps exercise', () => {
   }, 90000);
   it('exercises CreateZip', async () => {
     await exercise(<CreateZip onClose={() => {}} />, 2);
-    expect(document.body.innerHTML.length).toBeGreaterThan(0);
-  }, 90000);
-  it('exercises Epoch', async () => {
-    await exercise(<Epoch onClose={() => {}} />, 2);
     expect(document.body.innerHTML.length).toBeGreaterThan(0);
   }, 90000);
   it('exercises Manifest', async () => {
