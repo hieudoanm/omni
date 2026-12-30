@@ -1,6 +1,6 @@
 //! MCP client: connects to stdio JSON-RPC servers or streamable-HTTP servers
-//! from a config file, performs the initialize handshake, lists tools, and
-//! routes tools/call.
+//! from a config file, performs the initialize handshake, discovers paginated
+//! tools/resources/prompts, and routes tool, resource, and prompt requests.
 
 use anyhow::{Context, Result, anyhow, bail};
 use serde_json::{Value, json};
@@ -23,6 +23,22 @@ pub struct McpTool {
     pub name: String,
     pub description: String,
     pub input_schema: Value,
+}
+
+#[derive(Debug, Clone)]
+struct IndexedResource {
+    server_idx: usize,
+    server: String,
+    uri: String,
+    raw: Value,
+}
+
+#[derive(Debug, Clone)]
+struct IndexedPrompt {
+    server_idx: usize,
+    server: String,
+    name: String,
+    raw: Value,
 }
 
 struct Pending {
@@ -55,6 +71,11 @@ struct HttpTransport {
 
 pub struct McpManager {
     servers: Vec<Server>,
+    resource_servers: Vec<usize>,
+    resources: Vec<IndexedResource>,
+    resource_templates: Vec<IndexedResource>,
+    prompt_servers: Vec<usize>,
+    prompts: Vec<IndexedPrompt>,
     /// Sink feeding server->client notifications
     /// (server name, raw JSON-RPC message) to `notify_rx`.
     /// Keeps the notification channel alive for spawned readers.
@@ -111,6 +132,11 @@ impl McpManager {
 
         let mut servers = Vec::new();
         let mut entries: Vec<(McpTool, (usize, String))> = Vec::new();
+        let mut resource_servers = Vec::new();
+        let mut resources = Vec::new();
+        let mut resource_templates = Vec::new();
+        let mut prompt_servers = Vec::new();
+        let mut prompts = Vec::new();
         let (notify_tx, notify_rx) = tokio::sync::mpsc::unbounded_channel();
 
         for (name, cfg) in &config.mcp_servers {
@@ -128,18 +154,21 @@ impl McpManager {
                     }),
                 )
                 .await?;
-            let _ = init;
+            let capabilities = init
+                .get("capabilities")
+                .cloned()
+                .unwrap_or_else(|| json!({}));
             server
                 .notify("notifications/initialized", json!({}))
                 .await?;
 
-            // tools/list
-            let listed = server.request("tools/list", json!({})).await?;
-            let list = listed
-                .get("tools")
-                .and_then(Value::as_array)
-                .cloned()
-                .unwrap_or_default();
+            // tools/list (paginated). A spec-compliant server declares the
+            // capability; absent capability means this server exposes no tools.
+            let list = if capabilities.get("tools").is_some() {
+                list_paginated(&server, "tools/list", "tools").await?
+            } else {
+                Vec::new()
+            };
             let count = list.len();
             for tool in &list {
                 let tool_name = tool
@@ -165,7 +194,48 @@ impl McpManager {
                 };
                 entries.push((mt, (idx, tool_name)));
             }
-            eprintln!("[harness] {}: {} tool(s)", name, count);
+
+            let mut resource_count = 0usize;
+            if capabilities.get("resources").is_some() {
+                resource_servers.push(idx);
+                match list_paginated(&server, "resources/list", "resources").await {
+                    Ok(items) => {
+                        resource_count += items.len();
+                        resources.extend(index_resources(idx, name, &items));
+                    }
+                    Err(e) => eprintln!("[harness] {name}: resources/list failed: {e}"),
+                }
+                match list_paginated(&server, "resources/templates/list", "resourceTemplates").await
+                {
+                    Ok(items) => {
+                        resource_templates.extend(index_resources(idx, name, &items));
+                    }
+                    Err(e) => {
+                        eprintln!("[harness] {name}: resources/templates/list failed: {e}")
+                    }
+                }
+            }
+
+            let mut prompt_count = 0usize;
+            if capabilities.get("prompts").is_some() {
+                prompt_servers.push(idx);
+                match list_paginated(&server, "prompts/list", "prompts").await {
+                    Ok(items) => {
+                        prompt_count += items.len();
+                        prompts.extend(index_prompts(idx, name, &items));
+                    }
+                    Err(e) => eprintln!("[harness] {name}: prompts/list failed: {e}"),
+                }
+            }
+
+            let mut summary = format!("{count} tool(s)");
+            if resource_count > 0 {
+                summary.push_str(&format!(", {resource_count} resource(s)"));
+            }
+            if prompt_count > 0 {
+                summary.push_str(&format!(", {prompt_count} prompt(s)"));
+            }
+            eprintln!("[harness] {}: {}", name, summary);
             servers.push(server);
         }
 
@@ -186,6 +256,11 @@ impl McpManager {
 
         Ok(Self {
             servers,
+            resource_servers,
+            resources,
+            resource_templates,
+            prompt_servers,
+            prompts,
             _notify_tx: notify_tx,
             notify_rx: std::sync::Mutex::new(Some(notify_rx)),
             routes,
@@ -234,6 +309,117 @@ impl McpManager {
             .await?;
         extract_text(&result)
     }
+
+    /// Whether any connected server declared MCP resources support.
+    pub fn has_resources(&self) -> bool {
+        !self.resource_servers.is_empty()
+    }
+
+    /// Whether any connected server declared MCP prompts support.
+    pub fn has_prompts(&self) -> bool {
+        !self.prompt_servers.is_empty()
+    }
+
+    /// Resource and resource-template metadata as JSON, annotated with the
+    /// originating server name so the agent can disambiguate duplicates.
+    pub fn resources_json(&self) -> Value {
+        json!({
+            "resources": self.resources.iter().map(resource_json).collect::<Vec<_>>(),
+            "resourceTemplates": self.resource_templates.iter().map(resource_json).collect::<Vec<_>>(),
+        })
+    }
+
+    /// Prompt metadata as JSON, annotated with the originating server name.
+    pub fn prompts_json(&self) -> Value {
+        json!({
+            "prompts": self.prompts.iter().map(prompt_json).collect::<Vec<_>>(),
+        })
+    }
+
+    /// Read an MCP resource. `server` is optional when the URI is listed by
+    /// exactly one server or only one connected server supports resources.
+    pub async fn read_resource(&self, uri: &str, server: Option<&str>) -> Result<String> {
+        let idx = self.resolve_resource_server(uri, server)?;
+        let result = self.servers[idx]
+            .request("resources/read", json!({"uri": uri}))
+            .await?;
+        extract_resource_text(&result)
+    }
+
+    /// Render an MCP prompt. `server` is optional when the prompt name is
+    /// listed by exactly one server or only one connected server supports prompts.
+    pub async fn get_prompt(
+        &self,
+        name: &str,
+        arguments: Value,
+        server: Option<&str>,
+    ) -> Result<String> {
+        let idx = self.resolve_prompt_server(name, server)?;
+        let result = self.servers[idx]
+            .request("prompts/get", json!({"name": name, "arguments": arguments}))
+            .await?;
+        Ok(extract_prompt_text(&result))
+    }
+
+    fn resolve_resource_server(&self, uri: &str, server: Option<&str>) -> Result<usize> {
+        if let Some(name) = server {
+            return self
+                .resource_servers
+                .iter()
+                .copied()
+                .find(|idx| self.servers[*idx].name == name)
+                .with_context(|| format!("no resource-capable MCP server named '{name}'"));
+        }
+        let mut listed: Vec<usize> = self
+            .resources
+            .iter()
+            .filter(|resource| resource.uri == uri)
+            .map(|resource| resource.server_idx)
+            .collect();
+        listed.sort_unstable();
+        listed.dedup();
+        match listed.as_slice() {
+            [idx] => Ok(*idx),
+            [] if self.resource_servers.len() == 1 => Ok(self.resource_servers[0]),
+            [] if self.resource_servers.is_empty() => {
+                bail!("no connected MCP server supports resources")
+            }
+            [] => bail!(
+                "resource '{uri}' is not listed; pass 'server' to choose a resource-capable server"
+            ),
+            _ => bail!("resource '{uri}' is exposed by multiple servers; pass 'server'"),
+        }
+    }
+
+    fn resolve_prompt_server(&self, name: &str, server: Option<&str>) -> Result<usize> {
+        if let Some(server_name) = server {
+            return self
+                .prompt_servers
+                .iter()
+                .copied()
+                .find(|idx| self.servers[*idx].name == server_name)
+                .with_context(|| format!("no prompt-capable MCP server named '{server_name}'"));
+        }
+        let mut listed: Vec<usize> = self
+            .prompts
+            .iter()
+            .filter(|prompt| prompt.name == name)
+            .map(|prompt| prompt.server_idx)
+            .collect();
+        listed.sort_unstable();
+        listed.dedup();
+        match listed.as_slice() {
+            [idx] => Ok(*idx),
+            [] if self.prompt_servers.len() == 1 => Ok(self.prompt_servers[0]),
+            [] if self.prompt_servers.is_empty() => {
+                bail!("no connected MCP server supports prompts")
+            }
+            [] => bail!(
+                "prompt '{name}' is not listed; pass 'server' to choose a prompt-capable server"
+            ),
+            _ => bail!("prompt '{name}' is exposed by multiple servers; pass 'server'"),
+        }
+    }
 }
 
 fn extract_text(result: &Value) -> Result<String> {
@@ -256,17 +442,225 @@ fn extract_text(result: &Value) -> Result<String> {
         .unwrap_or_default();
     let mut out = String::new();
     for item in content {
-        if let Some(text) = item.get("text").and_then(Value::as_str) {
+        let text = content_item_text(&item);
+        if !text.is_empty() {
             if !out.is_empty() {
                 out.push('\n');
             }
-            out.push_str(text);
+            out.push_str(&text);
         }
     }
     if out.is_empty() {
         Ok(serde_json::to_string(result).unwrap_or_default())
     } else {
         Ok(out)
+    }
+}
+
+fn content_item_text(item: &Value) -> String {
+    if let Some(text) = item.get("text").and_then(Value::as_str) {
+        return text.to_string();
+    }
+    match item.get("type").and_then(Value::as_str) {
+        Some("resource") => {
+            let resource = item.get("resource").unwrap_or(&Value::Null);
+            if let Some(text) = resource.get("text").and_then(Value::as_str) {
+                return text.to_string();
+            }
+            let uri = resource.get("uri").and_then(Value::as_str).unwrap_or("");
+            let mime = resource
+                .get("mimeType")
+                .and_then(Value::as_str)
+                .unwrap_or("");
+            format!("[embedded resource: {uri} ({mime})]")
+        }
+        Some("resource_link") => {
+            let name = item
+                .get("name")
+                .and_then(Value::as_str)
+                .unwrap_or("resource");
+            let uri = item.get("uri").and_then(Value::as_str).unwrap_or("");
+            format!("[resource link: {name} {uri}]")
+        }
+        Some(kind @ ("image" | "audio")) => {
+            let mime = item.get("mimeType").and_then(Value::as_str).unwrap_or("");
+            format!("[{kind} content: {mime}]")
+        }
+        _ => String::new(),
+    }
+}
+
+/// Fetch all pages of a standard MCP `*/list` result. Servers omit
+/// `nextCursor` on the last page. The page guard prevents a malformed server
+/// from looping forever.
+async fn list_paginated(server: &Server, method: &str, key: &str) -> Result<Vec<Value>> {
+    let mut all = Vec::new();
+    let mut cursor: Option<String> = None;
+    for _page in 0..100 {
+        let params = cursor
+            .as_deref()
+            .map(|c| json!({"cursor": c}))
+            .unwrap_or_else(|| json!({}));
+        let result = server.request(method, params).await?;
+        if let Some(items) = result.get(key).and_then(Value::as_array) {
+            all.extend(items.iter().cloned());
+        }
+        match result.get("nextCursor").and_then(Value::as_str) {
+            Some(next) if !next.is_empty() => cursor = Some(next.to_string()),
+            _ => return Ok(all),
+        }
+    }
+    bail!("{method} exceeded 100 pages")
+}
+
+fn index_resources(idx: usize, server: &str, items: &[Value]) -> Vec<IndexedResource> {
+    items
+        .iter()
+        .filter_map(|raw| {
+            let uri = raw
+                .get("uri")
+                .or_else(|| raw.get("uriTemplate"))
+                .and_then(Value::as_str)?
+                .to_string();
+            Some(IndexedResource {
+                server_idx: idx,
+                server: server.to_string(),
+                uri,
+                raw: raw.clone(),
+            })
+        })
+        .collect()
+}
+
+fn index_prompts(idx: usize, server: &str, items: &[Value]) -> Vec<IndexedPrompt> {
+    items
+        .iter()
+        .filter_map(|raw| {
+            let name = raw.get("name").and_then(Value::as_str)?.to_string();
+            Some(IndexedPrompt {
+                server_idx: idx,
+                server: server.to_string(),
+                name,
+                raw: raw.clone(),
+            })
+        })
+        .collect()
+}
+
+fn with_server(raw: &Value, server: &str) -> Value {
+    let mut value = raw.clone();
+    if let Some(object) = value.as_object_mut() {
+        object.insert("server".to_string(), json!(server));
+    }
+    value
+}
+
+fn resource_json(resource: &IndexedResource) -> Value {
+    with_server(&resource.raw, &resource.server)
+}
+
+fn prompt_json(prompt: &IndexedPrompt) -> Value {
+    with_server(&prompt.raw, &prompt.server)
+}
+
+fn extract_resource_text(result: &Value) -> Result<String> {
+    use base64::Engine as _;
+
+    let contents = result
+        .get("contents")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    let mut out = String::new();
+    for item in contents {
+        let uri = item.get("uri").and_then(Value::as_str).unwrap_or("");
+        let mime = item.get("mimeType").and_then(Value::as_str).unwrap_or("");
+        let text = if let Some(text) = item.get("text").and_then(Value::as_str) {
+            text.to_string()
+        } else if let Some(blob) = item.get("blob").and_then(Value::as_str) {
+            let textual = mime.starts_with("text/")
+                || matches!(
+                    mime,
+                    "application/json" | "application/xml" | "application/yaml" | "image/svg+xml"
+                );
+            if textual {
+                base64::engine::general_purpose::STANDARD
+                    .decode(blob)
+                    .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
+                    .unwrap_or_else(|_| format!("[invalid base64 resource: {uri}]"))
+            } else {
+                format!(
+                    "[binary resource: {uri} ({mime}, {} base64 chars)]",
+                    blob.len()
+                )
+            }
+        } else {
+            serde_json::to_string(&item).unwrap_or_default()
+        };
+        if !out.is_empty() && !text.is_empty() {
+            out.push('\n');
+        }
+        out.push_str(&text);
+    }
+    if out.is_empty() {
+        Ok(serde_json::to_string(result).unwrap_or_default())
+    } else {
+        Ok(out)
+    }
+}
+
+fn extract_prompt_text(result: &Value) -> String {
+    let mut out = String::new();
+    if let Some(description) = result.get("description").and_then(Value::as_str) {
+        if !description.is_empty() {
+            out.push_str(description);
+            out.push_str("\n\n");
+        }
+    }
+    let messages = result
+        .get("messages")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    for message in messages {
+        let role = message
+            .get("role")
+            .and_then(Value::as_str)
+            .unwrap_or("user");
+        let text = prompt_content_text(message.get("content").unwrap_or(&Value::Null));
+        if text.is_empty() {
+            continue;
+        }
+        out.push_str(&format!("{role}:\n{text}\n\n"));
+    }
+    let out = out.trim_end().to_string();
+    if out.is_empty() {
+        serde_json::to_string(result).unwrap_or_default()
+    } else {
+        out
+    }
+}
+
+fn prompt_content_text(content: &Value) -> String {
+    if let Some(text) = content.as_str() {
+        return text.to_string();
+    }
+    if let Some(items) = content.as_array() {
+        return items
+            .iter()
+            .map(prompt_content_text)
+            .filter(|text| !text.is_empty())
+            .collect::<Vec<_>>()
+            .join("\n");
+    }
+    let text = content_item_text(content);
+    if !text.is_empty() {
+        return text;
+    }
+    if content.is_object() {
+        serde_json::to_string(content).unwrap_or_default()
+    } else {
+        String::new()
     }
 }
 
@@ -936,6 +1330,246 @@ mod tests {
             .await
             .unwrap();
         assert_eq!(result, "hello");
+        server.await.unwrap();
+        let _ = std::fs::remove_file(path);
+    }
+
+    #[test]
+    fn decodes_textual_resource_blobs() {
+        let result = json!({
+            "contents": [{
+                "uri": "file:///hello.txt",
+                "mimeType": "text/plain",
+                "blob": "aGVsbG8="
+            }]
+        });
+        assert_eq!(extract_resource_text(&result).unwrap(), "hello");
+    }
+
+    #[test]
+    fn extract_text_preserves_embedded_resource_text() {
+        let result = json!({
+            "content": [
+                {"type": "text", "text": "summary"},
+                {"type": "resource", "resource": {"uri": "file:///a.txt", "text": "embedded"}}
+            ]
+        });
+        assert_eq!(extract_text(&result).unwrap(), "summary\nembedded");
+    }
+
+    #[test]
+    fn extracts_embedded_prompt_resource_text() {
+        let content = json!({
+            "type": "resource",
+            "resource": {"uri": "file:///a.txt", "text": "embedded"}
+        });
+        assert_eq!(prompt_content_text(&content), "embedded");
+    }
+
+    #[test]
+    fn extracts_prompt_messages() {
+        let result = json!({
+            "description": "Review prompt",
+            "messages": [{
+                "role": "user",
+                "content": {"type": "text", "text": "review this"}
+            }]
+        });
+        let text = extract_prompt_text(&result);
+        assert!(text.contains("Review prompt"));
+        assert!(text.contains(
+            "user:
+review this"
+        ));
+    }
+
+    #[tokio::test]
+    async fn discovers_resources_prompts_and_paginates() {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let server = tokio::spawn(async move {
+            for _ in 0..9 {
+                let (mut stream, _) = listener.accept().await.unwrap();
+                let (request, _headers) = read_http_request(&mut stream).await;
+                let method = request["method"].as_str().unwrap_or("").to_string();
+                let id = request.get("id").cloned().unwrap_or(Value::Null);
+                let respond = |result: Value| json!({"jsonrpc": "2.0", "id": id, "result": result});
+                match method.as_str() {
+                    "initialize" => {
+                        let body = respond(json!({
+                            "protocolVersion": "2024-11-05",
+                            "capabilities": {"tools": {}, "resources": {}, "prompts": {}},
+                            "serverInfo": {"name": "mock", "version": "0"}
+                        }));
+                        write_http_response(
+                            &mut stream,
+                            200,
+                            "application/json",
+                            body.to_string().as_bytes(),
+                            true,
+                        )
+                        .await;
+                    }
+                    "notifications/initialized" => {
+                        write_http_response(&mut stream, 202, "application/json", b"", false).await;
+                    }
+                    "tools/list" => {
+                        let result = if request["params"].get("cursor").is_some() {
+                            assert_eq!(request["params"]["cursor"], "tools-page-2");
+                            json!({"tools": []})
+                        } else {
+                            json!({
+                                "tools": [{"name": "echo", "inputSchema": {"type": "object"}}],
+                                "nextCursor": "tools-page-2"
+                            })
+                        };
+                        let body = respond(result);
+                        write_http_response(
+                            &mut stream,
+                            200,
+                            "application/json",
+                            body.to_string().as_bytes(),
+                            false,
+                        )
+                        .await;
+                    }
+                    "resources/list" => {
+                        let body = respond(json!({
+                            "resources": [{
+                                "uri": "file:///README.md",
+                                "name": "readme",
+                                "description": "Project readme",
+                                "mimeType": "text/markdown"
+                            }]
+                        }));
+                        write_http_response(
+                            &mut stream,
+                            200,
+                            "application/json",
+                            body.to_string().as_bytes(),
+                            false,
+                        )
+                        .await;
+                    }
+                    "resources/templates/list" => {
+                        let body = respond(json!({
+                            "resourceTemplates": [{
+                                "uriTemplate": "file:///notes/{note}",
+                                "name": "note",
+                                "mimeType": "text/plain"
+                            }]
+                        }));
+                        write_http_response(
+                            &mut stream,
+                            200,
+                            "application/json",
+                            body.to_string().as_bytes(),
+                            false,
+                        )
+                        .await;
+                    }
+                    "prompts/list" => {
+                        let body = respond(json!({
+                            "prompts": [{
+                                "name": "review",
+                                "description": "Review code",
+                                "arguments": [{"name": "code", "required": true}]
+                            }]
+                        }));
+                        write_http_response(
+                            &mut stream,
+                            200,
+                            "application/json",
+                            body.to_string().as_bytes(),
+                            false,
+                        )
+                        .await;
+                    }
+                    "resources/read" => {
+                        assert_eq!(request["params"]["uri"], "file:///README.md");
+                        let body = respond(json!({
+                            "contents": [{
+                                "uri": "file:///README.md",
+                                "mimeType": "text/markdown",
+                                "text": "readme text"
+                            }]
+                        }));
+                        write_http_response(
+                            &mut stream,
+                            200,
+                            "application/json",
+                            body.to_string().as_bytes(),
+                            false,
+                        )
+                        .await;
+                    }
+                    "prompts/get" => {
+                        assert_eq!(request["params"]["name"], "review");
+                        assert_eq!(request["params"]["arguments"]["code"], "fn main()");
+                        let body = respond(json!({
+                            "description": "Review code",
+                            "messages": [{
+                                "role": "user",
+                                "content": {"type": "text", "text": "Review fn main()"}
+                            }]
+                        }));
+                        write_http_response(
+                            &mut stream,
+                            200,
+                            "application/json",
+                            body.to_string().as_bytes(),
+                            false,
+                        )
+                        .await;
+                    }
+                    other => panic!("unexpected method {other}"),
+                }
+            }
+        });
+
+        let path = std::env::temp_dir().join(format!(
+            "harness-http-mcp-capabilities-{}-{}.json",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::fs::write(
+            &path,
+            serde_json::to_string(&json!({
+                "mcpServers": {
+                    "remote": {"url": format!("http://{addr}/mcp")}
+                }
+            }))
+            .unwrap(),
+        )
+        .unwrap();
+
+        let manager = McpManager::connect(&path).await.unwrap();
+        assert_eq!(manager.tools.len(), 1);
+        assert!(manager.has_resources());
+        assert!(manager.has_prompts());
+        let resources = manager.resources_json();
+        assert_eq!(resources["resources"][0]["uri"], "file:///README.md");
+        assert_eq!(resources["resources"][0]["server"], "remote");
+        assert_eq!(
+            resources["resourceTemplates"][0]["uriTemplate"],
+            "file:///notes/{note}"
+        );
+        let prompts = manager.prompts_json();
+        assert_eq!(prompts["prompts"][0]["name"], "review");
+        assert_eq!(prompts["prompts"][0]["server"], "remote");
+        let text = manager
+            .read_resource("file:///README.md", None)
+            .await
+            .unwrap();
+        assert_eq!(text, "readme text");
+        let prompt = manager
+            .get_prompt("review", json!({"code": "fn main()"}), None)
+            .await
+            .unwrap();
+        assert!(prompt.contains("Review fn main()"));
         server.await.unwrap();
         let _ = std::fs::remove_file(path);
     }

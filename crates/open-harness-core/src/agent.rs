@@ -19,6 +19,10 @@ Use tools when they help answer the user's request. Be concise.";
 
 /// Built-in tool name (exposed alongside MCP tools).
 pub const SPAWN_AGENT: &str = "harness__spawn_agent";
+pub const LIST_RESOURCES: &str = "harness__list_resources";
+pub const READ_RESOURCE: &str = "harness__read_resource";
+pub const LIST_PROMPTS: &str = "harness__list_prompts";
+pub const GET_PROMPT: &str = "harness__get_prompt";
 
 /// UI-facing event emitted during a turn (tool completions).
 #[derive(Debug, Clone)]
@@ -208,6 +212,7 @@ impl Agent {
         self.messages
             .push(json!({"role": "user", "content": prompt}));
         let mut tools = self.mcp.tool_schemas();
+        tools.extend(capability_schemas(&self.mcp));
         tools.push(subagent_schema());
         agent_loop(
             &self.llm,
@@ -284,6 +289,73 @@ pub(crate) async fn compact_history(llm: &LlmClient, messages: &mut Vec<Value>) 
     Ok(removed)
 }
 
+fn capability_schemas(mcp: &McpManager) -> Vec<Value> {
+    let mut schemas = Vec::new();
+    if mcp.has_resources() {
+        schemas.push(json!({
+            "type": "function",
+            "function": {
+                "name": LIST_RESOURCES,
+                "description": "List MCP resources and resource templates exposed by connected servers, including URI, server, description, and MIME metadata.",
+                "parameters": {"type": "object", "properties": {}}
+            }
+        }));
+        schemas.push(json!({
+            "type": "function",
+            "function": {
+                "name": READ_RESOURCE,
+                "description": "Read an MCP resource by URI. Pass server when multiple resource-capable servers can provide the URI.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "uri": {"type": "string", "description": "Resource URI"},
+                        "server": {"type": "string", "description": "Optional MCP server name"}
+                    },
+                    "required": ["uri"]
+                }
+            }
+        }));
+    }
+    if mcp.has_prompts() {
+        schemas.push(json!({
+            "type": "function",
+            "function": {
+                "name": LIST_PROMPTS,
+                "description": "List reusable MCP prompts exposed by connected servers, including names, descriptions, arguments, and server names.",
+                "parameters": {"type": "object", "properties": {}}
+            }
+        }));
+        schemas.push(json!({
+            "type": "function",
+            "function": {
+                "name": GET_PROMPT,
+                "description": "Render a reusable MCP prompt by name with optional string arguments. Pass server when prompt names are ambiguous.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "name": {"type": "string", "description": "Prompt name"},
+                        "arguments": {
+                            "type": "object",
+                            "description": "Prompt argument values",
+                            "additionalProperties": {"type": "string"}
+                        },
+                        "server": {"type": "string", "description": "Optional MCP server name"}
+                    },
+                    "required": ["name"]
+                }
+            }
+        }));
+    }
+    schemas
+}
+
+fn is_builtin_capability_tool(name: &str) -> bool {
+    matches!(
+        name,
+        LIST_RESOURCES | READ_RESOURCE | LIST_PROMPTS | GET_PROMPT
+    )
+}
+
 fn subagent_schema() -> Value {
     json!({
         "type": "function",
@@ -304,6 +376,10 @@ fn subagent_schema() -> Value {
 
 enum Target {
     Mcp {
+        name: String,
+        args: Value,
+    },
+    Builtin {
         name: String,
         args: Value,
     },
@@ -414,6 +490,11 @@ fn agent_loop<'a>(
                             as usize,
                         args: args.clone(),
                     }
+                } else if is_builtin_capability_tool(&name) {
+                    Target::Builtin {
+                        name: name.clone(),
+                        args: args.clone(),
+                    }
                 } else {
                     Target::Mcp {
                         name: name.clone(),
@@ -472,6 +553,10 @@ fn agent_loop<'a>(
                             name: name.clone(),
                             args: args.clone(),
                         },
+                        Target::Builtin { name, args } => Target::Builtin {
+                            name: name.clone(),
+                            args: args.clone(),
+                        },
                         Target::SubAgent {
                             prompt,
                             max_rounds,
@@ -487,6 +572,10 @@ fn agent_loop<'a>(
                         let (tool_name, arguments, result) = match target {
                             Target::Mcp { name, args } => {
                                 let result = mcp.call(&name, args.clone()).await;
+                                (name, args, result)
+                            }
+                            Target::Builtin { name, args } => {
+                                let result = run_builtin_capability(mcp, &name, args.clone()).await;
                                 (name, args, result)
                             }
                             Target::SubAgent {
@@ -539,7 +628,9 @@ fn agent_loop<'a>(
                     match results[i].take().unwrap() {
                         Ok(text) => {
                             let label = match &p.target {
-                                Target::Mcp { name, .. } => name.clone(),
+                                Target::Mcp { name, .. } | Target::Builtin { name, .. } => {
+                                    name.clone()
+                                }
                                 Target::SubAgent { .. } => SPAWN_AGENT.to_string(),
                             };
                             if !quiet {
@@ -568,6 +659,31 @@ fn agent_loop<'a>(
     })
 }
 
+async fn run_builtin_capability(mcp: &McpManager, name: &str, args: Value) -> Result<String> {
+    match name {
+        LIST_RESOURCES => Ok(serde_json::to_string_pretty(&mcp.resources_json())?),
+        READ_RESOURCE => {
+            let uri = args
+                .get("uri")
+                .and_then(Value::as_str)
+                .ok_or_else(|| anyhow::anyhow!("missing 'uri'"))?;
+            let server = args.get("server").and_then(Value::as_str);
+            mcp.read_resource(uri, server).await
+        }
+        LIST_PROMPTS => Ok(serde_json::to_string_pretty(&mcp.prompts_json())?),
+        GET_PROMPT => {
+            let prompt = args
+                .get("name")
+                .and_then(Value::as_str)
+                .ok_or_else(|| anyhow::anyhow!("missing 'name'"))?;
+            let arguments = args.get("arguments").cloned().unwrap_or_else(|| json!({}));
+            let server = args.get("server").and_then(Value::as_str);
+            mcp.get_prompt(prompt, arguments, server).await
+        }
+        other => anyhow::bail!("unknown built-in capability tool: {other}"),
+    }
+}
+
 /// Run a sub-agent with a fresh conversation (no nested sub-agents).
 #[allow(clippy::too_many_arguments)]
 async fn run_subagent(
@@ -585,7 +701,8 @@ async fn run_subagent(
         json!({"role": "system", "content": SYSTEM_PROMPT}),
         json!({"role": "user", "content": prompt}),
     ];
-    let tools = mcp.tool_schemas(); // no spawn_agent — depth guard
+    let mut tools = mcp.tool_schemas();
+    tools.extend(capability_schemas(mcp)); // no spawn_agent — depth guard
     let mut perms = permissions.clone();
     let budget: Option<u64> = std::env::var("LLM_SUBAGENT_TOKEN_BUDGET")
         .ok()

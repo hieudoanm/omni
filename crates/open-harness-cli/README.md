@@ -63,6 +63,24 @@ Expose this harness itself over HTTP with:
 harness-agent serve --http 127.0.0.1:8080 --token "$MCP_TOKEN"
 ```
 
+## MCP resources and prompts
+
+Servers that declare the MCP `resources` or `prompts` capabilities are queried
+during startup. List results are paginated, and resource templates are included
+in resource metadata. The agent exposes these MCP primitives as built-in tools:
+
+| Tool                      | Purpose                                                       |
+| ------------------------- | ------------------------------------------------------------- |
+| `harness__list_resources` | List resources and resource templates with server metadata    |
+| `harness__read_resource`  | Read a resource by `uri`, with optional `server`              |
+| `harness__list_prompts`   | List reusable prompts, arguments, and server metadata         |
+| `harness__get_prompt`     | Render a prompt by `name`, `arguments`, and optional `server` |
+
+The optional `server` argument disambiguates duplicate names/URIs across servers
+and enables dynamic resource or prompt resolution when several servers support
+the same capability. These tools go through the same permission and
+lifecycle-hook checks as regular MCP tools.
+
 ## Lifecycle hooks
 
 `harness.json` or `~/.config/harness/config.json` can run trusted local shell

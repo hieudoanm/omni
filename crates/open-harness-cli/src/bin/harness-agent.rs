@@ -546,7 +546,26 @@ async fn doctor(cli: &Cli) -> Result<()> {
                     for (srv, n) in by_server {
                         println!("  {srv}: {n} tool(s)");
                     }
-                    println!("mcp:      OK ({} tools total)", mcp.tools.len());
+                    let resources = mcp.resources_json();
+                    let resource_count = resources
+                        .get("resources")
+                        .and_then(serde_json::Value::as_array)
+                        .map_or(0, Vec::len)
+                        + resources
+                            .get("resourceTemplates")
+                            .and_then(serde_json::Value::as_array)
+                            .map_or(0, Vec::len);
+                    let prompt_count = mcp
+                        .prompts_json()
+                        .get("prompts")
+                        .and_then(serde_json::Value::as_array)
+                        .map_or(0, Vec::len);
+                    println!(
+                        "mcp:      OK ({} tools, {} resources, {} prompts)",
+                        mcp.tools.len(),
+                        resource_count,
+                        prompt_count
+                    );
                 }
                 Ok(Err(e)) => {
                     println!("mcp:      FAILED — {e:#}");

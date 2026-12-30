@@ -29,8 +29,9 @@ cargo clippy -p open-harness-core --all-targets -- -D warnings
 - Agent loop must surface loading/error states for every async step.
 - Tool permissions go through `permissions.rs` — never bypass the gate.
 - Keep LLM provider specifics inside `llm.rs`; tools stay provider-agnostic.
-- MCP transport specifics belong in `mcp.rs`; stdio and streamable-HTTP servers
-  must expose the same `McpManager` interface to the agent loop.
+- MCP transport and protocol specifics belong in `mcp.rs`; stdio and
+  streamable-HTTP servers must expose the same `McpManager` interface to the
+  agent loop, including paginated tool/resource/prompt discovery.
 - Lifecycle hook execution belongs in `hooks.rs`; hooks may add restrictions or
   observability but must not bypass `permissions.rs`.
 - CLI modules follow clap derive: each exposes an `Args` struct and `run()`;
