@@ -18,23 +18,6 @@ Both live in a single monorepo with path-scoped CI workflows and a rolling
 
 ![open.harness demo](assets/demo/gif/demo.gif)
 
-## Table of Contents
-
-- [open.harness](#openharness)
-  - [Table of Contents](#table-of-contents)
-  - [Features](#features)
-    - [CLI (`crates/open-harness-cli`)](#cli-cratesopen-harness-cli)
-    - [Web (`packages/landing`)](#web-packageslanding)
-  - [Get Started](#get-started)
-    - [Prerequisites](#prerequisites)
-    - [Run locally](#run-locally)
-    - [Quick test matrix](#quick-test-matrix)
-  - [CI Pipeline](#ci-pipeline)
-  - [Install CLI](#install-cli)
-  - [Project Structure](#project-structure)
-  - [Contributing](#contributing)
-  - [License](#license)
-
 ## Features
 
 ### CLI (`crates/open-harness-cli` + `crates/open-harness-core`)
@@ -72,14 +55,6 @@ Mini-apps collection deployed to GitHub Pages:
   DaisyUI 5, Turbopack, and Vitest coverage gates.
 
 ## Get Started
-
-### Prerequisites
-
-| Tool    | Version                             |
-| ------- | ----------------------------------- |
-| Node.js | 26 (see `.node-version` / `.nvmrc`) |
-| pnpm    | 12                                  |
-| Rust    | stable                              |
 
 ### Run locally
 
@@ -136,35 +111,9 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/open.harness/master/scrip
 # https://github.com/hieudoanm/open.harness/releases/tag/latest
 ```
 
-## Project Structure
-
-```text
-open.harness/
-├── .github/workflows/            # Landing, CLI, and release workflows
-├── turbo.json                    # Turborepo config
-├── pnpm-workspace.yaml           # packages/**
-├── package.json                  # Root scripts: format, lint, test, build
-├── crates/
-│   ├── open-harness-core/        # agent harness, MCP tools, CLI command modules
-│   └── open-harness-cli/         # `harness`, `harness-agent`, `harness-tools` binaries (Rust + clap)
-├── packages/
-│   └── landing/                  # Next.js 16 mini-apps collection → GitHub Pages
-│       ├── src/app/apps/         # /apps store + (products)/mini-apps routes
-│       ├── src/components/routes/apps/data/apps.csv  # app-store source of truth
-│       └── package.json          # @open-harness/landing
-├── scripts/
-│   ├── install.sh                # Install CLI from the latest release
-│   └── install-local.sh          # Build from source and install locally
-├── AGENTS.md                     # Technical reference
-└── LICENSE                       # MIT
-```
-
 ## Contributing
 
-The Rust crates use Cargo through their Makefiles, while the landing package
-uses `pnpm` scripts through Turborepo. See [`AGENTS.md`](AGENTS.md) for
-per-package conventions and [`CONTRIBUTING.md`](CONTRIBUTING.md) for the
-workflow.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

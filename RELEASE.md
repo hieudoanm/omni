@@ -45,24 +45,6 @@ harness games --help
 open https://hieudoanm.github.io/open.harness/apps
 ```
 
-## Build from source
-
-```bash
-git clone https://github.com/hieudoanm/open.harness
-cd open.harness
-pnpm install
-make cli          # release harness binary -> crates/open-harness-cli/bin/harness
-make landing      # static export -> packages/landing/out/
-```
-
-Or per-package:
-
-```bash
-cargo build -p open-harness-cli
-cargo build -p open-harness-core
-pnpm --filter @open-harness/landing build
-```
-
 ## Documentation
 
 - [README](https://github.com/hieudoanm/open.harness#readme)
@@ -72,7 +54,4 @@ pnpm --filter @open-harness/landing build
 
 ## Contributing
 
-- Conventional Commits (commitlint) via git hooks
-- `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`
-- `make cli`, `make cli-all`, `make landing` for releases
-- Keep diffs minimal — don't reformat unrelated files
+See [CONTRIBUTING.md](CONTRIBUTING.md).
