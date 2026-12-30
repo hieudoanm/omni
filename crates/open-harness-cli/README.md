@@ -63,6 +63,48 @@ Expose this harness itself over HTTP with:
 harness-agent serve --http 127.0.0.1:8080 --token "$MCP_TOKEN"
 ```
 
+## Lifecycle hooks
+
+`harness.json` or `~/.config/harness/config.json` can run trusted local shell
+commands before and after tool execution. Top-level hooks always apply; profile
+hooks are appended when that profile is active:
+
+```json
+{
+  "hooks": {
+    "preToolUse": [
+      {
+        "match": "local-tools__run_command",
+        "command": "./scripts/check-command",
+        "timeoutSecs": 5,
+        "required": true
+      }
+    ],
+    "postToolUse": [
+      {
+        "match": "*",
+        "command": "./scripts/audit-tool"
+      }
+    ]
+  }
+}
+```
+
+`match` is an exact tool name or a trailing-`*` prefix pattern. Hooks receive
+one JSON object on stdin. Pre-tool input contains `hook` (`"preToolUse"`),
+`tool`, `arguments`, and `cwd`; post-tool input uses `"postToolUse"` and
+additionally contains `success`, `output`, `error`, and `durationMs`.
+
+A pre-tool hook denies the call when it exits with code `2` (stderr/stdout is
+the reason) or prints `{"decision":"deny","reason":"..."}` as its only stdout.
+Other hook failures only warn unless `required` is true, in which case they also
+deny. Pre-tool hooks run before permission prompts; post-tool hooks are
+observational and cannot change the outcome. Use `--no-hooks` to disable all
+configured hooks for a run.
+
+Hook commands run through the system shell with the harness environment, so only
+enable hooks from configuration you trust.
+
 ## Commands
 
 ```bash

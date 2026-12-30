@@ -4,6 +4,7 @@
 //! built-in `harness__spawn_agent` sub-agent tool (fresh context, no
 //! nested sub-agents).
 
+use crate::hooks::{HookDecision, Hooks};
 use crate::llm::LlmClient;
 use crate::mcp::McpManager;
 use crate::permissions::{Decision, Permissions};
@@ -31,6 +32,7 @@ pub struct Agent {
     pub llm: LlmClient,
     mcp: McpManager,
     permissions: Permissions,
+    hooks: Hooks,
     max_rounds: usize,
     pub messages: Vec<Value>,
     quiet: bool,
@@ -50,6 +52,7 @@ impl Agent {
             llm,
             mcp,
             permissions,
+            hooks: Hooks::default(),
             max_rounds,
             messages: vec![json!({"role": "system", "content": SYSTEM_PROMPT})],
             quiet: false,
@@ -91,6 +94,11 @@ impl Agent {
     /// Replace the permission policy (e.g. channel mode for the TUI).
     pub fn set_permissions(&mut self, permissions: Permissions) {
         self.permissions = permissions;
+    }
+
+    /// Install lifecycle hooks applied around tool execution.
+    pub fn set_hooks(&mut self, hooks: Hooks) {
+        self.hooks = hooks;
     }
 
     /// Replace history with a loaded session.
@@ -205,6 +213,7 @@ impl Agent {
             &self.llm,
             &self.mcp,
             &mut self.permissions,
+            &self.hooks,
             &mut self.messages,
             &tools,
             self.max_rounds,
@@ -294,14 +303,22 @@ fn subagent_schema() -> Value {
 }
 
 enum Target {
-    Mcp { name: String, args: Value },
-    SubAgent { prompt: String, max_rounds: usize },
+    Mcp {
+        name: String,
+        args: Value,
+    },
+    SubAgent {
+        prompt: String,
+        max_rounds: usize,
+        args: Value,
+    },
 }
 
 struct Pending {
     id: String,
     preview: String,
     allowed: bool,
+    denial: Option<String>,
     target: Target,
 }
 
@@ -312,6 +329,7 @@ fn agent_loop<'a>(
     llm: &'a LlmClient,
     mcp: &'a McpManager,
     permissions: &'a mut Permissions,
+    hooks: &'a Hooks,
     messages: &'a mut Vec<Value>,
     tools: &'a [Value],
     max_rounds: usize,
@@ -394,6 +412,7 @@ fn agent_loop<'a>(
                             .unwrap_or(SUBAGENT_DEFAULT_ROUNDS as u64)
                             .min(SUBAGENT_MAX_ROUNDS as u64)
                             as usize,
+                        args: args.clone(),
                     }
                 } else {
                     Target::Mcp {
@@ -401,24 +420,36 @@ fn agent_loop<'a>(
                         args: args.clone(),
                     }
                 };
-                let preview_source = match &target {
-                    Target::Mcp { args, .. } => args.clone(),
-                    Target::SubAgent { prompt, .. } => json!({"prompt": prompt}),
-                };
-                let preview: String = serde_json::to_string(&preview_source)
+                let preview: String = serde_json::to_string(&args)
                     .unwrap_or_default()
                     .chars()
                     .take(120)
                     .collect();
 
-                let allowed = permissions.resolve(&name, &preview).await == Decision::Allow;
+                let hook_report = hooks.pre_tool(&name, &args).await;
+                if !quiet {
+                    for diagnostic in &hook_report.diagnostics {
+                        eprintln!("[harness] {diagnostic}");
+                    }
+                }
+                let (allowed, denial) = match hook_report.decision {
+                    HookDecision::Deny(reason) => {
+                        (false, Some(format!("denied by pre-tool hook: {reason}")))
+                    }
+                    HookDecision::Allow => {
+                        let allowed = permissions.resolve(&name, &preview).await == Decision::Allow;
+                        (allowed, (!allowed).then(|| "denied by user".to_string()))
+                    }
+                };
                 if !allowed && !quiet {
-                    eprintln!("[harness] denied {name}");
+                    let reason = denial.as_deref().unwrap_or("denied");
+                    eprintln!("[harness] denied {name}: {reason}");
                 }
                 pending.push(Pending {
                     id,
                     preview,
                     allowed,
+                    denial,
                     target,
                 });
             }
@@ -435,33 +466,60 @@ fn agent_loop<'a>(
                     let perms = permissions.clone();
                     let events = events.clone();
                     let totals = totals.clone();
+                    let hooks = hooks.clone();
                     let target = match &p.target {
                         Target::Mcp { name, args } => Target::Mcp {
                             name: name.clone(),
                             args: args.clone(),
                         },
-                        Target::SubAgent { prompt, max_rounds } => Target::SubAgent {
+                        Target::SubAgent {
+                            prompt,
+                            max_rounds,
+                            args,
+                        } => Target::SubAgent {
                             prompt: prompt.clone(),
                             max_rounds: *max_rounds,
+                            args: args.clone(),
                         },
                     };
                     async move {
-                        match target {
-                            Target::Mcp { name, args } => mcp.call(&name, args).await,
-                            Target::SubAgent { prompt, max_rounds } => {
-                                run_subagent(
+                        let started = std::time::Instant::now();
+                        let (tool_name, arguments, result) = match target {
+                            Target::Mcp { name, args } => {
+                                let result = mcp.call(&name, args.clone()).await;
+                                (name, args, result)
+                            }
+                            Target::SubAgent {
+                                prompt,
+                                max_rounds,
+                                args,
+                            } => {
+                                let result = run_subagent(
                                     llm,
                                     mcp,
                                     &perms,
+                                    &hooks,
                                     &prompt,
                                     max_rounds,
                                     quiet,
                                     events.clone(),
                                     totals.clone(),
                                 )
+                                .await;
+                                (SPAWN_AGENT.to_string(), args, result)
+                            }
+                        };
+                        if !hooks.is_empty() {
+                            for diagnostic in hooks
+                                .post_tool(&tool_name, &arguments, &result, started.elapsed())
                                 .await
+                            {
+                                if !quiet {
+                                    eprintln!("[harness] {diagnostic}");
+                                }
                             }
                         }
+                        result
                     }
                 }))
                 .await;
@@ -473,7 +531,10 @@ fn agent_loop<'a>(
 
             for (i, p) in pending.iter().enumerate() {
                 let content = if !p.allowed {
-                    "error: tool call denied by user".to_string()
+                    format!(
+                        "error: tool call {}",
+                        p.denial.as_deref().unwrap_or("denied")
+                    )
                 } else {
                     match results[i].take().unwrap() {
                         Ok(text) => {
@@ -513,6 +574,7 @@ async fn run_subagent(
     llm: &LlmClient,
     mcp: &McpManager,
     permissions: &Permissions,
+    hooks: &Hooks,
     prompt: &str,
     max_rounds: usize,
     quiet: bool,
@@ -533,6 +595,7 @@ async fn run_subagent(
         llm,
         mcp,
         &mut perms,
+        hooks,
         &mut messages,
         &tools,
         max_rounds,

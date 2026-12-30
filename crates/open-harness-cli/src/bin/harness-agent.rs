@@ -11,6 +11,7 @@ use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
 use open_harness_core::agent::Agent;
 use open_harness_core::agent_tui as tui;
+use open_harness_core::hooks::Hooks;
 use open_harness_core::permissions::{AskMode, Permissions};
 use open_harness_core::{config, eval, llm, mcp, serve};
 use std::io::Write;
@@ -48,6 +49,10 @@ struct Cli {
     /// Config profile name (harness.json / ~/.config/harness/config.json)
     #[arg(long, global = true)]
     profile: Option<String>,
+
+    /// Disable lifecycle hooks from harness.json
+    #[arg(long, global = true)]
+    no_hooks: bool,
 
     #[command(subcommand)]
     command: Option<Commands>,
@@ -231,27 +236,27 @@ fn list_sessions(dir: &PathBuf, search: Option<&str>) -> Result<()> {
     Ok(())
 }
 
-/// Load harness.json profile (if any) and merge into CLI opts.
-fn apply_profile(cli: &mut Cli) -> Result<()> {
+/// Load harness.json hooks/profile (if any) and merge profile settings into CLI opts.
+fn apply_profile(cli: &mut Cli) -> Result<Hooks> {
     let Some(hcfg) = config::HarnessConfig::load(cli.profile.as_deref())? else {
-        return Ok(());
+        return Ok(Hooks::default());
     };
     let name = hcfg
         .active_profile(cli.profile.as_deref())
         .map(str::to_string);
     let Some(name) = name else {
-        return Ok(());
+        return Ok(hcfg.hooks.clone());
     };
-    let (mcp_config, allow, deny) = hcfg.apply(&name)?;
+    let applied = hcfg.apply(&name)?;
     if cli.config.is_none() {
-        if let Some(p) = mcp_config {
+        if let Some(p) = applied.mcp_config {
             cli.config = Some(PathBuf::from(expand_tilde(&p)));
         }
     }
-    cli.allow.extend(allow);
-    cli.deny.extend(deny);
+    cli.allow.extend(applied.allow);
+    cli.deny.extend(applied.deny);
     eprintln!("[harness] profile '{name}' applied");
-    Ok(())
+    Ok(applied.hooks)
 }
 
 fn expand_tilde(path: &str) -> String {
@@ -267,7 +272,10 @@ fn expand_tilde(path: &str) -> String {
 async fn main() -> Result<()> {
     eprintln!("{}", open_harness_cli::figlet::self_banner());
     let mut cli = Cli::parse();
-    apply_profile(&mut cli)?;
+    let mut hooks = apply_profile(&mut cli)?;
+    if cli.no_hooks {
+        hooks = Hooks::default();
+    }
     // Merge persisted "always allow" grants.
     if let Some(grants) = load_permission_grants() {
         cli.allow.extend(grants);
@@ -337,6 +345,7 @@ async fn main() -> Result<()> {
             let permissions =
                 Permissions::new(vec!["*".into()], cli.deny.clone(), AskMode::AutoDeny);
             let mut agent = Agent::new(llm, mcp, permissions, cli.max_rounds);
+            agent.set_hooks(hooks.clone());
             let code = eval::run_eval(&mut agent, &file, cli.deny.clone(), json, filter.as_deref())
                 .await?;
             std::process::exit(code);
@@ -420,6 +429,7 @@ async fn main() -> Result<()> {
             let permissions =
                 Permissions::new(cli.allow.clone(), cli.deny.clone(), AskMode::AutoDeny);
             let mut agent = Agent::new(llm, mcp, permissions, cli.max_rounds);
+            agent.set_hooks(hooks.clone());
             if let Some(path) = &cli.session {
                 if path.is_file() {
                     let msgs = load_session(path).await?;
@@ -444,6 +454,7 @@ async fn main() -> Result<()> {
             let permissions =
                 Permissions::new(cli.allow.clone(), cli.deny.clone(), AskMode::AutoDeny);
             let mut agent = Agent::new(llm, mcp, permissions, cli.max_rounds);
+            agent.set_hooks(hooks.clone());
             if let Some(path) = &cli.session {
                 if path.is_file() {
                     let msgs = load_session(path).await?;
@@ -457,6 +468,7 @@ async fn main() -> Result<()> {
             let llm = llm::LlmClient::from_env()?;
             let permissions = Permissions::new(cli.allow.clone(), cli.deny.clone(), AskMode::Stdin);
             let mut agent = Agent::new(llm, mcp, permissions, cli.max_rounds);
+            agent.set_hooks(hooks.clone());
             if let Some(path) = &cli.session {
                 if path.is_file() {
                     let msgs = load_session(path).await?;
@@ -475,6 +487,7 @@ async fn main() -> Result<()> {
             let llm = llm::LlmClient::from_env()?;
             let permissions = Permissions::new(cli.allow.clone(), cli.deny.clone(), AskMode::Stdin);
             let mut agent = Agent::new(llm, mcp, permissions, cli.max_rounds);
+            agent.set_hooks(hooks.clone());
             if let Some(path) = &cli.session {
                 if path.is_file() {
                     let msgs = load_session(path).await?;

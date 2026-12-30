@@ -5,6 +5,7 @@ pub mod cli;
 pub mod config;
 pub mod eval;
 pub mod games;
+pub mod hooks;
 pub mod llm;
 pub mod mcp;
 pub mod permissions;

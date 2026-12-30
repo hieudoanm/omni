@@ -47,8 +47,8 @@ library crate, which also backs the `harness-agent` agent harness and
 
 The agent harness includes streaming OpenAI-compatible and Anthropic providers,
 parallel MCP tool calls, stdio and streamable-HTTP MCP clients, permissions,
-sessions, compaction, sub-agents, evals, a REPL, a ratatui chat UI, and MCP
-stdio/HTTP serving.
+sessions, compaction, sub-agents, lifecycle hooks, evals, a REPL, a ratatui chat
+UI, and MCP stdio/HTTP serving.
 
 Commands: `casino` (blackjack, poker, baccarat, slots, coin, dice, roulette —
 play commands are ratatui TUIs), `games` (anagram, reaction, recall, typerace,
