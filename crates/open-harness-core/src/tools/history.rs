@@ -53,9 +53,25 @@ pub struct Stats {
 fn storage_path() -> anyhow::Result<PathBuf> {
     let home =
         dirs::home_dir().ok_or_else(|| anyhow::anyhow!("cannot determine home directory"))?;
-    let dir = home.join(".hieudoanm");
+    let dir = home.join(".harness");
     fs::create_dir_all(&dir)?;
     Ok(dir.join("history.jsonl"))
+}
+
+fn legacy_storage_path() -> anyhow::Result<PathBuf> {
+    let home =
+        dirs::home_dir().ok_or_else(|| anyhow::anyhow!("cannot determine home directory"))?;
+    Ok(home.join(".hieudoanm").join("history.jsonl"))
+}
+
+fn read_path() -> anyhow::Result<PathBuf> {
+    let path = storage_path()?;
+    let legacy = legacy_storage_path()?;
+    if !path.exists() && legacy.exists() {
+        Ok(legacy)
+    } else {
+        Ok(path)
+    }
 }
 
 pub fn append(entry: Entry) -> anyhow::Result<()> {
@@ -68,7 +84,7 @@ pub fn append(entry: Entry) -> anyhow::Result<()> {
 }
 
 fn read_all() -> anyhow::Result<Vec<Entry>> {
-    let path = storage_path()?;
+    let path = read_path()?;
     let data = match fs::read_to_string(&path) {
         Ok(d) => d,
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
@@ -113,12 +129,14 @@ pub fn search(query: &str, limit: i64) -> anyhow::Result<Vec<Entry>> {
 }
 
 pub fn clear() -> anyhow::Result<()> {
-    let path = storage_path()?;
-    match fs::remove_file(&path) {
-        Ok(()) => Ok(()),
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
-        Err(e) => Err(e.into()),
+    for path in [storage_path()?, legacy_storage_path()?] {
+        match fs::remove_file(&path) {
+            Ok(()) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => return Err(e.into()),
+        }
     }
+    Ok(())
 }
 
 fn top_n(counts: HashMap<String, i64>, n: usize) -> Vec<CommandCount> {

@@ -2,7 +2,7 @@
 name = "open-harness-cli"
 version = "0.0.1"
 edition = "2021"
-description = "open.harness CLI binaries - harness toolbox, hieudoanm agent, hieudoanm-tools MCP server"
+description = "open.harness CLI binaries - harness toolbox, agent harness, and MCP tools server"
 license = "MIT"
 
 [[bin]]
@@ -10,12 +10,12 @@ name = "harness"
 path = "src/bin/harness.rs"
 
 [[bin]]
-name = "hieudoanm"
-path = "src/bin/hieudoanm.rs"
+name = "harness-agent"
+path = "src/bin/harness-agent.rs"
 
 [[bin]]
-name = "hieudoanm-tools"
-path = "src/bin/hieudoanm-tools.rs"
+name = "harness-tools"
+path = "src/bin/harness-tools.rs"
 
 [dependencies]
 open-harness-core = { path = "../open-harness-core" }

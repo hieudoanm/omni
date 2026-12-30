@@ -259,7 +259,7 @@ fn should_track(path: &str) -> bool {
     true
 }
 
-/// Hidden argv mode: `hieudoanm-tools __tool <module> <cmd> ...` runs the
+/// Hidden argv mode: `harness-tools __tool <module> <cmd> ...` runs the
 /// toolbox clap dispatch directly (used by call_toolbox's subprocess exec).
 fn run_toolbox(argv: &[String]) -> ! {
     let start = std::time::Instant::now();
@@ -313,7 +313,7 @@ fn handle(msg: &Value) -> Option<Value> {
             json!({
                 "protocolVersion": PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": false}},
-                "serverInfo": {"name": "hieudoanm-tools", "version": env!("CARGO_PKG_VERSION")}
+                "serverInfo": {"name": "harness-tools", "version": env!("CARGO_PKG_VERSION")}
             }),
         )),
         "ping" => Some(ok(&id, json!({}))),

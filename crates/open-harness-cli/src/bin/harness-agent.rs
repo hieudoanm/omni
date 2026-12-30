@@ -18,7 +18,7 @@ use std::path::PathBuf;
 
 #[derive(Parser)]
 #[command(
-    name = "hieudoanm",
+    name = "harness-agent",
     version,
     about = "Agent harness over MCP tools and an LLM"
 )]
@@ -75,7 +75,7 @@ enum Commands {
     },
     /// Interactive Ratatui chat interface
     Tui,
-    /// Print a ready-to-paste MCP client config for `harness serve`
+    /// Print a ready-to-paste MCP client config for `harness-agent serve`
     Init {
         /// Write the config to this path instead of stdout
         #[arg(long)]
@@ -104,7 +104,7 @@ enum Commands {
     },
     /// Check LLM env vars, config files, and MCP server connectivity
     Doctor,
-    /// Call an MCP tool directly: `harness call fdr__stats '{}'`
+    /// Call an MCP tool directly: `harness-agent call fdr__stats '{}'`
     Call {
         /// Exposed tool name (`<server>__<tool>`)
         tool: String,
@@ -250,7 +250,7 @@ fn apply_profile(cli: &mut Cli) -> Result<()> {
     }
     cli.allow.extend(allow);
     cli.deny.extend(deny);
-    eprintln!("[hieudoanm] profile '{name}' applied");
+    eprintln!("[harness] profile '{name}' applied");
     Ok(())
 }
 
@@ -315,7 +315,7 @@ async fn main() -> Result<()> {
                 .unwrap_or_else(|| "mcp.json".to_string());
             let snippet = serde_json::json!({
                 "mcpServers": {
-                    "hieudoanm": {
+                    "harness": {
                         "command": exe.to_string_lossy(),
                         "args": ["serve", "--config", config_path],
                     }

@@ -42,8 +42,13 @@ Both live in a single monorepo with path-scoped CI workflows and a rolling
 Rust implementation of the open.harness CLI, built with Cargo + clap — the
 shipped `harness` binary (release artifacts and CI build from
 `crates/open-harness-cli`). All implementation lives in the `open-harness-core`
-library crate, which also backs the `hieudoanm` agent harness and
-`hieudoanm-tools` MCP server binaries.
+library crate, which also backs the `harness-agent` agent harness and
+`harness-tools` MCP server binaries.
+
+The agent harness includes streaming OpenAI-compatible and Anthropic providers,
+parallel MCP tool calls, stdio and streamable-HTTP MCP clients, permissions,
+sessions, compaction, sub-agents, evals, a REPL, a ratatui chat UI, and MCP
+stdio/HTTP serving.
 
 Commands: `casino` (blackjack, poker, baccarat, slots, coin, dice, roulette —
 play commands are ratatui TUIs), `games` (anagram, reaction, recall, typerace,
@@ -141,7 +146,7 @@ open.harness/
 ├── package.json                  # Root scripts: format, lint, test, build
 ├── crates/
 │   ├── open-harness-core/        # agent harness, MCP tools, CLI command modules
-│   └── open-harness-cli/         # `harness` binary + hieudoanm agent/tools (Rust + clap)
+│   └── open-harness-cli/         # `harness`, `harness-agent`, `harness-tools` binaries (Rust + clap)
 ├── packages/
 │   └── landing/                  # Next.js 16 mini-apps collection → GitHub Pages
 │       ├── src/app/apps/         # /apps store + (products)/mini-apps routes

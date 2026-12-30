@@ -6,8 +6,8 @@ deploy to GitHub Pages and the CLI ships as platform binaries from this release.
 The landing site serves six browser mini-apps through an `/apps` store backed by
 `apps.csv`. The Rust CLI (`crates/open-harness-cli`) ships the main `harness`
 binary, backed by `crates/open-harness-core` — a shared Rust library that also
-contains the agent harness and MCP toolbox used by the `hieudoanm` and
-`hieudoanm-tools` binaries.
+contains the agent harness and MCP toolbox used by the `harness-agent` and
+`harness-tools` binaries.
 
 ## Download
 

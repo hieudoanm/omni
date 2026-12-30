@@ -126,7 +126,7 @@ async fn stdin_ask(tool: &str, args_preview: &str) -> Option<AskOutcome> {
     let tool = tool.to_string();
     let preview = args_preview.to_string();
     tokio::task::spawn_blocking(move || {
-        eprint!("[hieudoanm] allow {tool}({preview})? [y/n/a] ");
+        eprint!("[harness] allow {tool}({preview})? [y/n/a] ");
         let _ = std::io::stderr().flush();
         let mut line = String::new();
         let answer = if std::io::stdin().read_line(&mut line).is_ok() {

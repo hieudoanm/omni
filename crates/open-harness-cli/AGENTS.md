@@ -6,8 +6,8 @@ conventions; this file covers the binary package's layout and status.
 
 This package is thin: all implementation lives in the `open-harness-core`
 library crate (`../open-harness-core`). `src/bin/` holds three binaries —
-`harness` (casino/games/telegram toolbox), `hieudoanm` (agent harness), and
-`hieudoanm-tools` (MCP server over the toolbox tools).
+`harness` (casino/games/telegram toolbox), `harness-agent` (agent harness), and
+`harness-tools` (MCP server over the toolbox tools).
 
 ## Commands
 
@@ -55,13 +55,13 @@ deleted — ported to the open-deck server as HTTP endpoints (`/net/*`,
 (colour conversion/palettes/figma — now the standalone `hieudoanm/colors` repo:
 `colors` CLI, WASM, and VS Code/Zed/JetBrains extensions) were migrated to the
 agent harness (`crates/open-harness-core/src/tools/`, served as MCP tools by the
-`hieudoanm-tools` binary) and deleted here. `requests.rs` stays — `telegram`
-still uses it. `browser.rs` moved with `web`. `openapi` was removed — covered by
-the `api` repo's converter (`api convert` + `api-mcp` tools).
+`harness-tools` binary) and deleted here. `requests.rs` stays — `telegram` still
+uses it. `browser.rs` moved with `web`. `openapi` was removed — covered by the
+`api` repo's converter (`api convert` + `api-mcp` tools).
 
 `completion`, `write`, and `mcp` were removed — shell completions are generated
 by clap at build time if needed, the OpenRouter text tools were superseded by
-`hieudoanm/free.tokens`, and MCP exposure moved to the `hieudoanm-tools` harness
+`hieudoanm/free.tokens`, and MCP exposure moved to the `harness-tools` harness
 server.
 
 ## Conventions
@@ -91,7 +91,7 @@ server.
 | `theme`, `colors`       | `tui/theme.rs` — ANSI-256 palette matching Go lipgloss colours in ratatui widgets | done   |
 | `browser` (go-rod)      | removed — lives in `crates/open-harness-core/src/tools/browser.rs`                | moved  |
 | `chat`                  | removed — ported to `hieudoanm/free.tokens` (`free-tokens tui`)                   | moved  |
-| `mcp`                   | removed — MCP exposure lives in `crates/open-harness-core` (`hieudoanm-tools`)    | moved  |
+| `mcp`                   | removed — MCP exposure lives in `crates/open-harness-core` (`harness-tools`)      | moved  |
 | `number`                | covered per-module                                                                | done   |
 | `api` (Gemini vendored) | removed — `gemini code` ported to `hieudoanm/free.tokens`                         | moved  |
 

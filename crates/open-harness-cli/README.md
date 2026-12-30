@@ -10,8 +10,8 @@ The utilitarian modules have been migrated out: `net`/`system`/`port`/`time`/
 [open-deck server](https://github.com/hieudoanm/open.deck), and
 `search`/`gh`/`docsify`/`data`/`file`/`pdf`/`image`/`video`/`web`/`crypto`/
 `semver`/`doi`/`english`/`better`/`history`/`chess` now live in the
-`open-harness-core` crate's `tools/` modules (`hieudoanm-tools` MCP server).
-What remains in the `harness` command tree is the games and bots half:
+`open-harness-core` crate's `tools/` modules (`harness-tools` MCP server). What
+remains in the `harness` command tree is the games and bots half:
 
 - `version` — print version (`OPEN_HARNESS_VERSION` env or `date-sha` from
   build.rs)
@@ -25,6 +25,43 @@ What remains in the `harness` command tree is the games and bots half:
   `venue`, `webhook`
 
 See `AGENTS.md` for the status table.
+
+## Agent harness MCP config
+
+The `harness-agent` binary is the AI agent harness. It reads `./mcp.json` or
+`~/.config/harness/mcp.json` by default (override with `--config`) and can use
+both local stdio servers and remote streamable-HTTP servers:
+
+```json
+{
+  "mcpServers": {
+    "local-tools": {
+      "command": "harness-tools"
+    },
+    "remote-agent": {
+      "url": "http://127.0.0.1:8080/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCP_TOKEN}"
+      }
+    }
+  },
+  "enabledTools": ["local-tools__*"],
+  "disabledTools": ["remote-agent__clear"]
+}
+```
+
+HTTP servers must implement the MCP streamable-HTTP POST transport. The client
+accepts either JSON responses or SSE-framed JSON-RPC responses, tracks
+`mcp-session-id`, sends the negotiated `mcp-protocol-version`, and supports
+custom headers. `${VAR}` references in header values are expanded from the
+environment and missing variables fail fast. HTTP requests time out after
+`MCP_HTTP_TIMEOUT_SECS` seconds (default: 600).
+
+Expose this harness itself over HTTP with:
+
+```bash
+harness-agent serve --http 127.0.0.1:8080 --token "$MCP_TOKEN"
+```
 
 ## Commands
 
@@ -46,8 +83,8 @@ Version is injected at build time:
 
 - clap (derive) command tree in `../open-harness-core/src/cli.rs`; each module
   mirrors the Go `src/cmd/<module>` layout under `../open-harness-core/src/`.
-  This package's `src/bin/` holds the `harness`, `hieudoanm`, and
-  `hieudoanm-tools` binaries.
+  This package's `src/bin/` holds the `harness`, `harness-agent`, and
+  `harness-tools` binaries.
 - `--json` / `-j` is a `global` arg on each module root, matching the Go
   persistent flag.
 - Interactive prompts: when a text argument is omitted, commands prompt on stdin

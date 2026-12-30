@@ -1,7 +1,7 @@
 //! Agent loop: prompt -> LLM -> tool calls -> MCP -> repeat.
 //!
 //! The core `agent_loop` is shared by the top-level agent and the
-//! built-in `hieudoanm__spawn_agent` sub-agent tool (fresh context, no
+//! built-in `harness__spawn_agent` sub-agent tool (fresh context, no
 //! nested sub-agents).
 
 use crate::llm::LlmClient;
@@ -17,7 +17,7 @@ const SYSTEM_PROMPT: &str = "You are a helpful assistant with access to tools. \
 Use tools when they help answer the user's request. Be concise.";
 
 /// Built-in tool name (exposed alongside MCP tools).
-pub const SPAWN_AGENT: &str = "hieudoanm__spawn_agent";
+pub const SPAWN_AGENT: &str = "harness__spawn_agent";
 
 /// UI-facing event emitted during a turn (tool completions).
 #[derive(Debug, Clone)]
@@ -125,7 +125,7 @@ impl Agent {
 
     /// Render the conversation as Markdown (for /export).
     pub fn export_markdown(&self) -> String {
-        let mut out = String::from("# hieudoanm transcript\n\n");
+        let mut out = String::from("# harness transcript\n\n");
         for m in &self.messages {
             let role = m.get("role").and_then(Value::as_str).unwrap_or("?");
             if role == "system" {
@@ -306,7 +306,7 @@ struct Pending {
 }
 
 /// The shared agent loop. Sub-agents get a tool list without
-/// `hieudoanm__spawn_agent`, which prevents nesting.
+/// `harness__spawn_agent`, which prevents nesting.
 #[allow(clippy::too_many_arguments)]
 fn agent_loop<'a>(
     llm: &'a LlmClient,
@@ -413,7 +413,7 @@ fn agent_loop<'a>(
 
                 let allowed = permissions.resolve(&name, &preview).await == Decision::Allow;
                 if !allowed && !quiet {
-                    eprintln!("[hieudoanm] denied {name}");
+                    eprintln!("[harness] denied {name}");
                 }
                 pending.push(Pending {
                     id,
@@ -482,8 +482,8 @@ fn agent_loop<'a>(
                                 Target::SubAgent { .. } => SPAWN_AGENT.to_string(),
                             };
                             if !quiet {
-                                eprintln!("[hieudoanm] -> {label}({})", p.preview);
-                                eprintln!("[hieudoanm] <- {} chars", text.len());
+                                eprintln!("[harness] -> {label}({})", p.preview);
+                                eprintln!("[harness] <- {} chars", text.len());
                             }
                             if let Some(tx) = &events {
                                 let _ = tx.send(AgentEvent::Tool {
@@ -566,10 +566,10 @@ async fn maybe_auto_compact(llm: &LlmClient, messages: &mut Vec<Value>, quiet: b
     if prompt >= warn_at * 4 / 5 && messages.len() > 8 {
         match compact_history(llm, messages).await {
             Ok(removed) if !quiet => {
-                eprintln!("[hieudoanm] auto-compacted {removed} messages ({prompt} prompt tokens)");
+                eprintln!("[harness] auto-compacted {removed} messages ({prompt} prompt tokens)");
             }
             Ok(_) => {}
-            Err(e) if !quiet => eprintln!("[hieudoanm] auto-compact failed: {e}"),
+            Err(e) if !quiet => eprintln!("[harness] auto-compact failed: {e}"),
             Err(_) => {}
         }
     }
@@ -583,14 +583,14 @@ fn log_usage(llm: &LlmClient, quiet: bool) {
     let Some((prompt, completion)) = llm.last_usage() else {
         return;
     };
-    eprintln!("[hieudoanm] context: {prompt} prompt / {completion} completion tokens");
+    eprintln!("[harness] context: {prompt} prompt / {completion} completion tokens");
     let warn_at: u64 = std::env::var("LLM_CONTEXT_WARN")
         .ok()
         .and_then(|v| v.parse().ok())
         .unwrap_or(100_000);
     if prompt >= warn_at {
         eprintln!(
-            "[hieudoanm] warning: prompt is {prompt} tokens (>= {warn_at}); \
+            "[harness] warning: prompt is {prompt} tokens (>= {warn_at}); \
              consider /clear or a larger-context model"
         );
     }

@@ -14,7 +14,7 @@ workflow.
 
 - `crates/open-harness-core` — shared Rust library (agent harness, toolbox
   tools, `harness` command modules); `crates/open-harness-cli` — thin binaries
-  (`harness`, `hieudoanm`, `hieudoanm-tools`).
+  (`harness`, `harness-agent`, `harness-tools`).
 - `packages/landing` — Next.js mini-apps site (`/apps` store).
 
 ## Setup

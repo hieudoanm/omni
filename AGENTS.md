@@ -10,7 +10,7 @@
   browser mini-apps through an `/apps` store backed by `apps.csv`;
   `crates/open-harness-core` is the shared Rust library (agent harness +
   `harness` command modules) and `crates/open-harness-cli` ships the `harness`,
-  `hieudoanm`, and `hieudoanm-tools` binaries. Android, iOS, the Go CLI, the
+  `harness-agent`, and `harness-tools` binaries. Android, iOS, the Go CLI, the
   browser extension, the VS Code theme, and `docs/` were removed — see git
   history (`acf8a84`, `114a910`, `5d4dbec`).
 - `pnpm` + Turborepo for Node workspaces (web).

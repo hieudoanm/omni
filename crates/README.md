@@ -6,10 +6,10 @@ logic consumed by the CLI.
 Members of the root Cargo workspace. Clients (CLI, desktop, extensions, landing)
 never reimplement shared logic — they consume these crates.
 
-| Crate                                     | Kind               | Purpose                                                                                  |
-| ----------------------------------------- | ------------------ | ---------------------------------------------------------------------------------------- |
-| [`open-harness-cli`](open-harness-cli/)   | binary (`harness`) | open.harness CLI binaries - harness toolbox, hieudoanm agent, hieudoanm-tools MCP server |
-| [`open-harness-core`](open-harness-core/) | library            | open.harness core library - agent harness, MCP tools, and CLI command modules            |
+| Crate                                     | Kind               | Purpose                                                                          |
+| ----------------------------------------- | ------------------ | -------------------------------------------------------------------------------- |
+| [`open-harness-cli`](open-harness-cli/)   | binary (`harness`) | open.harness CLI binaries - harness toolbox, agent harness, and MCP tools server |
+| [`open-harness-core`](open-harness-core/) | library            | open.harness core library - agent harness, MCP tools, and CLI command modules    |
 
 ## Layering
 

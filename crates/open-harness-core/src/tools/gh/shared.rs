@@ -9,7 +9,7 @@ pub fn github_token() -> String {
 pub fn fetch(url: &str) -> Result<Vec<u8>> {
     let mut headers = vec![
         ("Accept".to_string(), "application/json".to_string()),
-        ("User-Agent".to_string(), "hieudoanm-tools".to_string()),
+        ("User-Agent".to_string(), "harness-tools".to_string()),
     ];
     let token = github_token();
     if !token.is_empty() {
