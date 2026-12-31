@@ -14,6 +14,27 @@ const BASE_PATH = process.env.NODE_ENV === 'production' ? '/open.harness' : '';
 const DESCRIPTION =
   'open.harness is a collection of six browser mini-apps and a Rust CLI toolbox — local-first, open source, and free of accounts.';
 
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'open.harness',
+      url: 'https://hieudoanm.github.io/open.harness/',
+      description: DESCRIPTION,
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'open.harness',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any',
+      description: DESCRIPTION,
+      url: 'https://hieudoanm.github.io/open.harness/',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/open.harness/'),
   title: {
@@ -72,6 +93,10 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
         name='open.harness'
         tagline='Mini-apps and CLI · local-first · MIT'
         githubUrl={GITHUB}
+      />
+      <script
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
     </body>
   </html>
