@@ -1,4 +1,4 @@
-# @open-harness/landing
+# @open.harness/landing
 
 Next.js 16 browser mini-apps collection in the open.harness monorepo with static export
 enabled. The site is a landing page (`/`) plus a mini-app store

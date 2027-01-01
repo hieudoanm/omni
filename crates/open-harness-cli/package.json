@@ -1,5 +1,5 @@
 {
-  "name": "@open-harness/cli",
+  "name": "@open.harness/cli",
   "version": "0.0.1",
   "private": true,
   "description": "open.harness CLI - a personal CLI toolbox",

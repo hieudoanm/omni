@@ -7,7 +7,7 @@ open-harness-cli/                          # package: three thin binaries
 │   ├── [harness-agent.rs](./src/bin/harness-agent.rs)        # agent harness REPL/run/serve/TUI
 │   └── [harness-tools.rs](./src/bin/harness-tools.rs)  # MCP server over open_harness_core::tools
 ├── [Makefile](./Makefile)        # format/lint/test/build/build-all/install/clean
-├── [package.json](./package.json) # @open-harness/cli (turbo shim -> make)
+├── [package.json](./package.json) # @open.harness/cli (turbo shim -> make)
 ├── [README.md](./README.md)
 └── [AGENTS.md](./AGENTS.md)
 

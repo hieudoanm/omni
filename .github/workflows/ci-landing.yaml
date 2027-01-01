@@ -54,7 +54,7 @@ jobs:
         run: pnpm lint
         working-directory: packages/landing
       - name: Test landing with coverage
-        run: pnpm --filter @open-harness/landing test:coverage
+        run: pnpm --filter @open.harness/landing test:coverage
       - name: Build web
         run: pnpm build
         working-directory: packages/landing

@@ -1,4 +1,4 @@
-# @open-harness/landing
+# @open.harness/landing
 
 Browser mini-apps collection for [open.harness](https://github.com/hieudoanm/open.harness),
 deployed to GitHub Pages as a static export.
